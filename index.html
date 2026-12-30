@@ -38,7 +38,7 @@ main.wrap{padding-block:24px 56px}
 </style>
 <header><div class="wrap"><h1>Casa Siete</h1><nav id="nav" aria-label="Modo de juego"><button id="m0" data-m="0">Temporada</button><button id="m1" data-m="1">Noche de citas</button></nav><div id="st"></div><button class="alt" id="rst">Reiniciar</button></div></header>
 <main class="wrap" id="app"></main>
-<footer class="wrap" style="padding-block:0 28px;font-size:14px" id="ver" data-v="3">Versión 3: rasgos según la carta</footer>
+<footer class="wrap" style="padding-block:0 28px;font-size:14px" id="ver" data-v="4">Versión 4: Lunas, Ascendentes y aspectos</footer>
 <style>
 .pool{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}
 @media(min-width:900px){.pool{grid-template-columns:repeat(var(--c,8),minmax(0,1fr))}}
@@ -57,7 +57,8 @@ main.wrap{padding-block:24px 56px}
 .tag.no{background:var(--ink);color:var(--paper)}.tag.si{background:var(--pop)}
 .empty{border:3px dashed #d98aa3;border-radius:18px;display:grid;place-content:center;text-align:center;padding:28px;min-height:220px}
 @media(max-width:560px){.pool{gap:7px}.pp b{font-size:13px}.pp .gl{font-size:14px;letter-spacing:0}.seat .top{grid-template-columns:1fr}.seat .top svg{max-height:120px}.seat .hd{padding:10px 12px}.seat .in{padding:12px}.seat h3{font-size:21px}.duo{gap:8px}.empty{padding:12px}}
-.hb{display:grid;gap:6px}.hb div{display:grid;grid-template-columns:78px minmax(0,1fr);gap:8px;align-items:center;font-size:14px}.hb i{height:9px;border-radius:9px;background:#f5bccb}.hb u{display:block;height:100%;border-radius:9px;background:var(--bg)}
+.lu{background:#fff;border-radius:14px;padding:12px 14px;display:grid;gap:7px}.solo .lu{align-self:start}.seat .mk{justify-self:start;align-self:start}
+.hb{display:grid;gap:6px;align-content:start}.hb div{display:grid;grid-template-columns:78px minmax(0,1fr);gap:8px;align-items:center;font-size:14px}.hb i{height:9px;border-radius:9px;background:#f5bccb}.hb u{display:block;height:100%;border-radius:9px;background:var(--bg)}
 .tags .tag{border-radius:12px;line-height:1.35;padding:4px 11px}.tags{display:flex;flex-wrap:wrap;gap:5px}.solo .in{grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px 26px}
 .sz{display:flex;align-items:center;gap:8px;font-weight:600}.sz select{min-height:44px;font-size:16px;border-radius:99px;border:2px solid #d98aa3;background:var(--deep);padding:4px 14px}
 .mesas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:16px 0 22px}
@@ -110,21 +111,21 @@ dialog .alt{border-color:var(--soft)}
 /* ---------- Datos: signos ---------- */
 const EL=['fuego','tierra','aire','agua'];
 // nombre, sol, luna, ascendente. El elemento es indice % 4
-const SG=[["Aries", "Decide rápido y se tira, aunque no tenga el plan completo.", "Se enciende en un segundo y a los cinco minutos ya se olvidó. Necesita acción.", "Entra como si llegara a una carrera, sin notar lo fuerte que pisa."],
-["Tauro", "Va a su ritmo. Cuanto más lo apuran, más frena.", "Se calma con cosas concretas: buena comida, abrazos y rutina.", "Transmite paz. Llega despacio y se acomoda."],
-["Géminis", "Abre mil posibilidades y le cuesta cerrar una.", "Necesita hablar de lo que siente para enterarse de lo que siente.", "Te hace tres preguntas antes del hola."],
-["Cáncer", "Su casa y su gente vienen primero. Registra lo que necesita cada uno.", "Busca refugio en lo conocido. Si algo duele, se guarda.", "Saluda bajito, pero ya registró cómo estás."],
-["Leo", "Aunque no lo busque, el reflector le cae encima. Juega y se la juega.", "Necesita sentirse especial para alguien. Si no lo miran, se apaga.", "Se da vuelta medio salón cuando entra."],
-["Virgo", "Ve lo que está fuera de lugar y no descansa hasta ordenarlo.", "Se tranquiliza siendo útil. Se preocupa y lo muestra con hechos.", "Llega con todo previsto y un poco de reserva."],
-["Libra", "Se conoce a través de los demás. Decidir por su cuenta le cuesta.", "Necesita armonía. Dice \"está todo bien\" cuando no está todo bien.", "Encanto y buenos modales: enseguida te hace lugar."],
-["Escorpio", "Va a fondo. No le escapa al conflicto y nota lo que callás.", "Siente con una intensidad enorme y le cuesta soltar el control.", "Mirada fija y pocas palabras. Impone."],
-["Sagitario", "Siempre quiere ir un poco más lejos, y necesita que las cosas tengan sentido.", "Le pone optimismo a todo, incluso cuando le duele. Dice que no controla a nadie, y a veces controla.", "Se ríe fuerte y habla con cualquiera."],
-["Capricornio", "Se concentra, conoce sus límites y cumple lo que dice.", "Se convenció de que no necesita a nadie. Necesita, pero no lo dice.", "Al principio parece una entrevista de trabajo."],
-["Acuario", "Cambia los planes y rompe el molde. Improvisa mejor de lo que planifica.", "Quiere cerca, pero con aire. En grupo se pierde: prefiere de a una persona.", "Tiene algo distinto que intriga, y un vidrio finito en el medio."],
-["Piscis", "Va más lento que el mundo, sueña mucho y siente todo.", "Absorbe el humor de quien tenga enfrente. Quiere que lo abracen y abrazar a todos.", "Llega como flotando. No sabés si te escuchó, y te escuchó todo."]];
+const SG=[["Aries", "Decide rápido y se tira, aunque no tenga el plan completo.", "Lo que siente, lo muestra al toque. Se enciende, explota y a los cinco minutos ya está.", "Los demás ven a alguien que va para adelante. Le cuesta creérselo."],
+["Tauro", "Va a su ritmo. Cuanto más lo apuran, más frena.", "Va lento y necesita contacto: abrazos, buena comida, lo conocido. Le cuesta horrores cambiar.", "Los demás ven calma. Por dentro siente que todo le cuesta el doble."],
+["Géminis", "Abre mil posibilidades y le cuesta cerrar una.", "Quiere hablando y jugando. Le pone palabras a todo lo que siente, a veces para no sentirlo.", "Los demás ven charla y curiosidad. Siempre anda entre dos opciones."],
+["Cáncer", "Su casa y su gente vienen primero. Registra lo que necesita cada uno.", "Arma nido enseguida y no suelta. Vive entre recuerdos y cuida a todo el mundo.", "Los demás ven a alguien que cuida, aunque salude bajito."],
+["Leo", "Aunque no lo busque, el reflector le cae encima. Juega y se la juega.", "Creció con aplausos y los sigue buscando. Si no le dan un lugar especial, siente que no gusta.", "Los demás ven brillo y corazón grande. A veces quisiera esconderse, y no puede."],
+["Virgo", "Ve lo que está fuera de lugar y no descansa hasta ordenarlo.", "Tuvo que madurar temprano. Quiere siendo útil, y no le gusta ser el centro ni molestar.", "Los demás ven orden y humildad. Por dentro siente que da mil vueltas para llegar."],
+["Libra", "Se conoce a través de los demás. Decidir por su cuenta le cuesta.", "Está pendiente de lo que necesita el otro. Complace, suaviza y esquiva la pelea.", "Los demás ven encanto y una sonrisa que calma el ambiente."],
+["Escorpio", "Va a fondo. No le escapa al conflicto y nota lo que callás.", "Todo o nada. Quiere una unión total, y a la vez le da miedo desaparecer ahí adentro.", "Los demás ven intensidad. Le atraen justo los temas que otros no quieren tocar."],
+["Sagitario", "Siempre quiere ir un poco más lejos, y necesita que las cosas tengan sentido.", "Le busca el sentido a todo y confía en que se va a arreglar. Lo que duele, lo esquiva.", "Los demás ven entusiasmo. Toma la vida como un viaje."],
+["Capricornio", "Se concentra, conoce sus límites y cumple lo que dice.", "Aprendió a arreglarse sin pedir. Demuestra cariño bancando, no diciéndolo.", "Los demás ven responsabilidad: cumple lo que promete, aunque pese."],
+["Acuario", "Cambia los planes y rompe el molde. Improvisa mejor de lo que planifica.", "Creció entre cambios. Quiere mucho, pero aparece y desaparece.", "Los demás ven a alguien fuera de molde. Siente que no es de este planeta."],
+["Piscis", "Va más lento que el mundo, sueña mucho y siente todo.", "Siente lo que sienten los demás, sin que se lo digan. Le cuesta saber dónde termina su emoción y empieza la ajena.", "Los demás ven sensibilidad. El mundo le abruma y se escapa con la imaginación."]];
 const gl=i=>`<span class="gl" aria-hidden="true">${String.fromCodePoint(0x2648+i)}\uFE0E</span>`;
 // afinidad por distancia entre signos (0 a 6)
-const ASP=[[8,'Conjunción','se reconocen al toque'],[4,'Semisextil','hablan idiomas vecinos, no iguales'],[8,'Sextil','se entienden fácil'],[3,'Cuadratura','chocan, y a veces eso prende'],[10,'Trígono','fluye sin esfuerzo'],[3,'Quincuncio','cuesta encontrarle la vuelta'],[7,'Oposición','se atraen porque son lo contrario']];
+const ASP=[[8,'Conjunción','van pegados: donde va uno, va el otro'],[4,'Semisextil','hay algo dormido ahí, y alguno lo tiene que despertar'],[8,'Sextil','se entienden charlando'],[3,'Cuadratura','es una bocacalle sin semáforo: chocan, pero si se turnan, crecen'],[10,'Trígono','es un baile: fluye sin esfuerzo'],[4,'Quincuncio','es una piedrita en el zapato: molesta, pero se aguanta'],[7,'Oposición','son un espejo: cada uno ve en el otro lo que no ve en sí']];
 const asp=(x,y)=>{const d=Math.abs(x-y);return ASP[Math.min(d,12-d)]};
 /* ---------- Datos: gente ---------- */
 const NM=['Martina','Tomás','Lola','Bruno','Abril','Ciro','Renata','Fede','Juana','Teo','Malena','Iván','Pilar','Nico','Olivia','Dante','Catalina','Ramiro','Emilia','Gael','Uma','Joaquín','Valentina','Santino','Guadalupe','Lautaro','Delfina','Bautista','Clara','Facundo','Inés','Simón','Julieta','Mateo','Ámbar','Agustín','Paloma','Lisandro','Miranda','Benicio','Rocío','Octavio','Zoe','Elías','Violeta','Felipe','Nina','Salvador','Alma','Manuel','Frida','Lucio'],BEARD='Tomás Bruno Ciro Fede Teo Iván Nico Dante Ramiro Gael Joaquín Santino Lautaro Bautista Facundo Simón Mateo Agustín Lisandro Benicio Octavio Elías Felipe Salvador Manuel Lucio';
@@ -164,6 +165,19 @@ que le digan que no se puede#|estar mucho rato en silencio#silencio|lo empalagos
 la impuntualidad#|los papelones en público#ruido|la cursilería#romance
 que le digan qué tiene que hacer#|lo meloso#romance|los almuerzos eternos#comida
 que le exijan una respuesta ya#|los gritos#ruido|la competencia#juego`);
+// lo que le gusta por su Luna: 2 por signo
+const GL=V3(`arrancar cosas nuevas y ganar tiempo#juego|moverse, correr, hacer deporte#verde
+cocinar para alguien#comida|quedarse mirando un paisaje#verde
+hablar de todo hasta cualquier hora#ruido|contar historias y escribirlas#arte
+tener a los suyos cerca y la mesa servida#comida|los planes en casa, de a dos#romance
+montar un show y que aplaudan#ruido|actuar, pintar, crear algo#arte
+los lugares ordenados, sin sorpresas#silencio|cocinar con todo medido y preparado#comida
+lo lindo: el arte, la luz, los detalles#arte|recibir gente con la mesa puesta#comida
+los misterios y las historias ocultas#arte|que le dediquen toda la atención#romance
+viajar lejos y dormir en cualquier lado#verde|las sobremesas largas, con gente de todos lados#ruido
+los desafíos largos, de esos que llevan años#juego|estar un rato a solas, sin ruido#silencio
+los grupos de amigos y lo inesperado#ruido|crear cosas que nadie hizo#arte
+quedarse en las nubes, en silencio#silencio|la música y todo lo que emociona#arte`);
 const MN=V3(`Aprieta el botón del ascensor cinco veces.|Empieza cosas sin leer las instrucciones.|Contesta "dale" antes de que termines la pregunta.
 Tarda cuarenta minutos en elegir del menú y pide lo de siempre.|Tiene el mismo sillón hace quince años y no se toca.|Se toca la ropa para ver si la tela es buena.
 Tiene veintitrés pestañas abiertas.|Empieza tres libros a la vez y no termina ninguno.|Te cambia de tema y vuelve al primero media hora después.
@@ -176,30 +190,117 @@ Mira pasajes todas las noches.|Dice la verdad y después "sin ofender".|Llega co
 Llega diez minutos antes y espera a la vuelta.|Lleva una planilla de gastos desde los dieciocho.|Contesta mails el domingo.
 Cambia todos los muebles de lugar cada seis meses.|Avisa que llega y aparece otro día.|Discute el reglamento antes de jugar.
 Se queda mirando la ventana y pierde la parada.|Llora con las publicidades.|Dice "cinco minutitos más" y duerme dos horas.`);
-const JB=V3(`Maneja una ambulancia.|Tiene un gimnasio de boxeo en el barrio.|Abrió su tercer negocio y ya piensa en el cuarto.
+const JB=V3(`Maneja una ambulancia.|Entrena a un equipo de hockey.|Abrió su tercer negocio y ya piensa en el cuarto.
 Tiene un puesto de empanadas con lista de espera.|Restaura muebles viejos.|Cuida las plantas del jardín botánico.
-Hace radio de madrugada.|Traduce novelas y opina de todas.|Atiende una librería y te recomienda cinco.
-Trabaja en un jardín de infantes.|Hace viandas caseras para todo el edificio.|Trabaja de noche en la guardia del hospital.
-Da clases de teatro.|Organiza fiestas y termina arriba del escenario.|Canta en casamientos.
+Hace radio de madrugada.|Da clases de tres idiomas.|Vende autos usados y convence a cualquiera.
+Trabaja en un jardín de infantes.|Hace viandas caseras para todo el edificio.|Tiene un hostel donde todos terminan en la cocina.
+Da clases de teatro.|Organiza fiestas y termina arriba del escenario.|Dirige un coro de barrio.
 Trabaja en un laboratorio y revisa todo dos veces.|Corrige textos ajenos.|Trabaja en una veterinaria y anota todo.
 Diseña tapas de libros.|Hace mediaciones: logra que la gente se ponga de acuerdo.|Decora casas.
-Atiende pacientes en terapia.|Investiga fraudes para un seguro.|Trabaja en un archivo lleno de secretos.
-Es guía de viajes.|Da clases de historia y se va por las ramas.|Maneja micros de larga distancia.
+Atiende pacientes en terapia.|Trabaja en la guardia del hospital, de noche.|Investiga fraudes para un seguro.
+Es guía de viajes.|Da clases de filosofía y se va por las ramas.|Maneja micros de larga distancia.
 Lleva la contabilidad de tres empresas.|Dirige obras y llega antes que todos.|Atiende la ferretería de la familia desde siempre.
 Programa videojuegos que nadie entiende.|Pilotea drones.|Arma redes de vecinos para todo.
-Afina pianos a domicilio.|Hace música para películas.|Trabaja en un refugio de animales.`);
-const SC=V3(`Se anotó en un torneo y no le contó a nadie que perdió.#juego|Va a recitales sin avisar.#ruido
-Tiene plata escondida en casa y no se acuerda dónde.#comida|Les habla a las plantas y les pide perdón.#verde
-Le tiene miedo a quedarse sin tema.#ruido|Escribe un diario con dos versiones de cada día.#arte
-Guarda cartas de amor que nunca mandó.#romance|Llama a su familia todos los días y dice que no.#comida
-Ensaya frente al espejo lo que va a decir.#arte|Necesita que le digan que gusta, y le da vergüenza pedirlo.#romance
-Tiene un cajón que es un caos total.#arte|A veces se encierra en el baño para estar en paz.#silencio
-Dijo que sí a cosas que no quería, para no pelear.#romance|Baila a solas en el living.#arte
-Revisó todas tus redes antes de venir.#silencio|Todavía le duele una traición de hace años.#romance
-Tiene la valija armada abajo de la cama.#verde|Hace trampa en los juegos de mesa.#juego
-Nunca pide ayuda, y a veces se muere de ganas.#silencio|Va a clases de salsa y jura que es natación.#ruido
-Se siente de otro planeta en las reuniones familiares.#silencio|Inventó un idioma en la escuela y todavía lo habla.#juego
-Escribe poemas en el celular.#romance|Pinta de noche y esconde los cuadros.#arte`);
+Afina pianos a domicilio.|Hace música para películas.|Pinta murales.`);
+const SC=V3(`Empezó seis proyectos este año y no terminó ninguno.#juego|Cuando grita es porque tiene miedo, y no lo dice.#ruido
+Siguió años en algo que ya no quería, por miedo a cambiar.#silencio|Cocina a las tres de la mañana cuando no puede dormir.#comida
+Analiza todo lo que siente para no tener que sentirlo.#silencio|Escribe un diario con dos versiones de cada día.#arte
+Todavía duerme con algo de la infancia.#romance|Inventa excusas para quedarse en casa.#silencio
+Si nadie aplaude, piensa que no gustó.#ruido|Ensaya frente al espejo lo que va a decir.#arte
+Se ofrece a ayudar para no tener que pedir ayuda.#silencio|Tiene un cajón que es un caos total.#arte
+Dijo que le encantó un regalo que odió.#romance|Dice que sí y después no sabe cómo salir.#juego
+Cuando más le importa alguien, más se esconde.#romance|Espera que adivinen lo que le pasa, y se enoja si no adivinan.#silencio
+Saca un pasaje cada vez que algo le duele.#verde|Exagera las anécdotas. Casi todas.#ruido
+Nunca pide ayuda, y a veces se muere de ganas.#silencio|Siente que tiene que ganarse el cariño, como un sueldo.#juego
+Desaparece justo cuando empieza a encariñarse.#romance|Se siente de otro planeta en las reuniones familiares.#ruido
+Se imagina una vida entera con alguien que vio una sola vez.#romance|Pinta de noche y esconde los cuadros.#arte`);
+// la Luna: qué necesita, qué hace si se asusta, su talento, qué le duele, y cómo reacciona cuando le sale mal o bien
+const LN={"NEC": ["decir lo que quiere, y que pase algo",
+"abrazos, calma y saber que mañana sigue todo igual",
+"charla, novedad y que le sigan el juego",
+"sentirse en casa, con los suyos cerca",
+"que le hagan sentir que es especial",
+"orden, y sentir que sirve para algo",
+"un clima lindo y nadie enojado",
+"entrega total: la mitad no le alcanza",
+"aire, un horizonte y encontrarle sentido a las cosas",
+"tiempo para abrirse, y que alguien se quede igual",
+"cercanía con espacio, sin roles fijos",
+"que le entiendan sin tener que explicar"], "MIEDO": ["arremete y agarra el mando",
+"se aferra a lo que tiene y le salen los celos",
+"habla sin parar y se va por las ramas",
+"se ovilla y no hay quien entre",
+"hace como si nada le importara, con la frente alta",
+"se pone a ordenar y a encontrar defectos",
+"dice una mentira piadosa y sonríe",
+"se encierra y espera que adivinen qué le pasa",
+"pone distancia: un viaje, un curso, un chiste",
+"se aísla y aguanta sin decir nada",
+"corta y desaparece un rato",
+"se va a las nubes y deja de hablar"], "TAL": ["resolver urgencias y hacer que los demás arranquen",
+"sostener, cocinar y hacer cosas con las manos",
+"ponerle palabras a lo que otros no saben decir",
+"hacer que cualquier lugar se sienta un hogar",
+"contagiar alegría y crear cosas desde el corazón",
+"darse cuenta de lo que hace falta antes que nadie",
+"lograr que se pongan de acuerdo dos que no se hablan",
+"acompañar en los momentos más difíciles",
+"enseñar, contagiar confianza y compartir lo que sabe",
+"sostener algo en el tiempo, pase lo que pase",
+"aceptar a cada uno como es y crear cosas nuevas",
+"contener y darse cuenta de todo sin que se lo cuenten"], "DUELE": ["que decidan por su vida",
+"que le cambien todo de golpe",
+"que no le hablen",
+"que se burlen de sus recuerdos",
+"pasar por alguien más del montón",
+"que le digan que no hizo falta su ayuda",
+"que alguien quede enojado",
+"la traición, aunque sea chiquita",
+"descubrir que algo no era como creía",
+"pedir algo y que le digan que no",
+"que le digan que siempre fue así y así tiene que ser",
+"que le exijan definir lo que siente"]};
+const MR=[["Le subió la temperatura y contestó de más. En cinco minutos se le pasa.",
+"Se plantó. De ahí no se mueve.",
+"Se puso a explicar lo que sentía, para no sentirlo.",
+"Se ovilló. Ahora no hay por dónde entrar.",
+"Levantó el mentón e hizo como si nada. Le dolió.",
+"Dijo \"no, está bien\" y se puso a ordenar la mesa.",
+"Sonrió y dijo que estaba todo bárbaro. No estaba.",
+"Se cerró como una caja fuerte, y no piensa decir por qué.",
+"Cambió de tema con un chiste y miró la salida.",
+"Aguantó sin decir una palabra. No va a pedir nada.",
+"Se desconectó: el cuerpo sigue ahí, la cabeza no.",
+"Se fue a las nubes y dejó de hablar."],0,["Por fin alguien que va de frente. Se le prendió todo.",
+"Aflojó los hombros y se acercó: ahí se siente en casa.",
+"Habló diez minutos sin parar. Está feliz.",
+"Ya le está guardando el último pedacito para que se lo lleve.",
+"Se sintió la persona más especial del lugar.",
+"Se relajó: por una vez, no le tocó ocuparse de todo.",
+"Sintió que hacen buen equipo, y esta vez no mintió.",
+"Abrió una puerta que no le abre a nadie.",
+"Ya está planeando el viaje de los dos.",
+"Aceptó que le dieran una mano. No pasa seguido.",
+"Se quedó cerca y no quiso salir corriendo. Rarísimo.",
+"Entendió todo sin que hiciera falta decir nada."]];
+// el Ascendente: lo que la vida le va enseñando
+const VD=["A decidir rápido y por su cuenta.",
+"A tener paciencia y disfrutar lo chiquito.",
+"A bancarse que dos cosas distintas pueden ser verdad.",
+"A reunir a los suyos y a mirar para adentro.",
+"A mostrarse tal como es, sin pedir permiso.",
+"A ir paso a paso, aunque sienta que se demora.",
+"A compartir, y a descubrir que así brilla más.",
+"A mirar de frente lo que le da miedo.",
+"A salir de lo conocido y confiar en el camino.",
+"A sostenerse, pero repartiendo la carga con otros.",
+"A convivir con los cambios de último momento.",
+"A no abrumarse con el mundo, y a crear con lo que siente."];
+// cómo se llevan por dentro su Sol y su Luna, según la distancia (0 a 6)
+const DN=['Lo que quiere y lo que siente van siempre abrazados: no sabe separarlos.','Lo que quiere y lo que siente casi no se hablan. Necesita un empujón para juntarlos.','Puede explicar lo que siente, y eso le ordena la vida.','Quiere una cosa y necesita otra. Vive parando en esa bocacalle.','Lo que quiere y lo que siente tiran para el mismo lado, y se le nota la confianza.','Tiene una piedrita en el zapato: algo no le cierra y no sabe bien qué.','Pasa de un extremo al otro, y ve en los demás lo que le cuesta ver en sí.'];
+// un planeta sin vínculo con los otros sale sin filtro
+const FR={s:'Su forma de ser sale sin filtro: o brilla o se apaga.',m:'Sus emociones van por libre: nadie las ve venir, ni siquiera por dentro.',a:'La primera impresión que da no tiene nada que ver con el resto.',ve:'Cuando se enamora no hay quien le hable: todo o nada, y sin manual.',ma:'Su empuje viene en oleadas: días sin arrancar, y de golpe se lleva el mundo por delante.'};
+const dist=(x,y)=>{const d=Math.abs(x-y);return Math.min(d,12-d)},feral=p=>Object.keys(FR).find(k=>Object.keys(FR).every(q=>q===k||[1,5].includes(dist(p[k],p[q]))));
 // lo que le cuesta (la dirección que la vida le pide aprender)
 const CU=['Decidir algo sin preguntarles antes a tres personas.','Confiar en que puede ganarse lo suyo, y disfrutarlo.','Admitir que capaz no tiene razón.','Aflojar y pedir un abrazo.','Mostrarse: se esconde atrás del grupo.','Bajar a tierra: vive en las nubes y se le vence todo.','Compartir. Siente que si comparte, pierde lo suyo.','Prestar y soltar: lo suyo es suyo.','Confiar sin pedir pruebas de todo.','Hacerse cargo, sin esperar que alguien lo resuelva.','Jugar en equipo sin ser el centro.','Soltar el control: ordena todo justo cuando sube la marea.'];
 // en qué anda este año
@@ -453,15 +554,15 @@ const pick=a=>a[rnd(a.length)],near=v=>Math.max(5,Math.min(98,v+rnd(21)-10));
 // elige una de las 3 opciones del signo que no se contradiga con lo que ya tiene
 const opt=(T,g,no,n=3)=>{const o=[...Array(n).keys()].map(i=>g*n+i),ok=o.filter(i=>!no.includes(T[i][1]));return pick(ok.length?ok:o)};
 // arma los rasgos desde la carta: gustos por Venus y Luna, lo que no banca por Sol y Marte
-const derive=p=>{const g1=opt(GU,p.ve,[]),g2=opt(GU,p.m,[GU[g1][1]]),g=[g1,g2],gt=g.map(i=>GU[i][1]),n1=opt(ND,p.s,gt),no=[...gt,ND[n1][1]],n2=[p.ma,p.m,p.a,...Array(12).keys()].map(x=>opt(ND,x,no)).find(i=>i!==n1&&!no.includes(ND[i][1]));
-Object.assign(p,{g,z:[n1,n2],mn:p.s*3+rnd(3),no:rnd(12),an:rnd(12),lg:pick(LL[p.m]),hb:HK.map(([k,v])=>near(v[p[k]]))});
-const zt=p.z.map(i=>ND[i][1]);p.sc=[p.m,p.ve,p.s,p.a,...Array(12).keys()].map(g=>opt(SC,g,zt,2)).find(i=>!zt.includes(SC[i][1]));p.bu=p.me&&p.bu!==undefined?p.bu:rnd(3)?pick(BV[p.ve]):BA[p.an];if(!p.me)p.j=JB[p.s*3+rnd(3)][0];return p};
+const derive=p=>{const g1=opt(GU,p.ve,[]),g2=opt(GL,p.m,[GU[g1][1]],2),g=[g1,g2],gt=[GU[g1][1],GL[g2][1]],n1=opt(ND,p.s,gt),no=[...gt,ND[n1][1]],n2=[p.ma,p.m,p.a,...Array(12).keys()].map(x=>opt(ND,x,no)).find(i=>i!==n1&&!no.includes(ND[i][1]));
+Object.assign(p,{dv:4,g,z:[n1,n2],mn:p.s*3+rnd(3),no:rnd(12),an:rnd(12),lg:pick(LL[p.m]),hb:HK.map(([k,v])=>near(v[p[k]]))});
+const zt=p.z.map(i=>ND[i][1]);p.sc=[p.m,p.ve,p.s,p.a,...Array(12).keys()].map(g=>opt(SC,g,zt,2)).find(i=>!zt.includes(SC[i][1]));p.bu=p.me&&p.bu!==undefined?p.bu:rnd(3)?pick(BV[p.ve]):BA[p.an];if(!p.me)p.j=JB[pick([p.s,p.a])*3+rnd(3)][0];return p};
 // los elencos guardados de versiones anteriores conservan nombre, cara y carta, y se les rehacen los rasgos
-const fill=p=>{if(p.ve===undefined){p.ve=rnd(12);p.ma=rnd(12)}return p.g?p:derive(p)};
+const fill=p=>{if(p.ve===undefined){p.ve=rnd(12);p.ma=rnd(12)}return p.dv===4?p:derive(p)};
 const person=n=>{const b=BEARD.split(' ').includes(n)?1:0,h=HS[b];let x=rnd(10),H=h[rnd(h.length)];if(x===5&&![0,1,3,5,8,9].includes(H))x=0;return{n,s:rnd(12),m:rnd(12),a:rnd(12),ve:rnd(12),ma:rnd(12),l:{k:rnd(7),c:rnd(10),h:H,o:rnd(6),x,b:b&&rnd(2)}}};
 const cast=k=>{const n=shuf(NM),L=[];for(let i=0;i<k;i++){const p=person(n[i]);do derive(p);while(L.some(q=>q.j===p.j)&&rnd(9));L.push(p)}return L};
-const lt=p=>p.g.map(i=>GU[i][1]),nt=p=>p.z.map(i=>ND[i][1]).filter(Boolean);
-const taste=p=>`${p.g.map(i=>`<span class="tag si">Le gusta${/^(los|las) /.test(GU[i][0])?'n':''} ${GU[i][0]}</span>`).join('')}<span class="tag no">No banca ${ND[p.z[0]][0]}</span><span class="tag no">No banca ${ND[p.z[1]][0]}</span>`;
+const gs=p=>[GU[p.g[0]],GL[p.g[1]]],lt=p=>gs(p).map(g=>g[1]),nt=p=>p.z.map(i=>ND[i][1]).filter(Boolean);
+const taste=p=>`${gs(p).map(g=>`<span class="tag si">Le gusta${/^(los|las) /.test(g[0])?'n':''} ${g[0]}</span>`).join('')}<span class="tag no">No banca ${ND[p.z[0]][0]}</span><span class="tag no">No banca ${ND[p.z[1]][0]}</span>`;
 // cada vínculo: nombre, signo de uno, signo del otro, peso
 const links=(p,q)=>[['Sol con Sol',p.s,q.s,2],['Luna con Luna',p.m,q.m,2],['Ascendente con Ascendente',p.a,q.a,1],['Venus con Venus',p.ve,q.ve,2],['Marte con Marte',p.ma,q.ma,1],[`Sol de ${p.n} con Luna de ${q.n}`,p.s,q.m,1.5],[`Luna de ${p.n} con Sol de ${q.n}`,p.m,q.s,1.5],[`Venus de ${p.n} con Marte de ${q.n}`,p.ve,q.ma,1.5],[`Marte de ${p.n} con Venus de ${q.n}`,p.ma,q.ve,1.5]];
 const secr=(p,q)=>[[p,q],[q,p]].reduce((t,[x,y])=>t+(lt(y).includes(SC[x.sc][1])?2.5:nt(y).includes(SC[x.sc][1])?-2.5:0),5);
@@ -506,8 +607,10 @@ function save(){try{localStorage.setItem('casa7',JSON.stringify(root))}catch(e){
 const sg=(p,k,t)=>`<div class="tr"><b>${gl(p[k])} ${PK[k][0]} en ${SG[p[k]][0]}</b>${t}</div>`;
 const pool=(on,off)=>`<div class="pool" style="--c:${S.ppl.length>8?Math.ceil(S.ppl.length/2):S.ppl.length}">${S.ppl.map((p,i)=>`<button class="card pp" id="p${i}" data-do="tap" data-i="${i}" aria-pressed="${on(i)}" ${off&&off(i)?'disabled':''} aria-label="${esc(p.n)}: Sol en ${SG[p.s][0]}, Luna en ${SG[p.m][0]}, Ascendente en ${SG[p.a][0]}">${pic(p)}<b>${esc(p.n)}</b><span class="gl">${[p.s,p.m,p.a].map(x=>String.fromCodePoint(0x2648+x)+'\uFE0E').join('')}</span></button>`).join('')}</div>`;
 const sizer=(o,v)=>`<label class="sz">Personas <select id="sz" data-sz>${o.map(x=>`<option ${x===+v?'selected':''}>${x}</option>`).join('')}</select></label><button class="alt" id="again" data-do="new">Barajar elenco nuevo</button>`;
-const seat=(i,n)=>{if(i===undefined)return`<div class="empty">${n?'Y acá, a la segunda. Puede ser cualquiera.':'Tocá a la primera persona para sentarla acá.'}</div>`;const p=S.ppl[i];return`<article class="card seat"><div class="top" style="background:${BG[p.s%4]}">${pic(p)}<div class="hd"><h3>${esc(p.n)}</h3></div></div><div class="in"><p>${p.j} ${MN[p.mn][0]}</p><div class="tags"><span class="tag">Busca ${BU[p.bu]}</span>${taste(p)}</div>${sg(p,'s',SG[p.s][1])}${sg(p,'m',SG[p.m][2])}${sg(p,'a',SG[p.a][3])}${sg(p,'ve',VE[p.ve])}${sg(p,'ma',MA[p.ma])}<div class="hb">${HN.map((h,i)=>`<div><span>${h}</span><i role="img" aria-label="${p.hb[i]} de 100"><u style="width:${p.hb[i]}%"></u></i></div>`).join('')}</div><p><b>Le cuesta</b> ${CU[p.no][0].toLowerCase()+CU[p.no].slice(1)}</p><p><b>Este año:</b> ${AN[p.an][0].toLowerCase()+AN[p.an].slice(1)}</p><p><b>Pide cariño con</b> ${LG[p.lg]}. Además guarda un secreto, que se sabe recién después.</p></div></article>`};
-const GUIA=`<details><summary>Cómo leer una carta</summary><ul><li><span class="gl">☉\uFE0E</span> Sol, <span class="gl">☽\uFE0E</span> Luna, ↑ Ascendente, <span class="gl">♀\uFE0E</span> Venus, <span class="gl">♂\uFE0E</span> Marte. En las citas, el símbolo en lima es el que manda en ese momento.</li><li>A cada elemento le llega algo distinto. Fuego: ir de frente. Tierra: algo concreto. Aire: humor y charla. Agua: ternura.</li><li>La barrita de cada persona sube o baja con lo que le dicen. Las acciones se usan una por momento, y cada una sirve una sola vez por cita.</li><li><b>Sol</b>: cómo es. <b>Luna</b>: cómo siente. <b>Ascendente</b>: cómo cae de entrada. <b>Venus</b>: cómo quiere. <b>Marte</b>: cómo pelea.</li><li><b>Fuego</b> (Aries, Leo, Sagitario) y <b>aire</b> (Géminis, Libra, Acuario) se potencian.</li><li><b>Tierra</b> (Tauro, Virgo, Capricornio) y <b>agua</b> (Cáncer, Escorpio, Piscis) se cuidan.</li><li>Mismo elemento fluye. Signos opuestos se atraen. A tres signos de distancia, chocan.</li><li>Los gustos salen de Venus y de la Luna. Lo que no banca, del Sol y de Marte. Cómo pide cariño y casi siempre el secreto, de la Luna.</li><li>También se cruzan el Sol de una persona con la Luna de la otra, y Venus con Marte.</li><li>Un tercio de la compatibilidad no está en el cielo: qué busca cada uno, cómo pide cariño, los hábitos, los secretos y si uno le enseña al otro justo lo que le cuesta.</li><li>En la temporada armás las citas que quieras, con quien quieras, y cerrás cuando te guste. En este juego todos están abiertos a conocer a cualquiera.</li></ul></details>`;
+// la carta completa arranca abierta en pantallas anchas
+const abre=()=>root.op===undefined?innerWidth>620:root.op,lo=x=>x[0].toLowerCase()+x.slice(1);
+const seat=(i,n)=>{if(i===undefined)return`<div class="empty">${n?'Y acá, a la segunda. Puede ser cualquiera.':'Tocá a la primera persona para sentarla acá.'}</div>`;const p=S.ppl[i];return`<article class="card seat"><div class="top" style="background:${BG[p.s%4]}">${pic(p)}<div class="hd"><h3>${esc(p.n)}</h3></div></div><div class="in"><p>${p.j} ${MN[p.mn][0]}</p><div class="tags"><span class="tag">Busca ${BU[p.bu]}</span>${taste(p)}</div><div class="lu"><p><b>Necesita</b> ${LN.NEC[p.m]}.</p><p><b>Si se asusta,</b> ${LN.MIEDO[p.m]}.</p><p><b>Le duele</b> ${LN.DUELE[p.m]}.</p><p><b>Su talento:</b> ${LN.TAL[p.m]}.</p></div><div class="hb">${HN.map((h,i)=>`<div><span>${h}</span><i role="img" aria-label="${p.hb[i]} de 100"><u style="width:${p.hb[i]}%"></u></i></div>`).join('')}</div><button class="mk" id="car${n?1:0}" data-do="carta" aria-expanded="${!!abre()}">${abre()?'Ocultar':'Ver'} la carta completa</button>${abre()?`${sg(p,'s',SG[p.s][1])}${sg(p,'m',SG[p.m][2])}${sg(p,'a',SG[p.a][3])}${sg(p,'ve',VE[p.ve])}${sg(p,'ma',MA[p.ma])}<p><b>Por dentro:</b> ${lo(DN[dist(p.s,p.m)])}</p>${feral(p)?`<p><b>Su lado salvaje:</b> ${lo(FR[feral(p)])}</p>`:''}<p><b>La vida le enseña</b> ${lo(VD[p.a])}</p><p><b>Le cuesta</b> ${lo(CU[p.no])}</p><p><b>Este año:</b> ${lo(AN[p.an])}</p><p><b>Pide cariño con</b> ${LG[p.lg]}. Además guarda un secreto, que se sabe recién después.</p>`:''}</div></article>`};
+const GUIA=`<details><summary>Cómo leer una carta</summary><ul><li><span class="gl">☉\uFE0E</span> Sol, <span class="gl">☽\uFE0E</span> Luna, ↑ Ascendente, <span class="gl">♀\uFE0E</span> Venus, <span class="gl">♂\uFE0E</span> Marte. En las citas, el símbolo en lima es el que manda en ese momento.</li><li>A cada elemento le llega algo distinto. Fuego: ir de frente. Tierra: algo concreto. Aire: humor y charla. Agua: ternura.</li><li>La barrita de cada persona sube o baja con lo que le dicen. Las acciones se usan una por momento, y cada una sirve una sola vez por cita.</li><li><b>Sol</b>: cómo es. <b>Luna</b>: cómo siente. <b>Ascendente</b>: cómo cae de entrada. <b>Venus</b>: cómo quiere. <b>Marte</b>: cómo pelea.</li><li><b>Fuego</b> (Aries, Leo, Sagitario) y <b>aire</b> (Géminis, Libra, Acuario) se potencian.</li><li><b>Tierra</b> (Tauro, Virgo, Capricornio) y <b>agua</b> (Cáncer, Escorpio, Piscis) se cuidan.</li><li>Mismo elemento: fluye como un baile. Signos opuestos: son un espejo. A tres signos de distancia: chocan, pero se hacen crecer.</li><li>La <b>Luna</b> es la clave: dice qué necesita alguien, qué le duele y qué hace cuando se asusta. El <b>Ascendente</b> es lo que ven los demás, y muchas veces ni uno lo reconoce.</li><li>Los gustos salen de Venus y de la Luna. Lo que no banca, del Sol y de Marte. Cómo pide cariño y casi siempre el secreto, de la Luna.</li><li>También se cruzan el Sol de una persona con la Luna de la otra, y Venus con Marte.</li><li>Un tercio de la compatibilidad no está en el cielo: qué busca cada uno, cómo pide cariño, los hábitos, los secretos y si uno le enseña al otro justo lo que le cuesta.</li><li>En la temporada armás las citas que quieras, con quien quieras, y cerrás cuando te guste. En este juego todos están abiertos a conocer a cualquiera.</li></ul></details>`;
 const V={
 pick(){const f=S.sel.length===2,k=key(),st=f&&S.peek[k]?Math.max(1,Math.min(5,Math.ceil(base(...pair())/11))):0;
 return`<h2 tabindex="-1">Elegí a dos para una cita</h2><p class="lead">Armá las parejas que quieras, de a una. Pueden repetir y no hace falta que salgan todos.</p>${pool(i=>S.sel.includes(i))}
@@ -519,7 +622,7 @@ place(){const q=pair();return`<h2 tabindex="-1">¿Dónde se conocen ${esc(q[0].n
 date(){const q=pair(),t=S.turn,ev=EV[t][S.ev[t]],[A,B]=S.sw[t]?[q[1],q[0]]:q,sub=x=>x.replace(/{A}/g,esc(A.n)).replace(/{B}/g,esc(B.n)),L=S.log[t],[W,O]=ev[3]==='A'?[A,B]:[B,A],to=`${esc(W.n)} le dice a ${esc(O.n)}`,k=['a','m',ev.k||'s'][t];
 const lv=p=>{const x=FIT[p[k]%4][L.o];return x>3?2:x>1?1:0},wi=q.indexOf(W),mo=moods();
 return`<div class="stage">${scene(S.spot,q[0],q[1],mo[0],mo[1])}${plates(q,k)}</div>
-<section class="card talk"><h2 tabindex="-1">${sub(ev[0])}</h2>${L?`${did(q,t)}<p class="bub"><b>${to}</b>“${sub(ev[2][L.o])}”</p>${q.map(p=>`<div class="re">${pic(p,exp(lv(p),p[k]))}<p><b>${esc(p.n)}.</b> ${RX[lv(p)][p[k]%4][(S.vr[t]+q.indexOf(p))%2]}</p></div>`).join('')}<button class="go" id="next" data-do="next">${t<2?'Sigue la noche':'Ver cómo terminó'}</button>`
+<section class="card talk"><h2 tabindex="-1">${sub(ev[0])}</h2>${L?`${did(q,t)}<p class="bub"><b>${to}</b>“${sub(ev[2][L.o])}”</p>${q.map(p=>`<div class="re">${pic(p,exp(lv(p),p[k]))}<p><b>${esc(p.n)}.</b> ${k==='m'&&lv(p)!==1?MR[lv(p)][p.m]:RX[lv(p)][p[k]%4][(S.vr[t]+q.indexOf(p))%2]}</p></div>`).join('')}<button class="go" id="next" data-do="next">${t<2?'Sigue la noche':'Ver cómo terminó'}</button>`
 :`<p>${sub(ev[1])}</p>${did(q,t)}<p class="who">${pic(W,mo[wi])}<b>¿Qué le dice ${esc(W.n)} a ${esc(O.n)}?</b>${pic(O,mo[1-wi])}</p><div class="ops">${S.or[t].map(o=>`<button class="op" id="o${o}" data-do="op" data-i="${o}"><small>${to}:</small>“${sub(ev[2][o])}”</button>`).join('')}</div>${acts(W,O,t)}`}</section>${GUIA}`},
 result(){const d=S.done[S.done.length-1],a=S.ppl[d.a],b=S.ppl[d.b],t=tier(d.t),md=calm(d.f?d.f[0]:d.t),md2=calm(d.f?d.f[1]:d.t),ln=(n,v,m,x='')=>`<div class="ln"><span>${n}<span>${String(v).replace(".",",")} de ${m}</span></span><i><u style="width:${v/m*100}%"></u></i>${x}</div>`;
 return`<div class="stage">${scene(d.p,a,b,md,md2)}</div><div class="res"><div><div class="big">${d.t}</div><h2 tabindex="-1">${t[1]}</h2><p style="margin:12px 0 20px;font-size:18px">${t[2][d.v]}</p><div class="row"><button class="go" id="cont" data-do="cont">Armar otra pareja</button><button class="alt" id="cerrar" data-do="res">Ver resumen</button></div></div>
@@ -603,6 +706,7 @@ Object.assign(DO,{
 play(i){if(!i)S.me=-1;S.step='ronda';sit();draw(1)},
 frase(a){if(S.log.length>2)return;const m=myTable(S.r),o=m[0]===S.me?m[1]:m[0],q=S.ppl[o],p=S.ppl[S.me],k=['a','m','s'][S.log.length],x=FIT[q[k]%4][a],z=FIT[p[k]%4][a];S.log.push(a);S.ao=0;push([dif(p,k,a,1),dif(q,k,a)],[z>3?'bien':z>1?'duda':'verg',exp(x>3?2:x>1?1:0,q[k])]);
 if(S.log.length===3){const b=bars()[0];(S.tq=S.tq||{})[kk(...m)]=S.me<o?b:[b[1],b[0]]}draw();const h=app.querySelector('.talk h2');h.focus({preventScroll:true});h.scrollIntoView({block:'center'})},
+carta(){root.op=!abre();draw()},
 aopen(){S.ao=S.ao?0:1;draw()},
 acc(a){const n=S.kind==='n',t=n?S.log.length:S.turn;if(S.act.some(x=>x.t===t||x.a===a))return;let q,i=0;if(n){const m=myTable(S.r);q=[S.ppl[S.me],S.ppl[m[0]===S.me?m[1]:m[0]]]}else{q=pair();i=(EV[t][S.ev[t]][3]==='A')===!S.sw[t]?0:1}doAct(q,i,a,t);draw();const h=app.querySelector('.stage');h.scrollIntoView({block:'start'})},
 note(v,k){S.note[k]=S.note[k]===v?0:v;draw()},
