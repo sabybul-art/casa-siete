@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Casa Siete</title>
+<meta name="claude:search" content="Juego de citas astrológico en español rioplatense. Quien juega lee la carta (Sol, Luna, Ascendente, Venus, Marte), los hábitos y los gustos de personas ilustradas. Tiene dos modos: una temporada de primeras citas con lugares y conflictos, y una noche de citas rápidas donde todos hablan con todos y hay que descubrir los mejores matches. Look retro cereza, rosa y lima. También: simulador de citas, matchmaking zodiacal, speed dating, dating sim.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;600;800&display=swap">
+<style>
+/* Caja de fósforos retro: cereza de fondo, rosa papel, lima para actuar. Una sola paleta. */
+:root{--bg:#7d0f3a;--deep:#560726;--paper:#ffe6e8;--ink:#3a0419;--soft:#7c3350;--pop:#dcf051;--fuego:#ff5b3a;--tierra:#c98f45;--aire:#79cbe6;--agua:#4a68dc}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--paper);color-scheme:light;font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Caprasimo,Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(27px,4.6vw,40px)}h2:focus{outline:0}p{margin:0}
+svg{display:block;width:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;min-height:44px}
+:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+.go{background:var(--pop);color:var(--ink);font-weight:800;border-radius:99px;padding:12px 26px;box-shadow:0 4px 0 #93a51c}
+.go:active{transform:translateY(3px);box-shadow:0 1px 0 #93a51c}
+.go:disabled{background:#a34a6b;color:#ffd5dd;box-shadow:none;cursor:default}
+.alt{background:none;border:2px solid #d98aa3;border-radius:99px;padding:9px 20px;font-weight:600}
+.alt:disabled{opacity:.6;cursor:default}
+.wrap{max-width:1080px;margin:auto;padding:0 max(16px,3vw)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.card{background:var(--paper);color:var(--ink);border-radius:18px}
+.gl{font-family:"Segoe UI Symbol","Apple Symbols","Noto Sans Symbols 2","Noto Sans Symbols",sans-serif;font-variant-emoji:text}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--deep)}
+header .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;padding-block:10px}
+h1{font-size:28px;color:var(--pop)}
+#st{display:flex;flex-wrap:wrap;gap:4px 18px;margin-left:auto;font-size:15px}#rst{padding:4px 16px;font-size:15px}#st b{font-weight:800}
+nav{display:flex;gap:4px;background:var(--bg);border-radius:99px;padding:3px}nav button{background:none;border-radius:99px;padding:4px 16px;font-weight:800;font-size:15px}nav button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+.lead{max-width:68ch;margin-top:10px}.sub{font-size:26px;margin-top:28px}
+@media(max-width:860px){#rst{order:1;margin-left:auto}nav{order:2}#st{order:3}}
+main.wrap{padding-block:24px 56px}
+</style>
+<header><div class="wrap"><h1>Casa Siete</h1><nav id="nav" aria-label="Modo de juego"><button id="m0" data-m="0">Temporada</button><button id="m1" data-m="1">Noche de citas</button></nav><div id="st"></div><button class="alt" id="rst">Reiniciar</button></div></header>
+<main class="wrap" id="app"></main>
+<style>
+.pool{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}
+@media(min-width:900px){.pool{grid-template-columns:repeat(var(--c,8),minmax(0,1fr))}}
+.pp{padding:0;overflow:hidden;text-align:center;line-height:1.2;transition:transform .15s}
+.pp:hover:not(:disabled){transform:translateY(-4px)}
+.pp b{display:block;font-size:15px;padding:7px 2px 0;overflow-wrap:anywhere}.pp .gl{display:block;padding:2px 0 8px;font-size:17px;letter-spacing:2px}
+.pp[aria-pressed=true]{box-shadow:0 0 0 4px var(--pop)}
+.pp:disabled{opacity:.42;cursor:default}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.seat{overflow:hidden;display:flex;flex-direction:column}
+.seat .top{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);align-items:end}
+.seat .hd{padding:14px;align-self:center;color:var(--ink)}.seat h3{font-size:26px;overflow-wrap:anywhere}
+.seat .in{padding:14px 16px 16px;display:grid;gap:10px;font-size:15.5px;line-height:1.42}
+.tr b{display:block}.tr .gl{font-size:18px}
+.tag{display:inline-block;border-radius:99px;padding:2px 11px;font-size:14px;font-weight:600;background:#f7bfca;color:var(--ink)}
+.tag.no{background:var(--ink);color:var(--paper)}.tag.si{background:var(--pop)}
+.empty{border:3px dashed #d98aa3;border-radius:18px;display:grid;place-content:center;text-align:center;padding:28px;min-height:220px}
+@media(max-width:560px){.pool{gap:7px}.pp b{font-size:13px}.pp .gl{font-size:14px;letter-spacing:0}.seat .top{grid-template-columns:1fr}.seat .top svg{max-height:120px}.seat .hd{padding:10px 12px}.seat .in{padding:12px}.seat h3{font-size:21px}.duo{gap:8px}.empty{padding:12px}}
+.hb{display:grid;gap:6px}.hb div{display:grid;grid-template-columns:78px minmax(0,1fr);gap:8px;align-items:center;font-size:14px}.hb i{height:9px;border-radius:9px;background:#f5bccb}.hb u{display:block;height:100%;border-radius:9px;background:var(--bg)}
+.tags{display:flex;flex-wrap:wrap;gap:5px}.solo .in{grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px 26px}
+.sz{display:flex;align-items:center;gap:8px;font-weight:600}.sz select{min-height:44px;font-size:16px;border-radius:99px;border:2px solid #d98aa3;background:var(--deep);padding:4px 14px}
+.mesas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:16px 0 22px}
+.mesa{padding:14px;display:flex;flex-direction:column;gap:8px}.mt{display:grid;grid-template-columns:76px minmax(0,1fr) 76px;gap:10px;align-items:center;text-align:center}.mt svg{border-radius:14px}.mt b{overflow-wrap:anywhere}.mt svg:last-child{transform:scaleX(-1)}
+.bub{background:#fff;border-radius:4px 16px 16px;padding:8px 13px;max-width:88%;align-self:flex-start;justify-self:start;font-size:15px;line-height:1.4}.bub b{display:block;font-size:13px;color:var(--soft)}.bub.r{align-self:flex-end;justify-self:end;background:#f9ccd5;border-radius:16px 4px 16px 16px}
+.chat .bub{max-width:75%}.chat{gap:10px}.mesa .go{margin-top:auto}.mesa .nt{margin-top:auto;padding-top:6px}
+.mk{border:2px solid #d98aa3;background:none;color:var(--ink);border-radius:99px;padding:6px 16px;font-weight:600;font-size:15px}.mk[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.cp p+p{margin-top:6px;font-size:14.5px}
+.bar{margin-top:18px}
+details{margin-top:26px;border-top:2px solid #a34a6b;padding-top:8px}summary{min-height:44px;display:flex;align-items:center;font-weight:800;cursor:pointer}
+details ul{margin:0;padding-left:20px;max-width:68ch}details li{margin:6px 0}
+.spots{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,225px),1fr));gap:14px;margin:18px 0}
+.spot{padding:0;overflow:hidden;text-align:left;display:flex;flex-direction:column;transition:transform .15s}.spot:hover:not(:disabled){transform:translateY(-4px)}
+.spot:disabled{opacity:.42;cursor:default}
+.spot div{padding:12px 14px 14px;display:grid;gap:7px;font-size:15px;line-height:1.4}.spot b{font:400 20px/1.1 Caprasimo,serif}
+.need{margin-top:14px;display:grid;gap:8px}
+.stage{border-radius:18px;overflow:hidden;box-shadow:0 8px 0 var(--deep);margin-top:14px;background:var(--deep)}
+.quim{display:flex;align-items:center;gap:12px;background:var(--deep);padding:10px 16px;font-weight:800}
+.quim i{flex:1;height:14px;border-radius:9px;background:#8d2a50;overflow:hidden}.quim i u{display:block;height:100%;background:var(--pop);border-radius:9px;transition:width .8s}
+.talk{padding:20px;margin-top:22px;display:grid;gap:14px}.talk h2{font-size:clamp(22px,3.4vw,30px)}.talk .go{justify-self:start}
+.pls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:var(--bg)}.pl{background:var(--deep);padding:10px 14px 12px;display:grid;gap:7px}.pl:last-child{text-align:right}.pl:last-child .pn{flex-direction:row-reverse}.pl:last-child .chs{justify-content:flex-end}
+.pn{display:flex;justify-content:space-between;gap:8px;font-weight:800}.pn b{overflow-wrap:anywhere}.pn em{font-style:normal;font-size:14px;white-space:nowrap}.up{color:var(--pop)}.dn{color:#ff9d8a}
+.pl i{height:14px;border-radius:9px;background:#8d2a50;overflow:hidden;display:block}.pl i u{display:block;height:100%;background:#ff7d9c;border-radius:9px}.pl:last-child i u{margin-left:auto}.mv{animation:mv .9s ease-out}@keyframes mv{from{width:var(--f)}}
+.chs{display:flex;gap:3px}.ch{display:grid;justify-items:center;line-height:1.1;font-size:17px;flex:0 1 29px;padding:3px 0;border-radius:8px;background:#7d2347;color:var(--paper)}.ch small{font-size:13px;opacity:.85}.ch.on{background:var(--pop);color:var(--ink)}
+.acs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:8px;margin-top:10px}.ac{background:var(--bg);color:var(--paper);border-radius:14px;padding:10px 14px;text-align:left;line-height:1.3}.ac:hover:not(:disabled){background:var(--deep)}.ac:disabled{opacity:.5;cursor:default}.ac b,.ac small{display:block}.ac small{font-size:13.5px}
+.talk{align-content:start}.act{border:2px solid var(--pop)}
+.who{display:flex;line-height:1.25;align-items:center;gap:10px;font-size:18px}.who svg{width:52px;flex:none;border-radius:12px}.who svg:last-child{transform:scaleX(-1)}
+.op small{display:block;font-size:14px;color:var(--soft);font-weight:600}
+.ops{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.op{background:#fff;border:2px solid #e9a3b4;border-radius:14px;padding:12px 16px;text-align:left;line-height:1.4}.op:hover{border-color:var(--ink);background:#fbffd9}
+.re{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center}.re svg{border-radius:14px}
+.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:26px;margin-top:22px;align-items:start}@media(max-width:720px){.res{grid-template-columns:1fr}}
+.big{font:400 clamp(76px,13vw,120px)/.9 Caprasimo,serif;color:var(--pop)}
+.ln{display:grid;gap:4px;margin:0 0 13px;font-size:15px}.ln span{display:flex;justify-content:space-between;gap:10px;font-weight:800}.ln i{height:10px;border-radius:9px;background:#f5bccb}.ln i u{display:block;height:100%;border-radius:9px;background:var(--bg)}
+.cps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin:20px 0}
+.cp{overflow:hidden}.cp div{padding:12px 16px 16px}.cp strong{font:400 34px/1 Caprasimo,serif}
+dialog{border:0;border-radius:18px;background:var(--paper);color:var(--ink);padding:22px;width:min(420px,calc(100vw - 32px))}dialog::backdrop{background:#3a0419cc}
+dialog form{display:grid;gap:12px}dialog label{display:grid;gap:4px;font-weight:600}dialog input,dialog select{min-height:44px;font-size:16px;border:2px solid #d98aa3;border-radius:10px;padding:6px 10px;background:#fff;width:100%}
+dialog .alt{border-color:var(--soft)}
+</style>
+<dialog id="rdl" aria-labelledby="rt"><h2 id="rt" style="font-size:26px">¿Empezar de nuevo?</h2><p id="rp" style="margin:10px 0 16px"></p>
+<div class="row"><button class="go" id="r1">Con gente nueva</button><button class="alt" id="r2">Con la misma gente</button><button class="alt" id="r0">Cancelar</button></div></dialog>
+<dialog id="dlg" aria-labelledby="dt"><form id="frm"><h2 id="dt" style="font-size:26px">Sumar a alguien</h2>
+<p id="dp"></p>
+<label>Nombre<input id="fn" maxlength="14" required autocomplete="off"></label>
+<label>Sol<select id="fs"></select></label><label>Luna<select id="fm"></select></label><label>Ascendente<select id="fa"></select></label><label>Venus<select id="fv"></select></label><label>Marte<select id="fr"></select></label><label>Qué busca<select id="fb"><option value="0">Algo serio</option><option value="1">Ver qué pasa</option><option value="2">Una aventura</option><option value="3">Amistad primero</option></select></label>
+<div class="row"><button class="go" id="fok">Sumar</button><button class="alt" type="button" id="fno">Cancelar</button></div></form></dialog>
+<script>
+{
+/* ---------- Datos: signos ---------- */
+const EL=['fuego','tierra','aire','agua'];
+// nombre, sol, luna, ascendente. El elemento es indice % 4
+const SG=[
+['Aries','Arranca antes de pensar y odia esperar.','Se enoja rápido y se le pasa más rápido todavía.','Entra como si llegara a una carrera.'],
+['Tauro','Va lento, disfruta y no cambia de opinión.','Necesita calma, comida rica y cero sobresaltos.','Transmite paz y huele bien.'],
+['Géminis','Tiene curiosidad por todo y mil pestañas abiertas.','Procesa lo que siente hablando, y mucho.','Te hace tres preguntas antes del hola.'],
+['Cáncer','Cuida a su gente y guarda cada recuerdo.','Siente todo, y si algo duele se mete para adentro.','Saluda bajito, pero te está leyendo.'],
+['Leo','Brilla, invita y le gusta que se note.','Necesita que le digan que es importante.','Se da vuelta medio salón cuando entra.'],
+['Virgo','Está en los detalles y quiere mejorar todo.','Se preocupa en silencio y ayuda con hechos.','Llega impecable y ya revisó las reseñas.'],
+['Libra','Busca armonía, belleza y buena compañía.','Le cuesta decir que algo le molestó.','Encanto puro y buenos modales.'],
+['Escorpio','Es intensidad: todo o nada.','Confía de a poco, pero cuando confía es para siempre.','Mirada fija y pocas palabras.'],
+['Sagitario','Vive con la valija lista y dice lo que piensa.','Necesita aire, risas y ningún drama.','Se ríe fuerte y habla con cualquiera.'],
+['Capricornio','Tiene un plan a diez años y lo cumple.','Le cuesta mostrar lo que siente, pero está siempre.','Parece una entrevista de trabajo, al principio.'],
+['Acuario','Piensa distinto y defiende su independencia.','Mira sus emociones como si fueran de otra persona.','Tiene un aire raro que intriga.'],
+['Piscis','Vive en las nubes y se conmueve con todo.','Absorbe el humor de quien tenga enfrente.','Llega flotando, quizás a otro lugar.']];
+const gl=i=>`<span class="gl" aria-hidden="true">${String.fromCodePoint(0x2648+i)}\uFE0E</span>`;
+// afinidad por distancia entre signos (0 a 6)
+const ASP=[[8,'Conjunción','se reconocen al toque'],[4,'Semisextil','hablan idiomas vecinos, no iguales'],[8,'Sextil','se entienden fácil'],[3,'Cuadratura','chocan, y a veces eso prende'],[10,'Trígono','fluye sin esfuerzo'],[3,'Quincuncio','cuesta encontrarle la vuelta'],[7,'Oposición','se atraen porque son lo contrario']];
+const asp=(x,y)=>{const d=Math.abs(x-y);return ASP[Math.min(d,12-d)]};
+/* ---------- Datos: gente ---------- */
+const NM=['Martina','Tomás','Lola','Bruno','Abril','Ciro','Renata','Fede','Juana','Teo','Malena','Iván','Pilar','Nico','Olivia','Dante','Catalina','Ramiro','Emilia','Gael','Uma','Joaquín','Valentina','Santino','Guadalupe','Lautaro','Delfina','Bautista','Clara','Facundo','Inés','Simón','Julieta','Mateo','Ámbar','Agustín','Paloma','Lisandro','Miranda','Benicio','Rocío','Octavio','Zoe','Elías','Violeta','Felipe','Nina','Salvador','Alma','Manuel','Frida','Lucio'],BEARD='Tomás Bruno Ciro Fede Teo Iván Nico Dante Ramiro Gael Joaquín Santino Lautaro Bautista Facundo Simón Mateo Agustín Lisandro Benicio Octavio Elías Felipe Salvador Manuel Lucio';
+const JB=['Trabaja en una veterinaria y habla de sus pacientes como si fueran colegas.','Da clases de historia y corrige películas en voz alta.','Programa videojuegos que nadie logra terminar.','Tiene un puesto de empanadas con lista de espera.','Restaura muebles viejos y les pone nombre.','Maneja ambulancias y no se asusta con nada.','Toca el bajo en una banda de cumbia.','Traduce novelas románticas y las critica.','Cuida las plantas del jardín botánico.','Vende seguros y conoce todas las desgracias posibles.','Hace radio de madrugada.','Entrena para una maratón desde hace seis años.','Diseña tapas de libros.','Atiende la ferretería de la familia.','Estudia medicina y duerme poco.','Arma crucigramas para el diario.','Pilotea drones para el campo.','Es árbitro de fútbol infantil y ya no le teme a nada.','Hace tatuajes chiquitos.','Afina pianos a domicilio.','Lleva la contabilidad de tres circos.','Da clases de tango a gente sin ritmo.','Cuida faros y contesta cartas de turistas.','Repara bicicletas en el garaje.','Hace el doblaje de dibujos animados.','Es guía en una bodega.','Estudia hongos.','Trabaja en una mudadora y conoce todas las casas.','Escribe discursos para otros.','Maneja un colectivo nocturno.','Vende antigüedades y nunca dice el precio.','Investiga volcanes, desde lejos.'];
+const TG={ruido:'el ruido y la gente',silencio:'el silencio',verde:'el aire libre',juego:'competir',romance:'lo romántico',comida:'comer rico',arte:'el arte'};
+const TN={ruido:'el ruido y la gente',silencio:'los lugares callados',verde:'los bichos y el pasto',juego:'la gente competitiva',romance:'lo cursi',comida:'las cenas largas',arte:'lo pretencioso'};
+/* ---------- Datos: rasgos extra ---------- */
+// Venus (cómo quiere) y Marte (cómo pelea), por signo
+const VE=['Va al frente: si gusta de alguien, se nota.','Quiere con piel, comida casera y constancia.','Se enamora de una buena conversación.','Quiere cuidando, y espera lo mismo.','Ama en grande y con público.','Demuestra cariño resolviendo problemas.','Cree en las flores, las cartas y las velas.','Quiere sin medias tintas.','Se enamora viajando y riéndose.','Tarda, pero cuando elige, elige.','Primero la amistad, después vemos.','Se enamora de la idea y después de la persona.'];
+const MA=['Discute ya, fuerte y corto.','Aguanta meses y un día explota.','Pelea con argumentos y sarcasmo.','Se ofende y espera que lo noten.','Pelea por orgullo, afloja con un elogio.','Saca la lista de todo lo que estuvo mal.','Evita el conflicto hasta que ya es tarde.','No grita: se acuerda.','Dice una verdad brutal y sigue como si nada.','Se pone distante y muy formal.','Se desconecta y desaparece un rato.','Se escapa, llora o cambia de tema.'];
+const PK={s:['Sol','el Sol, lo que cada uno es'],m:['Luna','la Luna, lo que cada uno siente'],a:['Ascendente','el Ascendente, la primera impresión'],ve:['Venus','Venus, la forma de querer'],ma:['Marte','Marte, la forma de pelear']};
+const BU=['algo serio','ver qué pasa','una aventura','amistad primero'],BM=[[10,5,1,7],[5,10,8,6],[1,8,10,3],[7,6,3,10]];
+const LG=['palabras lindas','tiempo a solas','que le den una mano','regalos con historia','abrazos y contacto'],LM=[[10,7,4,5,5],[7,10,5,4,7],[4,5,10,7,4],[5,4,7,10,4],[5,7,4,4,10]];
+const HN=['Sociable','Aventura','Orden','Romance'];
+const HK=[['a',[75,40,80,40]],['ma',[85,30,65,40]],['s',[40,85,35,45]],['ve',[60,50,40,85]]];
+const MN=['Pone nombre a los electrodomésticos.','Cuenta el final de las películas sin querer.','Llega siempre quince minutos antes.','Contesta audios de cinco minutos con un "ok".','Guarda todas las bolsitas.','Canta en la ducha con coreografía.','Corrige la ortografía ajena.','Come la pizza con cubiertos.','Saca fotos de cada plato.','Duerme con tres almohadas y ninguna es negociable.','Nunca termina el agua del vaso.','Habla con los perros de la calle.','Pierde las llaves una vez por día.','Lee los términos y condiciones.','Pone alarmas cada cuatro minutos.','Le sabe el horóscopo a todo el mundo.','Aplaude cuando aterriza el avión.','Discute con el GPS.'];
+const SC=[['Fue campeonato juvenil de ajedrez y no lo cuenta.','juego'],['Hace trampa en los juegos de mesa.','juego'],['Escribe poemas en las notas del celular.','romance'],['Guarda cartas de amor que nunca mandó.','romance'],['Hizo un retiro de diez días sin hablar.','silencio'],['Se esconde en el baño en las fiestas.','silencio'],['Fue DJ en casamientos.','ruido'],['Va a recitales sin avisarle a nadie.','ruido'],['Tiene once plantas y les habla.','verde'],['Acampa a solas dos veces por año.','verde'],['Hace ravioles a las tres de la mañana.','comida'],['Tiene una lista secreta de las mejores facturas.','comida'],['Pinta retratos y los esconde.','arte'],['Actuó en una obra que nadie vio.','arte']];
+/* ---------- Datos: noche de citas ---------- */
+// Tus mesas. [Ascendente, Luna, Sol]: pregunta, y por elemento (fuego, tierra, aire, agua): respuesta > si le gusta > si no
+const QS=[`¿Es tu primera vez en algo así?
+Sí, y me anoté sin pensarlo mucho.>Ja, yo igual. Si lo pensaba, no venía.>Ah, yo lo pensé como dos semanas.
+Sí. Leí bien cómo era antes de venir, igual.>Qué alivio, yo también leí todo.>Ah, mirá. Yo ni sabía que había reglas.
+La segunda. La primera fue un desastre, pero tengo una anécdota buenísima.>No, ahora me la tenés que contar.>Uh, espero no terminar siendo una anécdota.
+Sí, y casi me vuelvo desde la puerta.>A mí me pasó lo mismo. Qué bueno que te quedaste.>Bueno, tranqui, que no es para tanto.
+¿Y te gusta lo que hacés? De trabajo, digo.
+Me encanta. Cuando algo me gusta, me meto de cabeza.>Se te nota en la cara. Da gusto escucharte.>Uf, yo a las seis apago todo y chau.
+Sí. Me costó llegar a donde estoy, así que lo cuido.>Eso lo valoro un montón, en serio.>Claro. Suena un poco serio, ¿no?
+Me gusta, pero cada dos años me dan ganas de cambiar de rubro.>¡A mí también! ¿Cuál sería el próximo?>Uy, a mí tanto cambio me daría vértigo.
+Me gusta la gente con la que trabajo. Eso me sostiene.>Qué lindo eso. La gente es todo.>Ah, yo al trabajo voy a trabajar, la verdad.
+¿Qué hacés un finde normal?
+No tengo findes normales. El sábado terminé en Mar del Plata sin bolso.>¡No! Bueno, la próxima avisame.>Ay, yo sin bolso me muero.
+Feria a la mañana, cocino algo y a la tarde siesta.>Me acabás de describir mi sábado ideal.>Tranqui... un poquito tranqui para mí.
+Depende de quién me escriba primero. Siempre termino en algún lado.>Ja, sos de esa gente que conoce a todos.>Yo necesito saber el plan el jueves, como tarde.
+Poco. Veo a mi familia, o me quedo con una peli.>Me encanta. Yo soy muy de manta también.>Ah, yo en casa todo el día me subo por las paredes.
+¿Sos de por acá?
+No, me mudé hace un año. Junté las cosas y me vine.>Hay que animarse a eso. Qué bien.>¿Así, sin nada armado? Uf, qué nervios.
+Sí, de toda la vida. A tres cuadras de la casa de mis viejos.>Qué bueno, tenés tus lugares, tu gente.>¿Y nunca te dieron ganas de irte?
+Ya viví en cinco barrios. Te puedo hacer un ranking.>Dale, y yo te discuto el último puesto.>Cinco... ¿y ninguno te gustó para quedarte?
+Sí, y me da un poco de nostalgia cómo cambió todo.>A mí también. Extraño el kiosco de la esquina, mirá qué tontería.>Y bueno, las cosas cambian.
+¿Qué estás tomando?
+Un fernet. ¿Querés? Te pido uno.>Dale, me convenciste rápido.>No, gracias, recién llego. Más despacio.
+Agua con gas. Mañana me levanto temprano.>Yo igual, y me daba vergüenza decirlo.>Ah... bueno, salud con eso.
+Ni idea, le dije al de la barra que me sorprendiera.>Qué buena idea. ¿Me dejás probar?>Yo no podría, necesito saber qué tiene.
+Un vinito, para aflojar los nervios.>Brindo por eso. Yo voy por el segundo, por lo mismo.>Mirá vos. No parecía que tuvieras nervios.
+¿Y cómo vienen siendo las otras mesas?
+Esta es la que más me interesa, la verdad.>Bueno, bueno. Me puse como un tomate.>Eso se lo decís a todas las mesas, ¿no?
+Bien, gente agradable. Con dos charlé en serio.>Me gusta que no andes hablando mal de nadie.>Suena a informe de reunión.
+Una persona me mostró fotos de su auto cuatro minutos enteros.>¡A mí también! ¿El gris?>Pobre, capaz tenía nervios.
+Me cuesta un poco ir cambiando. Recién empezaba a conocer a alguien y sonaba el timbre.>Sí, te entiendo, es medio cruel eso.>A mí es lo que más me gusta, que sea rápido.
+¿Qué música venís escuchando?
+Cosas para saltar. Este año fui a seis recitales.>¿Seis? La próxima voy con vos.>Uf, a mí tanta gente junta me agota.
+Lo mismo de siempre. Tengo un disco que escucho hace diez años.>Me pasa igual. Si algo es bueno, ¿para qué cambiar?>¿Diez años el mismo? No sé si podría.
+De todo. Ayer estuve dos horas con música de Mali, no me preguntes cómo llegué.>No, sí te pregunto. Pasame la lista.>Ah, yo soy de música más normal.
+Temas tristes, aunque esté bien. Me gustan.>¡Gracias! Nadie me entiende cuando lo digo.>Ay, no, a mí me bajan.`,
+`¿Cómo estuvo tu semana?
+Una locura, no paré un segundo. Pero me gusta así.>Me contagiaste las pilas, mirá.>Me cansé de solo escucharte.
+Larga. Pero cerré varias cosas que tenía colgadas.>Uf, qué placer da eso, ¿no?>Bueno, bien. Productiva, digamos.
+Rara. Me peleé con el del cable y terminamos hablando de su divorcio.>Pará, necesito toda esa historia.>¿Y te arregló el cable, al menos?
+Un poco pesada. Tenía ganas de que me pasara algo lindo.>Ojalá sea esto, entonces.>Uy. No sé bien qué decirte.
+¿Qué hacés cuando tenés un día malo?
+Salgo a correr, o a caminar rápido. Me lo saco del cuerpo.>Yo igual. Si no me muevo, exploto.>A mí en un día malo no me sacás de la cama.
+Me baño, cocino algo rico y me acuesto temprano.>Qué bien te cuidás. Lo voy a copiar.>¿Y hablar con alguien, no?
+Llamo a una amiga y se lo cuento con lujo de detalles.>Obvio. Hasta que no lo contás, no pasó.>Yo prefiero que ni me pregunten.
+Lloro un rato. En serio, me sirve.>Qué bueno que lo digas así, tan natural.>Ah. A mí me cuesta mucho eso.
+Y cuando te enojás, ¿cómo sos?
+Levanto la voz, y a los cinco minutos ya se me pasó.>Prefiero eso, por lejos. Yo también soy así.>Uf, a mí los gritos me cierran.
+Me callo hasta que se me ordena la cabeza. Después lo hablo.>Me parece re sano, la verdad.>A mí el silencio me pone peor.
+Discuto, pero me tiento de risa en la mitad.>Ja, entonces con vos no se puede pelear en serio.>Mmm, si estoy mal y te reís, me enojo más.
+Me pongo mal yo. Me angustia pelearme con alguien que quiero.>A mí me pasa igual. Después no duermo.>¿Y no lo decís en el momento?
+¿Te cuesta conocer gente nueva?
+Cero. Hablo hasta en el ascensor.>¡Yo también! Mis amigos no me soportan.>Ah, sos de esas personas. Yo miro el piso.
+Un poco. Necesito tiempo para confiar.>Está bien. A mí tampoco me gusta apurar.>Bueno, acá mucho tiempo no tenemos.
+No, me encanta. Todo el mundo tiene algo raro para contar.>Es verdad. ¿Y yo qué tendría?>Yo no sé si quiero que me encuentren lo raro.
+Sí, pero cuando conecto con alguien me doy cuenta enseguida.>¿Y ahora qué te parece?>Qué suerte. Yo nunca me doy cuenta de nada.
+¿Hace mucho que no salís con alguien?
+Unos meses. Pero ya tenía ganas de salir otra vez, por eso vine.>Bien ahí. Hay que mandarse.>Ah, rápido. Yo tardo bastante más.
+Un par de años. No quería estar con alguien por estar.>Te entiendo perfecto. Yo pienso lo mismo.>Dos años es un montón, ¿no?
+Salgo, pero nada que pase de la tercera cita. Es una maldición.>Ja, bueno, la cuarta la organizo yo.>Mmm. ¿Y no serás vos?
+Sí. La última me dolió, me tomé un tiempo.>Gracias por contármelo. Yo vengo de algo parecido.>Uy, perdón, no quería tocar ese tema.
+¿Sos de extrañar?
+No mucho. Si extraño a alguien, voy y lo veo.>Ay, me encanta. Tan simple como eso.>Qué fácil lo hacés sonar.
+Extraño lugares. La casa de mi abuela, sobre todo.>Uf, el olor de esa casa, ¿no? Yo igual.>Yo soy más de mirar para adelante.
+Le mando un audio de siete minutos y se me pasa.>¡Siete! Yo te contesto con uno de ocho.>Ay, no, yo a los audios les tengo terror.
+Muchísimo. Extraño hasta a gente que vi ayer.>Qué ternura. Yo soy bastante así también.>Ah... yo necesito bastante espacio, eh.
+¿Qué es lo primero que mirás en alguien?
+Si me sostiene la mirada. Vos la sostenés.>Es que vos tampoco la bajás.>Ahora me da vergüenza mirarte.
+Cómo trata al mozo. No falla.>¡Totalmente! Eso te dice todo.>Uy, ¿me estabas tomando examen?
+Si me hace reír en los primeros dos minutos.>¿Y? ¿Cómo vengo?>Uh, qué presión.
+Las manos. No sé por qué, me dan confianza.>Qué lindo detalle. Ahora me miro las mías.>Ah, mirá. Nunca me fijé en eso.`,
+`¿Cómo te imaginás de acá a cinco años?
+Ni idea, y me encanta no saber.>Brindo por eso. Yo tampoco sé.>A mí no saber me quita el sueño.
+Con una casa propia, aunque sea chiquita.>Yo estoy ahorrando para lo mismo.>Claro. Yo no me veo tan en un solo lugar.
+Haciendo algo que hoy todavía no se me ocurrió.>Qué buena respuesta. Me la robo.>Pero ¿algún plan tenés?
+Con alguien al lado, para qué te voy a mentir.>A mí también me gustaría eso.>Ah, bueno. Yo por ahora estoy bien así.
+¿Vivirías con alguien?
+Sí, y sin esperar tres años. Si va, va.>Pienso igual. ¿Para qué dar tantas vueltas?>Epa. Yo tardaría bastante más.
+Sí, pero hablando antes de plata y de quién limpia.>Gracias por decirlo. Nadie habla de eso y después se pelean.>Muy romántico no suena, eh.
+Sí, pero con mi cuarto para hacer mis cosas.>¡Sí! Juntos, pero cada cual con su puerta.>Mmm, a mí me gusta compartir todo.
+Me encantaría. Desayunar con alguien me parece lo mejor del mundo.>Ay, sí, el desayuno. Yo hago el café.>Yo a la mañana no hablo con nadie, te aviso.
+¿Qué es lo que no te bancás en una pareja?
+Que no se juegue. Las vueltas me matan.>Por favor, sí. Decime que sí o que no.>A veces una persona necesita su tiempo, ¿no?
+Que me digan una cosa y hagan otra.>Eso mismo. La palabra es la palabra.>Uf, bueno, a todos nos pasa alguna vez.
+Que no haya de qué hablar. Esas cenas en silencio, no.>Con vos no parece que vaya a pasar.>A mí un silencio lindo me gusta.
+Que me hagan sentir que exagero.>Te entiendo. Eso duele un montón.>Bueno, a veces pasa que se exagera.
+Si nos vemos de nuevo, ¿qué hacemos?
+Algo que ninguno haya hecho nunca. Escalar, ponele.>¡Vamos! Me da miedo, pero vamos.>¿Y un café? ¿Un café no puede ser?
+Conozco un lugar de pastas que no falla. Reservo yo.>Me ganaste con lo de reservo yo.>Ah, rico. Pensé en algo menos clásico.
+Nos bajamos en una estación cualquiera y vemos qué hay.>Me encanta. ¿Y si no hay nada?>¿Y si no hay nada?
+Algo tranquilo, donde se pueda hablar sin timbre.>Sí, por favor. Me quedé con ganas de más.>Yo saldría a hacer algo, hablar ya hablamos.
+¿Y qué te pone feliz? Algo simple, digo.
+Manejar de noche con la música al palo.>Uh, sí, con la ventanilla baja.>A mí manejar me estresa, imaginate de noche.
+Sábanas limpias. No me juzgues.>Jamás. Recién cambiadas y con la ducha hecha.>Bueno... es simple, sí.
+Que un desconocido me cuente algo insólito en el colectivo.>¡Me pasa siempre! Debo tener cara de algo.>Yo me pongo los auriculares justo para eso.
+Que alguien se acuerde de algo chiquito que le conté.>Qué lindo. Me lo voy a acordar, entonces.>Uy, yo soy un desastre para acordarme.
+¿Qué fue lo último que te entusiasmó mucho?
+Empecé boxeo hace un mes y no puedo parar.>¡No! Yo hace rato que quiero ir. Llevame.>Ah, guarda. Mejor no te hago enojar.
+Armé una mesa con mis manos. Un poco chueca, pero la uso.>Qué lindo comer en algo que hiciste vos.>Qué paciencia, yo ya la habría comprado.
+Un podcast sobre naufragios. Preguntame lo que quieras.>Bueno, contame el peor.>¿Naufragios? Qué particular.
+Mi sobrina aprendió a decir mi nombre. Lo dice pésimo.>Ay, me muero de amor. ¿Cómo lo dice?>Ah, qué bien. Yo con los chicos, más o menos.
+¿Harías un viaje con alguien que recién conocés?
+Sí. ¿Cuándo salimos?>Me hacés reír, pero mirá que te digo que sí.>Epa, ni sé tu apellido.
+Uno cortito primero, a ver cómo nos llevamos.>Me parece lo más sensato del mundo.>Cuánta precaución, ¿no?
+Ya lo hice. Terminamos mal, pero el viaje fue increíble.>Eso quiero escuchar. ¿Adónde fueron?>No me estás convenciendo, eh.
+Si me siento a gusto, sí. Eso se nota enseguida.>Sí, se nota. Yo acá estoy a gusto.>Yo no sé si me daría cuenta tan rápido.`].map(t=>{const L=t.split('\n'),o=[];for(let i=0;i<L.length;i+=5)o.push([L[i],...L.slice(i+1,i+5).map(x=>x.split('>'))]);return o});
+// cómo saluda cada elemento, cómo engancha la pregunta siguiente y cómo se despide [no, más o menos, sí]
+const HI=['¡Hola! Soy {Q}. {P}, ¿no?','Hola, {P}. Soy {Q}, un gusto.','¡{P}! Te leí el cartelito. Yo soy {Q}.','Hola... soy {Q}. ¿{P}, me dijiste?'];
+const GO=[['Bueno, a ver, otra cosa.','Cambio de tema.','Eh... te pregunto otra.'],['Che, y contame.','Ahora te pregunto yo algo más personal.','Ya que estamos, te pregunto.']];
+const BY=[['Bueno, sonó. Que te vaya bien, eh.','Ahí está el timbre. Un gusto.','Listo, me toca la otra mesa. Suerte.'],['Uh, ya sonó. Estuvo bien la charla.','El timbre. Capaz nos cruzamos a la salida.','Bueno, me tengo que mover. Me caíste bien.'],['No, ¿ya? Se me pasó volando. Te busco después.','Uf, el timbre. Justo ahora. Yo a vos te anoto.','No me quiero levantar. ¿Hablamos a la salida?']];
+// Las otras mesas, por elemento de quien arranca: inicio > (sí) respuesta > cierre > (más o menos) ... > (no) ...
+const TK=[`¿Cuánto falta para que suene? Ya quiero que me caigas bien.>Vas bien, te quedan seis minutos y ya me reí.>Entonces los otros cinco los usamos para elegir dónde cenar.>Tranqui, no hay apuro. Contame algo.>Bueno, dale. Empezá vos, que yo me acelero.>¿Siempre arrancás así?>Sí. Bueno, veo que no funcionó.
+Te digo la verdad, vine porque perdí una apuesta.>Ja, ¿y qué pasa si te gusta alguien?>Y, voy a tener que agradecerle a mi hermano. Lo odio.>¿Cuál era la apuesta?>Que no me animaba a venir. Y acá me ves.>Ah. O sea que no querías venir.>No, a ver, dicho así suena feo.
+¿Hacés algún deporte?>Escalo. Los martes. ¿Querés venir?>¿Este martes? Voy. Decime qué llevo.>Camino bastante. ¿Cuenta?>Cuenta. Aunque te voy a querer llevar a correr.>No, nada. Odio transpirar.>Ah. Yo entreno seis días por semana.
+¿Qué es lo más loco que hiciste este año?>Renuncié y me fui un mes a Brasil.>No te puedo creer. Yo casi hago lo mismo en marzo.>Me corté el pelo en casa. No salió bien.>Yo lo veo bien, eh. De lejos, por lo menos.>No soy de hacer locuras, la verdad.>Bueno. ¿Y algo un poquito loco? ¿Nada?
+Si pudieras irte de acá ahora, ¿adónde irías?>A la costa. Llegamos para ver el amanecer.>¿"Llegamos"? Busco las llaves.>A casa, creo. Tuve un día largo.>Te entiendo. Igual quedate un ratito más.>¿Ya te querés ir?>No, no, era una pregunta nomás.
+Me gusta ir de frente: ¿te gusta alguien de acá?>Hace dos minutos, no. Ahora tengo una duda.>Bueno, eso me sirve. Me sirve mucho.>Todavía no sé, recién voy por la mitad.>Está bien. Acordate de esta mesa.>Uf, qué pregunta para arrancar.>Perdón, soy así. Sin filtro.`,
+`¿Comiste algo? Las empanadas están buenas.>¡Sí! Las de humita. Me guardé una en una servilleta.>No sabés lo bien que me cae eso que acabás de decir.>Todavía no. ¿Me recomendás alguna?>Carne cortada a cuchillo. Después me decís.>No como harinas a la noche.>Ah. Bueno, también hay aceitunas.
+¿Venís de lejos?>Una hora de tren. Pero valió la pena, creo.>Mirá que a la vuelta te puedo acercar.>Más o menos, media hora.>Ah, no es tanto. Yo vine caminando.>Sí, y ya estoy pensando en la vuelta.>Uh. Bueno, por lo menos no llueve.
+¿Tenés plantas? Yo ya no sé dónde ponerlas.>Diecisiete. Te puedo pasar un gajo de potus.>Trato hecho. Yo tengo una suculenta que te va a encantar.>Una, y sobrevive de milagro.>Es el riego. Siempre es el riego. Te enseño.>Se me mueren todas. Me aburren un poco.>Ah... bueno, no son para todos.
+¿Cocinás o pedís?>Cocino. Los domingos hago fideos a mano.>Yo hago la salsa de mi abuela. Dejámelo ahí.>Mitad y mitad. Me salen tres platos.>Con tres platos zafás la semana. Está muy bien.>Pido. La cocina la uso para guardar cajas.>Uy, qué dolor me diste.
+Yo no soy de estas cosas, te aviso. Prefiero algo más tranquilo.>Menos mal. Yo hace una hora que quiero sentarme en un sillón.>¿Viste el que está al lado de la barra? Vamos después.>Para mí está divertido, pero te entiendo.>Sí, no está mal. Es la música, que está fuerte.>A mí me encanta el ruido, me da energía.>Claro. Somos muy distintos en eso.
+¿Qué hacés los domingos?>Mate, diario y no contestarle a nadie.>Creo que hacemos el mismo domingo en casas distintas.>A veces almuerzo familiar, a veces nada.>Yo tengo almuerzo fijo. Somos catorce, imaginate.>Domingo salgo del boliche a las ocho, así que duermo.>A esa hora yo ya estoy regando.`,
+`Vi que te reías en la otra mesa. ¿Qué te contaron?>Que tiene un loro que canta el himno. No podía más.>¿Entero? ¿Con la introducción? Necesito conocer a ese loro.>Nada, una pavada de un casamiento.>Las pavadas de casamientos son las mejores. Contame.>Era risa de nervios, en realidad.>Ah, uh. Bueno, acá te podés reír de verdad.
+¿Qué estás leyendo? O viendo, o lo que sea.>Una novela de espías. No duermo hace tres días.>Pará, ¿la del tren? ¡Yo también! No me cuentes el final.>Una serie que me recomendó todo el mundo. Está bien.>"Está bien" es lo peor que le podés decir a una serie.>Nada, ando sin tiempo.>¿Nada, nada? Bueno. ¿Y música?
+¿Sos de contestar mensajes o de dejar en visto?>Contesto en el momento, y si es un buen día, con sticker.>Perfecto. Tengo una colección de stickers que da miedo.>Contesto, pero capaz a la noche.>A la noche está bien. Yo escribo de noche.>Dejo en visto. No me doy cuenta.>Ah, entonces sos vos la persona de la que hablan todos.
+¿Creés en esto de los signos?>No creo, pero me sé el tuyo desde que te sentaste.>¡A ver! Si acertás, te invito un trago.>Un poco. Cuando me conviene.>Es la única forma sana de creer.>No, me parece una pavada.>Elegiste un lugar raro para venir a decirlo.
+Tengo una pregunta tonta: ¿el mate dulce o amargo?>Amargo. Con dulce no podemos seguir hablando.>Uf, menos mal. Ya me estaba por levantar.>Amargo, pero si me lo dan dulce lo tomo.>Qué diplomacia. A vos te invitan a todos lados.>No tomo mate.>¿Cómo que no...? Bueno. Respiro. Seguí.
+¿Cuántos idiomas hablás?>Dos y medio. El medio es italiano con las manos.>Ja, ese también lo hablo. Mirá: así, así y así.>Castellano, y un inglés para salir del paso.>Con eso ya pedís comida en medio mundo.>Uno, y con uno me alcanza.>Bueno, sí. También es verdad.`,
+`Perdón, estoy con nervios. No sé bien qué se pregunta.>Yo tampoco. Podemos estar con nervios los dos.>Ay, qué bueno. Ya me siento mejor.>Preguntame cualquier cosa, no muerdo.>Bueno... ¿cómo venís? ¿La estás pasando bien?>Y, lo que quieras. Son siete minutos.>Sí, claro. Perdón. Me quedé en blanco.
+¿Tenés mascotas?>Un perro viejito. Duerme conmigo, te aviso.>¿Tenés fotos? Mostrame ya, por favor.>Un gato, pero hace la suya.>Igual te quieren, eh. A su manera.>No, me dan un poco de impresión.>Ah. Yo tengo tres.
+Tenés cara de haber tenido un día largo.>Sí... qué raro que alguien se dé cuenta. Gracias.>Acá no hace falta disimular. Contame, si querés.>Un poco. Se me nota, ¿no?>Apenas. Igual te queda bien.>¿Tan mal me veo?>¡No! No quise decir eso. Ay, perdón.
+¿Con quién viniste?>Con mi hermana. Es esa que nos está mirando.>¡Hola, hermana! Qué lindo que te acompañe.>Vine por mi cuenta. Me daba menos vergüenza así.>Qué valiente. Yo le pedí a una amiga que me dejara en la puerta.>¿Qué, hay que venir con alguien?>No, no, preguntaba nomás.
+Esta canción me hace acordar a mi infancia.>A mí a la cocina de mi vieja, con la radio prendida.>Exacto, eso. La radio y olor a tuco.>La conozco, creo. ¿De quién es?>No me acuerdo nunca. Después la buscamos.>No la soporto, la pasaban en todos lados.>Ah, mirá. Bueno, ya termina.
+¿Vos llorás con las películas?>Lloré con una de autitos. No te digo más.>Yo con una publicidad de yerba. Somos un peligro.>Con alguna. Si hay perros, seguro.>Ay, si hay perros yo ni la empiezo.>Nunca. Son actores.>Sí, ya sé que son actores.`].map(t=>t.split('\n').map(x=>x.split('>')));
+/* ---------- Datos: lugares. e = cuánto le gusta a cada elemento ---------- */
+const SP=[
+{n:'Karting nocturno',d:'Cascos, goma quemada y ganas de ganar.',e:[3,1,2,0],t:['juego','ruido']},
+{n:'Bodegón de barrio',d:'Milanesa para dos, vino de la casa y mozo de toda la vida.',e:[1,3,1,2],t:['comida','ruido']},
+{n:'Observatorio',d:'Un telescopio, una manta y Saturno.',e:[1,1,3,3],t:['silencio','romance']},
+{n:'Karaoke',d:'Dos micrófonos y ninguna vergüenza.',e:[3,0,3,1],t:['ruido','arte']},
+{n:'Bote en el lago',d:'Dos remos, unos patos y ningún lugar donde esconderse.',e:[2,1,1,3],t:['verde','romance']},
+{n:'Taller de cerámica',d:'Barro hasta los codos y una taza torcida de recuerdo.',e:[0,3,1,3],t:['arte','silencio']},
+{n:'Noche de museo',d:'Salas vacías y opiniones sobre cada cuadro.',e:[1,2,3,1],t:['arte','silencio']},
+{n:'Picnic y paletas',d:'Mantel, sándwiches y un partido que se pone serio.',e:[3,2,2,1],t:['verde','juego','comida']}];
+/* ---------- Datos: escenas. opciones en orden fuego, tierra, aire, agua ---------- */
+const EV=[[
+['{A} llega veinte minutos tarde','{B} ya leyó la carta entera, dos veces. Hay que salvar la entrada.',['¡Perdón! Te lo compenso ya: levantate, que te llevo a un lugar mejor.','Se cortó el subte y me quedé sin señal. La primera ronda la pago yo.','Mi reloj y yo estamos en terapia de pareja. Venimos mal.','Te dejé esperando un montón. ¿Cómo estás? ¿Te cayó mal?'],'A'],
+['El saludo sale mal','{A} fue al beso, {B} estiró la mano. Terminaron chocando frentes.',['No, no, esto lo hacemos de nuevo. Vení, abrazo como corresponde.','Bueno, ya está. ¿Nos sentamos ahí, que hay lugar?','Le doy un 4 al aterrizaje, pero un 9 a la valentía.','Perdón, es que estoy con nervios. ¿Vos también?'],'A'],
+['Silencio después del hola','Pasaron nueve segundos. {B} mira el techo con mucho interés.',['Te desafío: contame algo que no le cuentes a nadie.','¿Y vos de qué trabajás? Contame cómo es un día tuyo.','¿Sabías que los pulpos tienen tres corazones?','No hace falta llenar el silencio. Acá con vos se está bien.'],'A'],
+['Vinieron con la misma campera','Mismo color, mismo talle. La gente piensa que son un equipo.',['¡Foto ya! Pose de superhéroes, dale.','¿Dónde la compraste? A mí me salió carísima.','Si preguntan, somos inspectores de camperas y vos sos mi jefatura.','Para mí es una linda señal. Te lo digo en serio.'],'A'],
+['Aparece un ex en la puerta','Es el ex de {B}, saluda y se queda un rato de más.',['Ya saludé yo, ya saludaste vos. ¿Entramos? Esta noche es nuestra.','Voy pidiendo la mesa, así tenés una excusa para cortar.','Tu pasado tiene una puntualidad admirable.','¿Querés un minuto? Te espero, no hay apuro.'],'A'],
+['{A} se olvidó cómo se llama {B}','Dijo un nombre. No era ese. Empezaba parecido.',['Me equivoqué de nombre, qué papelón. ¡{B}! Brindemos y arrancamos de cero.','{B}. Perdón. Ya te agendo bien, con apellido y todo.','Propongo que hoy los dos usemos nombres falsos. Yo soy Ramón.','Perdón, {B}. Me gustaste y se me borró todo.'],'A'],
+['{A} trajo a un amigo','"Pasaba por acá", dice el amigo, y se sienta en el medio.',['Tranqui, {B}: mi amigo ya se va. Ahora mismo. Chau, amigo.','Le damos diez minutos de reloj y le pido un auto, ¿te parece?','Usémoslo de conductor: que nos haga preguntas y gana quien conteste mejor.','Te confieso algo: le pedí que viniera porque me daba miedo venir sin nadie.'],'A'],
+['Empieza a llover fuerte','No hay paraguas. {B} se había peinado una hora.',['¡Corramos! ¡Total ya nos mojamos!','Vení, metámonos bajo ese techo. Pido dos cafés y esperamos.','Atención: se registran chaparrones sobre un peinado de una hora.','Tomá mi abrigo, ponételo vos. No quiero que tengas frío.'],'A']],
+[
+['{A} choca a {B} en la última curva','{B} iba ganando. Se saca el casco despacio y no dice nada.',['¡Revancha ya! Y esta vez no me vas a ver ni el polvo.','¿Te golpeaste? Vamos a boxes, y la próxima vuelta largás adelante.','¡Increíble maniobra, señores! ¡El público pide un penal!','Perdón. Ibas ganando y sé que te importaba.'],'A'],
+['Queda una sola milanesa','{A} ya la pinchó. {B} la venía mirando hace rato.',['Piedra, papel o tijera. Quien gana se la come entera.','La corto justo al medio y pido otra porción para los dos.','Que decida el mozo. Señor juez, yo alego hambre extrema.','Tomala vos. Vi cómo la mirabas.'],'A'],
+['Se nubla justo cuando llegan','Adiós, Saturno. {B} había esperado esto toda la semana.',['Subamos al auto y persigamos un claro. ¡Alguno tiene que haber!','Pregunto qué otra noche abren y te reservo dos lugares.','Mirá esa mancha del techo: es la constelación de la Humedad Mayor.','Vení, compartimos la manta. Contame por qué te importaba tanto.'],'A'],
+['{A} desafina y se corta la música','Todo el bar mira. {B} tiene el segundo micrófono en la mano.',['¡Dame ese tema! Subo con vos y cantamos el doble de fuerte.','Pido que arreglen el equipo y te traigo agua. Respirá.','Y el premio a la nota más valiente de la noche es para... ¡{A}!','Dame la mano. La terminamos bajito, vos y yo.'],'B'],
+['Se cae un remo al agua','El bote gira. Un pato los juzga. A {A} se le tensa la mandíbula.',['¡Yo lo busco! ¡Sostenete, que me tiro!','Remamos con las manos: vos de ese lado, yo de este. A la orilla.','Nombro capitán al pato. Reclamos, con su plumaje.','No hay apuro, {A}. Acá con vos estoy bien.'],'B'],
+['Se desarma la taza de {A}','Media hora de trabajo, ahora un charquito. {A} dice que no pasa nada. Pasa.',['¡Aplasto la mía también! Hagamos una gigante entre los dos.','Mirá, el barro se centra así. Poné las manos acá y probamos de nuevo.','Esto es arte conceptual. Se llama "Lunes" y vale una fortuna.','A mí me gustaba tu taza. Da bronca, ¿no?'],'B'],
+['{B} se emociona con un cuadro','Se le llenan los ojos. {A} pensaba que era una mancha.',['¿Qué te está pasando con ese cuadro? Decímelo sin vueltas.','Vení, sentémonos en ese banco. Tomá un pañuelo.','Yo solo veo una mancha. ¿Me explicás qué ves vos?','No hace falta que digas nada. Me quedo acá al lado.'],'A'],
+['{B} pierde 11 a 2 y tira la paleta','Dice que fue el viento. No había viento.',['Otro partido. Y no te pienso regalar ni un punto.','Pausa. Comamos un sándwich, que con hambre nadie juega bien.','Voy a presentar una queja formal contra el viento.','A mí también me cuesta perder. Te entiendo.'],'A']],
+[
+['Llega la cuenta','{A} quiere dividir hasta el último centavo. {B} lo toma como una señal.',['Te digo la verdad: que cuentes los centavos me incomodó.','Hagamos simple: hoy pago yo, la próxima pagás vos.','Sorteémoslo: paga quien adivine peor el precio del flan.','En mi casa, invitar era una forma de querer. ¿Cómo era en la tuya?'],'B'],
+['Hinchas de clubes rivales','{A} lo dice al pasar. {B} apoya el vaso muy despacio.',['Te apuesto una cena al próximo clásico. ¿Te animás?','Hagamos un pacto: los domingos, cada cual ve su partido.','Un minuto cada uno defendiendo al club del otro. Empezá vos.','A mí me llevó mi abuelo a la cancha. ¿A vos quién te llevó?'],'A'],
+['{A} sueña con irse a vivir afuera','{B} no se va del barrio ni por un premio.',['Vámonos juntos un finde, ya. Elegí fecha.','Yo pensaba irme en dos años. ¿Vos qué tiempos manejás?','Imaginate: vos y yo con un puesto de panchos en Islandia.','¿Qué es lo que más te dolería dejar del barrio?'],'A'],
+['{B} mira el celular por tercera vez','{A} deja de contar su historia por la mitad.',['Si preferís el teléfono, seguimos otro día. Decímelo.','¿Guardamos los dos celulares en la mochila hasta el postre?','...y entonces entró en escena tu celular, el villano de esta historia.','¿Pasó algo? Si es importante, atendé tranqui.'],'A'],
+['{A} lleva media hora hablando de su trabajo','{B} ya conoce a todo el equipo por nombre y apellido.',['Pará, {A}: ahora me toca a mí.','¿Pedimos el postre y cambiamos de tema?','Dejame adivinar quién es el villano de tu oficina.','Te noto con mucho peso encima. ¿Estás bien?'],'B'],
+['Alguien dijo "casamiento"','Fue {B}. Hablaba de un primo, pero la palabra ya está en el aire.',['¿Casamiento? Te digo lo que pienso, sin filtro, y después vos.','Yo en unos años quiero una casa y algo estable. ¿Y vos?','Organicemos la peor fiesta posible: vos elegís la banda, yo el catering.','Te confieso que esa palabra me mueve cosas. ¿A vos también?'],'A'],
+['{B} tiene seis gatos','{A} estornuda con solo escuchar el número.',['¡Quiero conocerlos hoy! Llevo pañuelos y listo.','Tengo alergia, pero hay pastillas. Y me ofrezco para la aspiradora.','Necesito un ranking de los seis por carisma. Empezá por el peor.','¿Cómo llegó cada uno a tu casa? Contame.'],'A'],
+['{A} habla de su ex por cuarta vez','{B} ya sabe el signo, el trabajo y el número de calzado.',['{A}, yo vine a conocerte a vos, no a tu ex.','Pongamos una regla: cero ex hasta el postre.','¿A la segunda cita viene tu ex o mando un resumen?','¿Todavía te duele? Podés contarme.'],'B']]];
+[0,1,3,7].forEach(i=>EV[2][i].k='ma');
+const HOW=['de frente','con algo concreto','con humor y charla','con ternura'];
+// reacciones [nivel bajo, medio, alto][elemento de la persona]
+const RX=[
+[['Se le apagó el entusiasmo: quería más acción.','Quería que se acabara ese ratito.'],['Le pareció poco serio y cruzó los brazos.','Miró la hora. Dos veces.'],['Sintió que se le cortaba el aire.','Se quedó sin tema, y eso es grave.'],['Sonrió para afuera, pero por dentro se cerró.','Se guardó algo que no va a decir hoy.']],
+[['Zafó, aunque le faltó chispa.','Asintió, ya pensando en lo que sigue.'],['Lo aceptó, con reservas.','No le encantó, pero le sirvió.'],['Le causó algo de gracia.','Lo dejó pasar y cambió de tema.'],['Agradeció el gesto, sin soltarse del todo.','Aflojó un poquito los hombros.']],
+[['Se le encendió la cara: así sí.','Se rió fuerte y se acercó un paso.'],['Se relajó por primera vez en la noche.','Pensó: "con esta persona se puede contar".'],['Le brillaron los ojos y ya no paró de hablar.','Retrucó al instante. Hay ping-pong.'],['Bajó la guardia por completo.','Se le ablandó la mirada y se quedó cerca.']]];
+// cuánto le llega cada estilo [persona][opción]
+const FIT=[[5,2,4,1],[1,5,2,4],[4,1,5,2],[1,4,2,5]];
+const TI=[[80,'Flechazo escrito en el cielo',['Tres meses después adoptaron un perro y discuten cómo se llama.','Perdieron el último colectivo a propósito. Volvieron caminando de la mano.']],
+[65,'Hay segunda cita',['Se escribieron antes de llegar a sus casas.','Quedaron para el jueves. Ninguno quiso esperar al sábado.']],
+[50,'Algo hay, pero despacio',['Se dieron un abrazo un poco más largo de lo normal. Veremos.','Dijeron "hablamos" y, contra todo pronóstico, hablaron.']],
+[36,'Quedó en amistad',['Ahora comparten memes y ningún interés romántico.','Terminaron armando un grupo de estudio. Algo es algo.']],
+[0,'Mejor que no se crucen',['Los dos se fueron por la misma puerta, fingiendo que no.','Uno pidió el auto en el postre. El otro lo compartió, por error.']]];
+const tier=n=>TI.find(t=>n>=t[0]);
+/* ---------- Dibujo: personas ---------- */
+const SK=['#ffd9bd','#f2b98f','#d9946a','#a9673f','#75432a','#eab09a','#5a3220'],SD=['#f0b896','#dc9a6e','#bb7650','#8a4f2e','#58301d','#c98a72','#3f2115'],HC=['#2a1a1d','#5b2f1d','#a5562a','#e3b04b','#d8432f','#eee3da','#255f6b','#e06a9a','#8f8b94','#3d4a8f'],CO=['#ff5b3a','#c98f45','#79cbe6','#4a68dc'],CD=['#c93a1e','#9a6727','#4a9fbe','#304bb0'];
+const HB=['M50 92C44 40 78 26 100 26s56 14 50 66c0 30 6 52 12 80H38c6-28 12-50 12-80Z','M48 94C42 42 76 28 100 28s58 14 52 66c1 22 2 32-5 42H53c-7-10-6-20-5-42Z',
+'M100 14c22 0 34 10 40 20 18 6 24 26 18 40 8 18-2 40-18 44H60c-16-4-26-26-18-44-6-14 0-34 18-40 6-10 18-20 40-20Z','','M100 8a21 21 0 1 1 0 42 21 21 0 0 1 0-42Z','','M136 44c30-6 40 24 30 46-6 16 4 28-6 46-16-6-24-22-20-40Z','','','M58 96c-14 10-20 40-12 66 8 4 14 0 14-8 2-20 4-40 8-52ZM142 96c14 10 20 40 12 66-8 4-14 0-14-8-2-20-4-40-8-52Z','','M100 20c26-4 44 10 48 28 16 12 14 32 8 42 12 16 8 36-2 44 2 18-12 30-26 28H72c-14 2-28-10-26-28-10-8-14-28-2-44-6-10-8-30 8-42 4-18 22-32 48-28Z'];
+const HF=['M58 96C52 50 78 40 100 40s48 10 42 56c-3-14-6-19-9-22-20 7-46 7-66 0-4 4-7 10-9 22Z','M58 98C52 50 76 38 104 40c30 0 42 24 38 58-6-20-16-28-30-32-14 12-36 16-46 18-4 4-6 8-8 14Z','M60 84C56 56 76 44 100 44s44 12 40 40c-6-6-10-12-14-16-8 4-14 2-20-2-8 6-16 6-22 2-6 6-14 8-24 16Z','M59 90C52 52 78 38 104 40c30 0 42 22 37 50-5-14-13-20-27-23-20 3-46 4-55 23Z','M59 92C54 50 78 38 100 38s46 12 41 54c-6-18-18-28-41-30-23 2-35 12-41 30Z','M60 82C58 50 80 43 100 43s42 7 40 39c-6-13-12-18-20-20-14-3-26-3-40 0-8 2-14 7-20 20Z','M58 94C53 50 78 38 102 39c28 0 44 18 39 55-8-10-14-20-17-28-18 8-44 6-54 8-6 4-10 12-12 20Z','M60 86C50 62 60 40 82 37c12-17 52-12 55 8 9 8 8 26 4 41-4-12-8-18-13-22-20 4-42 2-58 0-4 6-8 12-10 22Z','','M58 96C52 50 78 40 100 40s48 10 42 56c-6-18-20-30-42-44-22 14-36 26-42 44Z','M84 62C78 30 88 8 104 6c18 2 22 30 14 56-10-6-24-6-34 0Z','M60 84C56 56 76 44 100 44s44 12 40 40c-6-6-10-12-14-16-8 4-14 2-20-2-8 6-16 6-22 2-6 6-14 8-24 16Z'];
+function face(p,mood){ // mood: undefined, 0 mal, 1 bien, 2 feliz
+ const l=p.l,s=SK[l.k],d=SD[l.k],h=HC[l.c],e=p.s%4,m=p.m%4,ink='#2a0a18';
+ const MO={0:'triste',1:'bien',2:'risa'}[mood]||mood||'',st=(d,w=4)=>`<path d="${d}" fill="none" stroke="${ink}" stroke-width="${w}" stroke-linecap="round"/>`,ln=d=>`<path d="${d}" fill="none" stroke="#7a1f33" stroke-width="4" stroke-linecap="round"/>`;
+ const round=(k,dx=0,dy=0)=>{const r=[6,5,5.5,7][m]*k;return[82,118].map(x=>`<ellipse cx="${x}" cy="95" rx="${r*1.35+2}" ry="${r*1.35+1}" fill="#fff"/><circle cx="${x+dx}" cy="${95+dy}" r="${r}" fill="${ink}"/><circle cx="${x+dx-2}" cy="${92+dy}" r="${r*.34}" fill="#fff"/>`).join('')};
+ const dots=()=>{const r=[6,5,5.5,7.5][m];return[82,118].map(x=>`<ellipse cx="${x}" cy="95" rx="${r}" ry="${r*1.2}" fill="${ink}"/><circle cx="${x-2}" cy="92" r="${r*.36}" fill="#fff"/>`+(m===1?`<path d="M${x-9} 90q9-5 18 0v-4H${x-9}Z" fill="${s}"/>`+st(`M${x-9} 91q9-5 18 0`,2.5):'')).join('')};
+ const grin='<path d="M82 115q18 5 36 0c-1 15-8 21-18 21s-17-6-18-21Z" fill="#7a1f33"/><path d="M85 116q15 4 30 0l-2 6H87Z" fill="#fff"/><path d="M91 132q9-7 18 0-9 6-18 0Z" fill="#ff6f7d"/>',blush='<g fill="#ff4f68" opacity=".55"><ellipse cx="72" cy="111" rx="12" ry="8"/><ellipse cx="128" cy="111" rx="12" ry="8"/></g>',lid=x=>`<path d="M${x-13} 80h26v14h-26Z" fill="${s}"/>`+st(`M${x-10} 94h20`,3.5);
+ const F={
+ risa:()=>[st('M72 98q10-13 20 0M108 98q10-13 20 0'),'M72 76q9-7 18-2M110 74q9-5 18 2',grin,'<path d="M66 104q-7 8-1 12 6-3 1-12ZM134 104q7 8 1 12-6-3-1-12Z" fill="#79cbe6"/>'],
+ bien:()=>[dots(),'M72 79q9-5 18 0M110 79q9-5 18 0',ln('M85 119q15 13 30 0'),''],
+ tierno:()=>[st('M73 95q9 8 18 0M109 95q9 8 18 0'),'M72 80q9-6 18-2M110 78q9-4 18 2',ln('M86 119q14 12 28 0'),blush],
+ amor:()=>[[82,118].map(x=>`<path d="M${x} 106c-16-10-13-22-6-22 4 0 6 3 6 6 0-3 2-6 6-6 7 0 10 12-6 22Z" fill="#e8203f"/><circle cx="${x-4}" cy="90" r="2" fill="#fff"/>`).join(''),'M70 77q10-8 20-3M110 74q10-5 20 3',grin,blush+'<path d="M160 58c-13-8-11-19-5-19 3 0 5 3 5 5 0-2 2-5 5-5 6 0 8 11-5 19ZM40 44c-9-6-8-13-4-13 2 0 4 2 4 4 0-2 2-4 4-4 4 0 5 7-4 13Z" fill="#ff5b7f"/>'],
+ verg:()=>[round(.85,4,3),'M72 80q8-7 18-7M128 80q-8-7-18-7',ln('M89 123q5-5 10 0t10 0'),blush+'<path d="M144 74q-9 12 0 15 9-3 0-15Z" fill="#79cbe6"/>'],
+ sorpresa:()=>[round(1.05),'M70 73q10-9 20-3M110 70q10-6 20 3','<ellipse cx="100" cy="124" rx="8" ry="10" fill="#7a1f33"/><ellipse cx="100" cy="129" rx="5" ry="4" fill="#ff6f7d"/>',''],
+ duda:()=>[round(.85,3,-2),'M71 83l19 1M110 76q9-8 19-2',ln('M90 125q10-6 21-3'),''],
+ aburre:()=>[round(.85,0,3)+lid(82)+lid(118),'M72 81h18M110 81h18',ln('M89 124h22'),''],
+ enojo:()=>[dots(),'M71 75l20 10M129 75l-20 10',ln('M87 128q13-10 26 0'),'<path d="M142 52l8 8M150 52l-8 8M156 60l6-3M146 44l2-6" stroke="#e8203f" stroke-width="4" stroke-linecap="round"/>'],
+ triste:()=>[round(1,0,2),'M71 84q8-8 19-9M129 84q-8-8-19-9',ln('M88 128q12-10 24 0'),'<path d="M74 106q-8 12 0 15 8-3 0-15Z" fill="#79cbe6"/>'],
+ '':()=>[dots(),m===0?'M72 77l18 4M128 77l-18 4':m===2?'M72 80q9-6 18-2M110 74q9-7 18-1':m===3?'M72 81q8-7 18-8M128 81q-8-7-18-8':'M72 79q9-5 18 0M110 79q9-5 18 0',m===2?ln('M88 123q14 6 24-4'):ln('M88 121q12 7 24 0'),'']};
+ const[eye,brow,mouth,extra]=(F[MO]||F[''])();
+ const top=[`<path d="M88 158l12 22 12-22" fill="${s}"/>`,`<path d="M76 156q24 18 48 0l4 12q-28 16-56 0Z" fill="${CD[e]}"/>`,`<path d="M80 158l20 14 20-14 6 16-26 4-26-4Z" fill="#fff4ee"/>`,`<path d="M40 190h120M34 208h132" stroke="${CD[e]}" stroke-width="8"/>`,`<path d="M62 170c10 26 66 26 76 0l-10-12q-28 22-56 0Z" fill="${CD[e]}"/><path d="M88 182v24M112 182v24" stroke="#fff4ee" stroke-width="4" stroke-linecap="round"/>`,`<path d="M66 164v60h68v-60l-12-4v24H78v-24Z" fill="#fff4ee"/><circle cx="74" cy="184" r="3.5" fill="${CD[e]}"/><circle cx="126" cy="184" r="3.5" fill="${CD[e]}"/>`][l.o];
+ return `${HB[l.h]?`<path d="${HB[l.h]}" fill="${h}"/>`:''}<path d="M22 224c0-42 22-58 58-64h40c36 6 58 22 58 64Z" fill="${CO[e]}"/><path d="M130 162c30 8 48 24 48 62h-32c0-26-4-46-16-62Z" fill="${CD[e]}"/><path d="M84 132h32v28q-16 16-32 0Z" fill="${d}"/>${top}
+<circle cx="59" cy="100" r="8" fill="${s}"/><circle cx="141" cy="100" r="8" fill="${d}"/><path d="M60 88c0-30 18-42 40-42s40 12 40 42c0 34-16 58-40 58S60 122 60 88Z" fill="${s}"/><path d="M122 52c12 7 18 19 18 36 0 34-16 58-40 58 20-10 32-46 22-94Z" fill="${d}" opacity=".5"/>
+<circle cx="74" cy="111" r="8" fill="#ff6f7d" opacity=".4"/><circle cx="126" cy="111" r="8" fill="#ff6f7d" opacity=".4"/>
+${l.b?`<path d="M61 98c4 12 12 16 22 13q17-6 34 0c10 3 18-1 22-13 0 32-18 54-39 54S61 130 61 98Z" fill="${h}"/><path d="M82 114q18-5 36 0c0 14-7 21-18 21s-18-7-18-21Z" fill="${s}"/>`:''}
+${eye}<path d="M100 98q5 8-2 11" fill="none" stroke="${d}" stroke-width="3" stroke-linecap="round"/>${mouth}<path d="${HF[l.h]}" fill="${h}"/><path d="${brow}" fill="none" stroke="${l.c===5?'#8d7a75':h}" stroke-width="4.5" stroke-linecap="round"/><path d="${brow}" fill="none" stroke="${ink}" stroke-width="4.5" stroke-linecap="round" opacity=".45"/><path d="M74 58q12-10 26-10" fill="none" stroke="#fff" stroke-width="4" opacity=".25" stroke-linecap="round"/>
+${l.x===1?`<g fill="#fff" fill-opacity=".2" stroke="${ink}" stroke-width="3.5"><circle cx="82" cy="96" r="14"/><circle cx="118" cy="96" r="14"/><path d="M96 94q4-3 8 0"/></g>`:l.x===2?`<circle cx="58" cy="115" r="5" fill="#dcf051"/><circle cx="142" cy="115" r="5" fill="#dcf051"/>`:l.x===3?`<g fill="${d}"><circle cx="72" cy="106" r="1.8"/><circle cx="79" cy="110" r="1.8"/><circle cx="121" cy="110" r="1.8"/><circle cx="128" cy="106" r="1.8"/></g>`:l.x===5?`<path d="M55 78c-3-36 20-52 45-52s48 16 45 52q-45-14-90 0Z" fill="${CO[(e+1)%4]}"/><path d="M54 80q46-18 92 0v-13q-46-18-92 0Z" fill="${CD[(e+1)%4]}"/><circle cx="100" cy="24" r="9" fill="#fff4ee"/>`:l.x===6?`<path d="M60 74q40-24 80 0l1 9q-41-22-82 0Z" fill="#dcf051"/>`:l.x===7?`<g fill="#ff8fb0"><circle cx="138" cy="62" r="7"/><circle cx="149" cy="66" r="7"/><circle cx="147" cy="77" r="7"/><circle cx="135" cy="76" r="7"/><circle cx="131" cy="68" r="7"/></g><circle cx="140" cy="70" r="5" fill="#dcf051"/>`:l.x===8?`<circle cx="117" cy="116" r="2.6" fill="#2a0a18"/>`:''}${extra}`}
+const BG=['#ffc0a8','#f0d5a4','#cdeef9','#bcc8ff'];
+const pic=(p,mood)=>`<svg viewBox="10 4 180 190" aria-hidden="true"><path d="M0 0h200v200H0Z" fill="${BG[p.s%4]}"/><circle cx="100" cy="100" r="76" fill="#fff" opacity=".4"/>${face(p,mood)}</svg>`;
+/* ---------- Dibujo: lugares (400 x 225) ---------- */
+const R=(x,y,w,h,f,r=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`,C=(x,y,r,f,o=1)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" opacity="${o}"/>`,P=(d,f,o=1)=>`<path d="${d}" fill="${f}" opacity="${o}"/>`,N=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const AR=[
+()=>R(0,0,400,225,'#3c1450')+R(0,70,400,50,'#5f2468')+N(9,i=>C(20+i*45,84+i%2*8,13,'#7d3580'))+N(5,i=>R(40+i*80,14,5,70,'#22092f')+R(24+i*80,10,38,14,'#fff3b0',4)+P(`M${24+i*80} 24h38l24 96h-86Z`,'#fff3b0',.13))+P('M0 120h400v105H0Z','#4b4655')+N(12,i=>R(i*36,114,18,12,'#ff5b3a')+R(18+i*36,114,18,12,'#fff'))+P('M170 225l22-99h14l22 99Z','#5d5768')+P('M172 178h56l10 18h-76Z','#dcf051')+C(172,198,10,'#1c1320')+C(228,198,10,'#1c1320')+C(200,170,12,'#ff5b3a')+R(192,168,18,6,'#1c1320',3),
+()=>R(0,0,400,225,'#f2b45f')+R(0,120,400,105,'#8f3222')+N(10,i=>R(i*40,120,2,105,'#742416'))+R(0,114,400,8,'#5b1a10')+N(7,i=>P(`M${30+i*56} 0v26q-10 8-7 26 7 8 14 0 3-18-7-26`,'#a34222')+C(30+i*56,56,4,'#7a2a14'))+R(150,40,100,58,'#fff1d6',4)+R(158,48,84,42,'#3e7f63',2)+P('M158 90l26-26 18 18 14-12 26 20Z','#f6d36b')+R(120,190,160,40,'#fff1d6',4)+N(8,i=>R(120+i*20,190,10,40,'#e4483a'))+R(192,150,14,40,'#2f6a45',5)+R(195,138,8,16,'#2f6a45')+P('M150 188q24-16 48 0Z','#d98d35')+P('M220 164h22l-4 16h-6v10h-3v-10h-5Z','#b3203f'),
+()=>R(0,0,400,225,'#142a5e')+P('M0 90C120 30 250 120 400 40v90H0Z','#27478a',.7)+N(46,i=>C(i*97%400,i*53%150,i%5?1.2:2.4,'#fff',.9))+C(200,62,26,'#ffc9a0')+P('M178 74q22 16 44-2-6 18-22 16-14 0-22-14Z','#e08f78')+'<ellipse cx="200" cy="62" rx="48" ry="9" fill="none" stroke="#ffe6e8" stroke-width="4" transform="rotate(-16 200 62)"/>'+P('M174 58q26-20 52-6-8-18-26-16-20 2-26 22Z','#ffc9a0')+P('M0 225v-50q200-50 400 0v50Z','#0b1838')+P('M186 176l-20 49M206 176l22 49','none')+'<path d="M200 178l-20 47M202 178l20 47M200 178v47" stroke="#d8c4b0" stroke-width="5"/><g transform="rotate(-38 200 170)"><rect x="168" y="158" width="66" height="22" rx="5" fill="#ff8d9d"/><rect x="230" y="154" width="16" height="30" rx="4" fill="#ffe6e8"/></g>',
+()=>R(0,0,400,225,'#5a0f66')+N(6,i=>P(`M${200} -10L${-60+i*90} 225h50Z`,i%2?'#ff5fa8':'#4fd0e0',.22))+R(120,22,160,82,'#24052c',8)+R(128,30,144,66,'#2f8fd0',4)+R(144,72,112,8,'#fff',4)+R(144,84,70,6,'#dcf051',3)+C(200,50,11,'#ffd9e1')+C(200,8,15,'#dfe6f2')+N(6,i=>C(192+i%3*8,3+(i>2?9:0),2.5,'#fff'))+P('M0 190h400v35H0Z','#2c0636')+P('M90 225q110-54 220 0Z','#8d2a9c')+R(197,140,6,80,'#eee')+C(200,136,11,'#c7ccd8')+N(5,i=>R(191,130+i*3,18,1,'#8a90a0')),
+()=>R(0,0,400,225,'#ffb08a')+C(200,82,34,'#fff0b8')+P('M0 96q50-34 100-12t110-8 100 6 90-10v40H0Z','#c25d6f')+P('M0 108q90-26 190-8t210-6v20H0Z','#8f3b5c')+R(0,112,400,113,'#4a8fb5')+N(9,i=>R(176-i*3+i%2*12,120+i*11,48,3,'#ffe3b0',2))+P('M130 176h140q-12 34-34 36h-72q-22-2-34-36Z','#e4483a')+R(126,172,148,8,'#fff1e2',4)+'<path d="M176 168l-60 40M224 168l60 40" stroke="#a5652f" stroke-width="5" stroke-linecap="round"/>'+P('M188 146q10-10 16 0l6 2-6 4q12 4 18 14-20 8-32-2-6-8-2-18Z','#fff')+C(198,146,1.6,'#222'),
+()=>R(0,0,400,225,'#f0c9a8')+R(150,16,100,74,'#cfeaf2',4)+R(198,16,4,74,'#fff')+R(150,50,100,4,'#fff')+N(2,j=>R(0,56+j*48,400,7,'#8f5230')+N(9,i=>{const x=18+i*44,y=56+j*48,c=['#e4643f','#3f8fa5','#fff1e2','#b3203f'][(i+j)%4];return x>140&&x<255&&!j?'':P(`M${x-9} ${y}q-7-14 2-24h14q9 10 2 24Z`,c)}))+R(0,170,400,55,'#a9673f')+'<ellipse cx="200" cy="190" rx="52" ry="10" fill="#6f4327"/><ellipse cx="200" cy="186" rx="52" ry="10" fill="#c7ccd0"/>'+P('M178 184q-14-24 4-44h36q18 20 4 44Z','#c96f45')+P('M206 140h12q18 20 4 44h-12q8-22-4-44Z','#a5532e')+'<ellipse cx="200" cy="140" rx="18" ry="5" fill="#7d3a1e"/>',
+()=>R(0,0,400,225,'#e9e0d6')+R(0,168,400,57,'#b98058')+R(0,162,400,7,'#fff')+N(3,i=>P(`M${58+i*142} 0l-44 130h88Z`,'#fff',.5))+R(8,36,92,82,'#c79a3a')+R(15,43,78,68,'#2f4f9e')+C(54,72,18,'#ffd45e')+P('M15 111l24-26 20 14 34-22v34Z','#e4483a')+R(150,24,100,104,'#2a1a1d')+R(157,31,86,90,'#ffe6e8')+C(188,66,22,'#e4483a')+R(196,58,34,50,'#3f8fa5')+P('M170 110l28-46 20 46Z','#dcf051')+R(300,36,92,82,'#c79a3a')+R(307,43,78,68,'#5a1f4a')+P('M330 111q-10-40 16-54 26 14 16 54Z','#ffb08a')+R(150,186,100,9,'#6b2136',3)+R(160,195,7,24,'#40101f')+R(233,195,7,24,'#40101f'),
+()=>R(0,0,400,225,'#9bdcf0')+C(330,38,20,'#fff0a0')+N(3,i=>C(70+i*18,40-i%2*9,15,'#fff'))+N(8,i=>R(22+i*52,84,7,34,'#7a4a2c')+C(25+i*52,72,25,i%2?'#4c9a58':'#63ad5c')+C(17+i*52,65,11,'#8cc96f',.6))+P('M0 112q200-22 400 0v113H0Z','#86c45a')+P('M0 150q200-22 400 0v75H0Z','#6db04a')+P('M130 184h140l26 41H104Z','#fff')+N(5,i=>P(`M${138+i*28} 184h14l${-14+i*8} 41h-20Z`,'#e4483a',.85))+P('M176 178h48l-5 24h-38Z','#b5763a')+'<path d="M180 178q20-34 40 0" fill="none" stroke="#8f5626" stroke-width="5"/><circle cx="256" cy="154" r="13" fill="#4a68dc"/><path d="M264 164l12 14" stroke="#7a4a2c" stroke-width="6" stroke-linecap="round"/><circle cx="234" cy="140" r="4" fill="#fff"/>',
+()=>R(0,0,400,225,'#4a1240')+P('M0 0h70q-6 90-34 150H0ZM400 0h-70q6 90 34 150h36Z','#b3203f')+P('M0 0h30q0 90-18 150H0ZM400 0h-30q0 90 18 150h12Z','#8c1433')+'<path d="M60 14q70 44 140 14 70 30 140-14" fill="none" stroke="#ffe6e8" stroke-width="2"/>'+N(9,i=>C(76+i*31,[24,31,36,34,30,34,36,31,24][i],15,'#ffe08a',.18)+C(76+i*31,[24,31,36,34,30,34,36,31,24][i],6,'#ffe08a'))+P('M200 104c-34-22-30-50-12-50 8 0 12 8 12 12 0-4 4-12 12-12 18 0 22 28-12 50Z','#ff5b7f')+R(0,176,400,49,'#2e0828')+'<ellipse cx="200" cy="182" rx="74" ry="14" fill="#ffe6e8"/>'+P('M126 182q74 28 148 0l-8 43H134Z','#f5bccb')+R(194,150,12,30,'#fff4d6',2)+C(200,140,18,'#ffe08a',.3)+P('M200 128q9 12 0 20-9-8 0-20Z','#ffb03a')+P('M160 156h20l-4 13h-4v10h-4v-10h-4ZM220 156h20l-4 13h-4v10h-4v-10h-4Z','#ff8d9d')];
+const land=i=>`<svg viewBox="0 0 400 225" aria-hidden="true">${AR[i]()}</svg>`;
+const scene=(i,a,b,ma,mb)=>`<svg viewBox="0 0 400 225" role="img" aria-label="${esc(a.n)} y ${esc(b.n)} en: ${i<8?SP[i].n:'la noche de citas'}">${AR[i]()}<g transform="translate(-4 48) scale(.8)">${face(a,ma)}</g><g transform="translate(404 48) scale(-.8 .8)">${face(b,mb)}</g></svg>`;
+/* ---------- Reglas ---------- */
+const rnd=n=>Math.floor(Math.random()*n),esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const HS=[[0,1,2,4,6,0,3,9,11,8],[3,5,7,2,3,7,8,10,11]];
+const fill=p=>{if(p.ve===undefined){p.ve=rnd(12);p.ma=rnd(12);p.bu=rnd(4);p.lg=rnd(5);p.mn=rnd(MN.length);p.sc=rnd(SC.length);p.hb=HK.map(([k,v])=>Math.max(6,Math.min(97,v[p[k]%4]+rnd(37)-18)))}return p};
+const person=(n,job)=>{const t=shuf(Object.keys(TG)),b=BEARD.split(' ').includes(n)?1:0,h=HS[b];let x=rnd(10),H=h[rnd(h.length)];if(x===5&&![0,1,3,5,8,9].includes(H))x=0;return fill({n,s:rnd(12),m:rnd(12),a:rnd(12),j:job,y:t[0],z:t[1],l:{k:rnd(7),c:rnd(10),h:H,o:rnd(6),x,b:b&&rnd(2)}})};
+const cast=k=>{const n=shuf(NM),j=shuf(JB);return Array.from({length:k},(_,i)=>person(n[i],j[i]))};
+// cada vínculo: nombre, signo de uno, signo del otro, peso
+const links=(p,q)=>[['Sol con Sol',p.s,q.s,2],['Luna con Luna',p.m,q.m,2],['Ascendente con Ascendente',p.a,q.a,1],['Venus con Venus',p.ve,q.ve,2],['Marte con Marte',p.ma,q.ma,1],[`Sol de ${p.n} con Luna de ${q.n}`,p.s,q.m,1.5],[`Luna de ${p.n} con Sol de ${q.n}`,p.m,q.s,1.5],[`Venus de ${p.n} con Marte de ${q.n}`,p.ve,q.ma,1.5],[`Marte de ${p.n} con Venus de ${q.n}`,p.ma,q.ve,1.5]];
+const secr=(p,q)=>[[p,q],[q,p]].reduce((t,[x,y])=>t+(SC[x.sc][1]===y.y?2.5:SC[x.sc][1]===y.z?-2.5:0),5);
+const human=(p,q)=>[['Lo que buscan',BM[p.bu][q.bu],p.bu===q.bu?`Los dos quieren ${BU[p.bu]}.`:`${p.n} quiere ${BU[p.bu]}; ${q.n}, ${BU[q.bu]}.`],['Cómo piden cariño',LM[p.lg][q.lg],p.lg===q.lg?`Hablan el mismo idioma: ${LG[p.lg]}.`:`${p.n} pide ${LG[p.lg]}; ${q.n}, ${LG[q.lg]}.`],['Hábitos',Math.max(0,Math.round(10-p.hb.reduce((t,v,i)=>t+Math.abs(v-q.hb[i]),0)/24)),(i=>`Donde más difieren: ${HN[i].toLowerCase()}.`)(p.hb.map((v,i)=>Math.abs(v-q.hb[i])).reduce((b,v,i,a)=>v>a[b]?i:b,0))],['Secretos',secr(p,q),`${p.n}: ${SC[p.sc][0]} ${q.n}: ${SC[q.sc][0]}`]];
+const base=(p,q)=>{const L=links(p,q),v=L.reduce((t,l)=>t+asp(l[1],l[2])[0]*l[3],0)/14,h=human(p,q).reduce((t,x)=>t+x[1],0)/4;return Math.round(Math.max(3,Math.min(55,((v*.65+h*.35)-3.6)/4.2*55)))};
+const liked=(p,s)=>s.e[p.a%4]+s.e[p.m%4]+(s.t.includes(p.y)?3:0)-(s.t.includes(p.z)?4:0);
+const spotPts=(p,q,s)=>Math.max(0,Math.min(15,Math.round((liked(p,s)+liked(q,s))*1.05)));
+const fresh=()=>({v:1,ppl:cast(+(root.sz||12)),sel:[],step:'pick',hints:3,peek:{},done:[],spots:[],e0:shuf([...EV[0].keys()]),e2:shuf([...EV[2].keys()]),dr:{}});
+let root={v:2,mode:'t'},S;const app=document.getElementById('app'),$=i=>document.getElementById(i);
+/* ---------- Acciones: nombre, pista, elemento, planeta de quien recibe, química mínima, forma de cariño, [dice, le gusta, no le gusta] x2 ---------- */
+const AC=[
+['Tirarme a la pileta','Todo o nada: conviene con la barrita alta',0,'ma',50,-1,[['Me voy a tirar a la pileta: me gustás. Mucho.','Bueno... menos mal que lo dijiste vos, porque yo no me animaba.','Uy. Es un poco pronto para mí, eh.'],['Te lo digo de una: no quiero que esto termine hoy.','¿Sí? A mí me está pasando lo mismo.','Ah... gracias. No sé bien qué decirte.']]],
+['Darle la mano','Si todavía no hay confianza, incomoda',3,'ve',42,4,[['(Estira la mano y agarra la suya.)','Tenés la mano helada. Dejala acá.','(Saca la mano y se acomoda el pelo.) Perdón, todavía no.'],['(Le roza la mano y la deja ahí.)','(No la saca.) Hace rato que esperaba eso.','(Cruza los brazos.) Vamos de a poco, ¿sí?']]],
+['Preguntarle algo profundo','A algunos los abre, a otros los cierra',3,'m',0,1,[['Te hago una pregunta en serio: ¿qué es lo que más te importa en la vida?','Que la gente que quiero lo sepa. Nunca me lo habían preguntado así.','Uf, ¿tan rápido nos ponemos profundos?'],['¿De qué te arrepentís?','De no haber llamado a alguien a tiempo. Qué raro contártelo y que esté bien.','Eso mejor lo dejamos para otro día.']]],
+['Hacerle un chiste','Afloja el clima, si tiene ganas de reírse',2,'a',0,-1,[['Mi último vínculo serio fue con el delivery de la pizzería.','¡No! El mío también. Capaz es el mismo.','Ah... era un chiste.'],['Me dijeron que mostrara cómo soy, así que ya empezamos mal.','Ja, basta, que me ahogo con la bebida.','Ja. Sí.']]],
+['Decirle algo lindo','Le llega más a quien necesita palabras',3,'ve',0,0,[['¿Te puedo decir algo? Tenés una sonrisa hermosa.','Basta, que me pongo como un tomate. Decilo de nuevo.','Ah, gracias. ¿Se lo decís a todo el mundo?'],['Me gusta cómo contás las cosas. Te escucharía un rato largo.','Qué lindo eso. Nunca me lo dicen.','Bueno, tampoco exageres.']]],
+['Convidarle algo rico','Un gesto simple y concreto',1,'s',0,2,[['Traje algo rico para compartir. Tomá, la primera mitad es tuya.','¿Cómo sabías que tenía hambre? Gracias.','No, dejá, estoy bien.'],['Te guardé la última porción.','Eso es amor, te aviso.','Ah, no, gracias. Ya comí.']]]];
+const D4={5:12,4:7,2:-6,1:-12},clamp=x=>Math.max(0,Math.min(100,Math.round(x)));
+// expresión según cuánto le gustó [no, más o menos, sí] y el elemento de la persona
+const EXP=[['enojo','aburre','duda','triste'],['duda','bien','sorpresa','verg'],['risa','tierno','risa','amor']],exp=(l,e)=>EXP[l][e%4];
+const calm=v=>v>=75?'amor':v>=55?'bien':v>=35?undefined:v>=20?'aburre':'enojo';
+// barritas: arranque + cada cosa que pasó. Devuelve [ahora, antes]
+const bars=()=>{let b=[...S.q],o=b;for(const d of S.tl){o=b;b=b.map((v,i)=>clamp(v+d[i]))}return[b,o]};
+const push=(d,mo)=>{S.tl.push(d);S.mo=mo};
+const begin=(q)=>{S.q=q.map(clamp);S.tl=[];S.act=[];S.mo=null;S.ao=0;S.sh=0};
+// quien habla se mueve la mitad: decir algo que no va con uno también se nota
+const dif=(who,k,o,me)=>{const d=D4[FIT[who[k]%4][o]];return me?Math.round(d/2):d};
+const PS={s:'☉',m:'☽',a:'↑',ve:'♀',ma:'♂'};
+const chips=(p,k)=>`<span class="chs">${Object.keys(PS).map(x=>`<span class="ch ${x===k?'on':''}" role="img" title="${PK[x][0]} en ${SG[p[x]][0]}" aria-label="${PK[x][0]} en ${SG[p[x]][0]}"><small class="gl">${PS[x]}\uFE0E</small>${gl(p[x])}</span>`).join('')}</span>`;
+const plates=(q,k)=>{const[b,o]=bars(),nw=S.sh!==S.tl.length;S.sh=S.tl.length;return`<div class="pls">${q.map((p,i)=>{const d=b[i]-o[i];return`<div class="pl"><div class="pn"><b>${esc(p.n)}</b><span>${b[i]}${S.mo&&d?` <em class="${d>0?'up':'dn'}">${d>0?'▲':'▼'} ${Math.abs(d)}</em>`:''}</span></div><i role="img" aria-label="Química de ${esc(p.n)}: ${b[i]} de 100"><u class="${nw?'mv':''}" style="width:${b[i]}%;--f:${o[i]}%"></u></i>${chips(p,k)}</div>`}).join('')}</div>`};
+const moods=()=>S.mo||bars()[0].map(calm);
+// panel de acciones: una por momento, cada una sirve una vez por cita
+const acts=(w,o,t)=>{const did=S.act.some(a=>a.t===t);return did?'':`<div><button class="go" id="acb" data-do="aopen" aria-expanded="${!!S.ao}">Acciones</button>${S.ao?`<div class="acs">${AC.map((a,i)=>`<button class="ac" id="ac${i}" data-do="acc" data-i="${i}" ${S.act.some(x=>x.a===i)?'disabled':''}><b>${a[0]}</b><small>${S.act.some(x=>x.a===i)?'Ya la usaste':a[1]}</small></button>`).join('')}</div>`:''}</div>`};
+const did=(q,t,tail)=>S.act.filter(a=>a.t===t).map(a=>{const w=q[a.i],o=q[1-a.i],x=AC[a.a][6][a.v];return`<p class="bub act"><b>${esc(w.n)} a ${esc(o.n)}</b>${x[0]}</p><p class="bub r act"><b>${esc(o.n)}</b>${x[a.ok?1:2]}${tail||''}</p>`}).join('');
+const doAct=(q,i,a,t)=>{const o=q[1-i],A=AC[a],v=bars()[0][1-i];let d=D4[FIT[o[A[3]]%4][A[2]]]*.8+(A[5]===o.lg?5:0)-(v<A[4]?12:0);if(a===0&&d>0)d*=1.7;if(a===0&&d<0)d*=1.2;d=Math.round(d)||1;const ok=d>0,e=[0,0],m=[0,0];e[1-i]=d;e[i]=ok?4:-5;m[1-i]=ok?(a<2||a===4?'amor':a===3?'risa':'tierno'):exp(0,o.m);m[i]=ok?'tierno':'verg';S.act.push({t,a,i,ok,v:rnd(2)});S.ao=0;push(e,m)};
+const pair=()=>S.sel.map(i=>S.ppl[i]),key=()=>[...S.sel].sort().join('-'),used=i=>S.done.some(d=>d.a===i||d.b===i);
+const sum=()=>{const b=bars()[0];return Math.round((b[0]+b[1])/2)};
+function save(){try{localStorage.setItem('casa7',JSON.stringify(root))}catch(e){}}
+/* ---------- Pantallas ---------- */
+const sg=(p,k,t)=>`<div class="tr"><b>${gl(p[k])} ${PK[k][0]} en ${SG[p[k]][0]}</b>${t}</div>`;
+const pool=(on,off)=>`<div class="pool" style="--c:${S.ppl.length>8?Math.ceil(S.ppl.length/2):S.ppl.length}">${S.ppl.map((p,i)=>`<button class="card pp" id="p${i}" data-do="tap" data-i="${i}" aria-pressed="${on(i)}" ${off&&off(i)?'disabled':''} aria-label="${esc(p.n)}: Sol en ${SG[p.s][0]}, Luna en ${SG[p.m][0]}, Ascendente en ${SG[p.a][0]}">${pic(p)}<b>${esc(p.n)}</b><span class="gl">${[p.s,p.m,p.a].map(x=>String.fromCodePoint(0x2648+x)+'\uFE0E').join('')}</span></button>`).join('')}</div>`;
+const sizer=(o,v)=>`<label class="sz">Personas <select id="sz" data-sz>${o.map(x=>`<option ${x===+v?'selected':''}>${x}</option>`).join('')}</select></label><button class="alt" id="again" data-do="new">Barajar elenco nuevo</button>`;
+const seat=(i,n)=>{if(i===undefined)return`<div class="empty">${n?'Y acá, a la segunda. Puede ser cualquiera.':'Tocá a la primera persona para sentarla acá.'}</div>`;const p=S.ppl[i];return`<article class="card seat"><div class="top" style="background:${BG[p.s%4]}">${pic(p)}<div class="hd"><h3>${esc(p.n)}</h3></div></div><div class="in"><p>${p.j} ${MN[p.mn]}</p><div class="tags"><span class="tag">Busca ${BU[p.bu]}</span><span class="tag si">Ama ${TG[p.y]}</span><span class="tag no">No banca ${TN[p.z]}</span></div>${sg(p,'s',SG[p.s][1])}${sg(p,'m',SG[p.m][2])}${sg(p,'a',SG[p.a][3])}${sg(p,'ve',VE[p.ve])}${sg(p,'ma',MA[p.ma])}<div class="hb">${HN.map((h,i)=>`<div><span>${h}</span><i role="img" aria-label="${p.hb[i]} de 100"><u style="width:${p.hb[i]}%"></u></i></div>`).join('')}</div><p><b>Pide cariño con</b> ${LG[p.lg]}. Además guarda un secreto, que se sabe recién después.</p></div></article>`};
+const GUIA=`<details><summary>Cómo leer una carta</summary><ul><li><span class="gl">☉\uFE0E</span> Sol, <span class="gl">☽\uFE0E</span> Luna, ↑ Ascendente, <span class="gl">♀\uFE0E</span> Venus, <span class="gl">♂\uFE0E</span> Marte. En las citas, el símbolo en lima es el que manda en ese momento.</li><li>A cada elemento le llega algo distinto. Fuego: ir de frente. Tierra: algo concreto. Aire: humor y charla. Agua: ternura.</li><li>La barrita de cada persona sube o baja con lo que le dicen. Las acciones se usan una por momento, y cada una sirve una sola vez por cita.</li><li><b>Sol</b>: cómo es. <b>Luna</b>: cómo siente. <b>Ascendente</b>: cómo cae de entrada. <b>Venus</b>: cómo quiere. <b>Marte</b>: cómo pelea.</li><li><b>Fuego</b> (Aries, Leo, Sagitario) y <b>aire</b> (Géminis, Libra, Acuario) se potencian.</li><li><b>Tierra</b> (Tauro, Virgo, Capricornio) y <b>agua</b> (Cáncer, Escorpio, Piscis) se cuidan.</li><li>Mismo elemento fluye. Signos opuestos se atraen. A tres signos de distancia, chocan.</li><li>También se cruzan el Sol de una persona con la Luna de la otra, y Venus con Marte.</li><li>Un tercio de la compatibilidad no está en el cielo: qué busca cada uno, cómo pide cariño, los hábitos y los secretos.</li><li>En la temporada armás las citas que quieras, con quien quieras, y cerrás cuando te guste. En este juego todos están abiertos a conocer a cualquiera.</li></ul></details>`;
+const V={
+pick(){const f=S.sel.length===2,k=key(),st=f&&S.peek[k]?Math.max(1,Math.min(5,Math.ceil(base(...pair())/11))):0;
+return`<h2 tabindex="-1">Elegí a dos para una cita</h2><p class="lead">Armá las parejas que quieras, de a una. Pueden repetir y no hace falta que salgan todos.</p>${pool(i=>S.sel.includes(i))}
+<div class="duo">${seat(S.sel[0],0)}${seat(S.sel[1],1)}</div>
+<div class="row bar"><button class="go" id="toplace" data-do="toplace" ${f?'':'disabled'}>Elegir el lugar</button>${st?`<b role="status">El cielo les da ${st} de 5</b>`:`<button class="alt" id="hint" data-do="hint" ${f&&S.hints?'':'disabled'}>Consultar el cielo (${S.hints})</button>`}${S.done.length?`<button class="alt" id="sumar" data-do="res">Ver resumen</button>`:''}<button class="alt" id="add" data-do="add">Sumar a alguien</button>${sizer([8,12,16],root.sz||12)}</div>
+${GUIA}`},
+place(){const q=pair();return`<h2 tabindex="-1">¿Dónde se conocen ${esc(q[0].n)} y ${esc(q[1].n)}?</h2><div class="need">${q.map(p=>`<div class="row"><b>${esc(p.n)}</b>${chips(p)}<span class="tag si">Ama ${TG[p.y]}</span><span class="tag no">No banca ${TN[p.z]}</span></div>`).join('')}</div>
+<div class="spots">${SP.map((s,i)=>`<button class="card spot" id="s${i}" data-do="spot" data-i="${i}" >${land(i)}<div><b>${s.n}</b><span>${s.d}</span><span>${s.t.map(t=>`<span class="tag">${{ruido:'Ruidoso',silencio:'Tranquilo',verde:'Aire libre',juego:'Competitivo',romance:'Romántico',comida:'Se come',arte:'Artístico'}[t]}</span>`).join(' ')}</span></div></button>`).join('')}</div><button class="alt" id="back" data-do="back">Volver a la pareja</button>`},
+date(){const q=pair(),t=S.turn,ev=EV[t][S.ev[t]],[A,B]=S.sw[t]?[q[1],q[0]]:q,sub=x=>x.replace(/{A}/g,esc(A.n)).replace(/{B}/g,esc(B.n)),L=S.log[t],[W,O]=ev[3]==='A'?[A,B]:[B,A],to=`${esc(W.n)} le dice a ${esc(O.n)}`,k=['a','m',ev.k||'s'][t];
+const lv=p=>{const x=FIT[p[k]%4][L.o];return x>3?2:x>1?1:0},wi=q.indexOf(W),mo=moods();
+return`<div class="stage">${scene(S.spot,q[0],q[1],mo[0],mo[1])}${plates(q,k)}</div>
+<section class="card talk"><h2 tabindex="-1">${sub(ev[0])}</h2>${L?`${did(q,t)}<p class="bub"><b>${to}</b>“${sub(ev[2][L.o])}”</p>${q.map(p=>`<div class="re">${pic(p,exp(lv(p),p[k]))}<p><b>${esc(p.n)}.</b> ${RX[lv(p)][p[k]%4][(S.vr[t]+q.indexOf(p))%2]}</p></div>`).join('')}<button class="go" id="next" data-do="next">${t<2?'Sigue la noche':'Ver cómo terminó'}</button>`
+:`<p>${sub(ev[1])}</p>${did(q,t)}<p class="who">${pic(W,mo[wi])}<b>¿Qué le dice ${esc(W.n)} a ${esc(O.n)}?</b>${pic(O,mo[1-wi])}</p><div class="ops">${S.or[t].map(o=>`<button class="op" id="o${o}" data-do="op" data-i="${o}"><small>${to}:</small>“${sub(ev[2][o])}”</button>`).join('')}</div>${acts(W,O,t)}`}</section>${GUIA}`},
+result(){const d=S.done[S.done.length-1],a=S.ppl[d.a],b=S.ppl[d.b],t=tier(d.t),md=calm(d.f?d.f[0]:d.t),md2=calm(d.f?d.f[1]:d.t),ln=(n,v,m,x='')=>`<div class="ln"><span>${n}<span>${String(v).replace(".",",")} de ${m}</span></span><i><u style="width:${v/m*100}%"></u></i>${x}</div>`;
+return`<div class="stage">${scene(d.p,a,b,md,md2)}</div><div class="res"><div><div class="big">${d.t}</div><h2 tabindex="-1">${t[1]}</h2><p style="margin:12px 0 20px;font-size:18px">${t[2][d.v]}</p><div class="row"><button class="go" id="cont" data-do="cont">Armar otra pareja</button><button class="alt" id="cerrar" data-do="res">Ver resumen</button></div></div>
+<div class="card" style="padding:20px"><h3 style="font-size:24px;margin-bottom:14px">Por qué funcionó así</h3>${ln('Compatibilidad',d.b0,55)}${ln(SP[d.p].n,d.sp,15)}${d.f?[a,b].map((p,i)=>ln('Química de '+esc(p.n),d.f[i],100,`<span style="font-weight:400;display:block">Arrancó en ${d.q[i]} y terminó en ${d.f[i]}.</span>`)).join(''):ln('Tus consejos',d.t-d.b0-d.sp,30)}<h3 style="font-size:20px;margin:20px 0 12px">En la tierra</h3>${human(a,b).map(h=>ln(h[0],h[1],10,`<span style="font-weight:400;display:block">${esc(h[2])}</span>`)).join('')}<h3 style="font-size:20px;margin:20px 0 12px">Entre sus planetas</h3>${links(a,b).map(l=>{const s=asp(l[1],l[2]);return ln(esc(l[0]),s[0],10,`<span style="font-weight:400;display:block">${SG[l[1]][0]} y ${SG[l[2]][0]}. ${s[1]}: ${s[2]}.</span>`)}).join('')}</div></div>`},
+end(){const T=Math.round(S.done.reduce((t,d)=>t+d.t,0)/S.done.length),top=S.done.reduce((a,b)=>b.t>a.t?b:a),n=S.ppl.length,all=[];for(let a=0;a<n;a++)for(let b=a+1;b<n;b++)all.push([a,b,base(S.ppl[a],S.ppl[b])]);
+const best=all.sort((x,y)=>y[2]-x[2]).slice(0,3),hit=x=>S.done.some(d=>kk(d.a,d.b)===kk(x[0],x[1]));
+return`<h2 tabindex="-1">${T>=75?'Sos la Celestina del zodíaco':T>=62?'Tenés ojo para esto':T>=48?'Con altibajos, como la Luna':'Mercurio retrógrado, seguro'}</h2><div class="row" style="margin-top:14px"><div class="big">${T}</div><p>de química ${S.done.length>1?`promedio en ${S.done.length} citas`:'en una cita'}<br>Tu mejor pareja: ${esc(S.ppl[top.a].n)} y ${esc(S.ppl[top.b].n)}, con ${top.t}</p></div>
+<div class="cps">${S.done.map(d=>`<div class="card cp">${scene(d.p,S.ppl[d.a],S.ppl[d.b],calm(d.f?d.f[0]:d.t),calm(d.f?d.f[1]:d.t))}<div><strong>${d.t}</strong><p><b>${esc(S.ppl[d.a].n)} y ${esc(S.ppl[d.b].n)}</b><br>${tier(d.t)[1]}</p></div></div>`).join('')}</div>
+<div class="card" style="padding:20px;margin-bottom:22px"><h3 style="font-size:24px;margin-bottom:8px">Las tres parejas más compatibles de este elenco</h3>${best.map(x=>`<p>${esc(S.ppl[x[0]].n)} y ${esc(S.ppl[x[1]].n)}, ${x[2]} de 55${hit(x)?'. <b>¡La armaste!</b>':''}</p>`).join('')}</div><div class="row"><button class="go" id="cont" data-do="cont">Seguir armando parejas</button><button class="alt" id="new" data-do="new">Nueva temporada</button></div>`}};
+function match(n,f){const M={0:{v:0,l:[]}};const go=k=>{if(M[k])return M[k];let a=0;while(!(k>>a&1))a++;let b={v:-1};for(let j=a+1;j<n;j++)if(k>>j&1){const r=go(k&~(1<<a)&~(1<<j)),v=r.v+f(a,j);if(v>b.v)b={v,l:[[a,j],...r.l]}}return M[k]=b};return go((1<<n)-1)}
+function draw(jump){const id=document.activeElement&&document.activeElement.id;app.innerHTML=V[S.step]();
+$('m0').setAttribute('aria-pressed',root.mode==='t');$('m1').setAttribute('aria-pressed',root.mode==='n');
+$('st').innerHTML=root.mode==='n'?(S.step==='ronda'?`<span>Ronda <b>${S.r+1}</b> de ${S.ppl.length-1}</span>`:''):`<span>Citas <b>${S.done.length}</b></span>`+(S.done.length?`<span>Promedio <b>${Math.round(S.done.reduce((t,d)=>t+d.t,0)/S.done.length)}</b></span>`:'');
+if(jump){scrollTo(0,0);app.querySelector('h2').focus({preventScroll:true})}else if(id&&$(id))$(id).focus({preventScroll:true});save()}
+const DO={
+tap(i){if(S.kind==='n'){if(S.step==='lobby')S.me=i;else S.pk=i;return draw()}const k=S.sel.indexOf(i);if(k>=0)S.sel.splice(k,1);else if(S.sel.length<2)S.sel.push(i);else S.sel[1]=i;draw()},
+hint(){S.hints--;S.peek[key()]=1;draw()},
+toplace(){S.step='place';draw(1)},back(){S.step='pick';draw(1)},
+spot(i){const q=pair(),n=S.done.length;Object.assign(S,{spot:i,b:base(...q),sp:spotPts(...q,SP[i]),turn:0,log:[],ev:[S.e0[n%S.e0.length],i,S.e2[n%S.e2.length]],sw:[rnd(2),rnd(2),rnd(2)],vr:[rnd(2),rnd(2),rnd(2)],or:[0,1,2].map(()=>shuf([0,1,2,3])),step:'date'});begin(q.map(p=>20+S.b*.68+Math.max(0,Math.min(15,liked(p,SP[i])*1.6))));S.spots.push(i);draw(1)},
+op(o){if(S.log[S.turn])return;const k=['a','m',EV[2][S.ev[2]].k||'s'][S.turn];const q=pair(),wi=(EV[S.turn][S.ev[S.turn]][3]==='A')===!S.sw[S.turn]?0:1;S.log.push({o});S.ao=0;push(q.map((p,i)=>dif(p,k,o,i===wi)),q.map(p=>{const x=FIT[p[k]%4][o];return exp(x>3?2:x>1?1:0,p[k])}));draw();app.querySelector('.talk h2').focus({preventScroll:true})},
+next(){if(S.turn<2){S.turn++;S.mo=null;S.ao=0;draw();const h=app.querySelector('.talk h2');h.focus({preventScroll:true});h.scrollIntoView({block:'nearest'})}else{S.done.push({a:S.sel[0],b:S.sel[1],p:S.spot,t:sum(),q:S.q,f:bars()[0],b0:S.b,sp:S.sp,v:rnd(2)});S.step='result';draw(1)}},
+cont(){if(S.step==='result')S.hints++;S.sel=[];S.step='pick';draw(1)},
+res(){if(S.step==='result')S.hints++;S.sel=[];S.step='end';draw(1)},
+new(){S=root[root.mode]=root.mode==='n'?freshN():fresh();draw(1)},
+add(){$('dp').textContent='Poné tu carta o la de alguien que conozcas. '+(S.kind==='n'?'Entra en lugar de una de las personas de la noche.':'Se suma al elenco de esta partida.');const d=S.dr||{};$('fn').value=d.fn||'';['fs','fm','fa','fv','fr'].forEach(k=>$(k).value=d[k]||0);$('fb').value=d.fb||0;$('dlg').showModal()}};
+app.addEventListener('click',e=>{const b=e.target.closest('[data-do]');if(b&&!b.disabled)DO[b.dataset.do](+b.dataset.i,b.dataset.k)});
+app.addEventListener('change',e=>{if(e.target.id==='sz'){root[root.mode==='n'?'szn':'sz']=+e.target.value;save()}});
+$('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)DO.mode(+b.dataset.m)});
+['fs','fm','fa','fv','fr'].forEach(k=>$(k).innerHTML=SG.map((s,i)=>`<option value="${i}">${s[0]}</option>`).join(''));
+$('frm').addEventListener('input',e=>{(S.dr=S.dr||{})[e.target.id]=e.target.value;save()});
+$('rst').addEventListener('click',()=>{$('rp').textContent=S.kind==='n'?'Se borran las rondas y las notas de esta noche de citas. La temporada queda como está.':'Se borran las citas de esta temporada. La noche de citas queda como está.';$('rdl').showModal()});
+const reset=same=>{const o=S.ppl;DO.new();if(same){S.ppl=o;draw(1)}$('rdl').close()};
+$('r1').addEventListener('click',()=>reset(0));$('r2').addEventListener('click',()=>reset(1));$('r0').addEventListener('click',()=>$('rdl').close());
+$('fno').addEventListener('click',()=>$('dlg').close());
+$('frm').addEventListener('submit',e=>{e.preventDefault();const n=$('fn').value.trim();if(!n)return;const all=S.ppl.map((_,i)=>i),free=all.filter(i=>!S.ppl[i].me),i=S.kind==='n'?(free.length?free.pop():all.pop()):S.ppl.length;
+const p=person(n,JB[rnd(JB.length)]);Object.assign(p,{s:+$('fs').value,m:+$('fm').value,a:+$('fa').value,ve:+$('fv').value,ma:+$('fr').value,bu:+$('fb').value,me:1,j:'Entró por recomendación tuya. Sin presiones.'});S.ppl[i]=p;if(S.kind==='n')S.me=i;else{if(S.sel.length<2)S.sel.push(i);else S.sel[1]=i}
+Object.keys(S.peek).forEach(k=>{if(k.split('-').includes(String(i)))delete S.peek[k]});S.dr={};$('dlg').close();draw()});
+/* ---------- Noche de citas ---------- */
+const lvl=s=>s>=8?2:s>=4?1:0;
+const freshN=()=>({kind:'n',ppl:cast(+(root.szn||8)),me:0,sel:[],step:'lobby',r:0,log:[],tk:{},note:{},duos:[],peek:{},done:[],dr:{}});
+const kk=(i,j)=>i<j?i+'-'+j:j+'-'+i;
+// todos contra todos: en cada ronda, mesas sin repetir pareja
+const tables=r=>{const n=S.ppl.length,a=[...Array(n-1).keys()].map(i=>(i+r)%(n-1)+1);const L=[0,...a];return Array.from({length:n/2},(_,i)=>{const x=[L[i],L[n-1-i]];return (r+i)%2?x.reverse():x})};
+const auto=(p,q)=>['a','m','s'].reduce((t,k)=>t+FIT[p[k]%4][q[k]%4]+FIT[q[k]%4][p[k]%4],0);
+const chem=(i,j)=>{const p=S.ppl[i],q=S.ppl[j],t=S.tk[kk(i,j)],f=(S.tq||{})[kk(i,j)];if(f)return Math.round((f[0]+f[1])/2);return Math.round(base(p,q)/55*70+(t===undefined?auto(p,q):t))};
+const rank=i=>S.ppl.map((_,j)=>j).filter(j=>j!==i).sort((x,y)=>chem(i,y)-chem(i,x));
+const bub=(p,t,r)=>`<p class="bub ${r?'r':''}"><b>${esc(p.n)}</b>${t}</p>`;
+// a cada mesa le toca una charla distinta, según el Ascendente de quien arranca y cuánto pegan Luna y Sol
+let ck,cm;const talks=()=>{const id=S.ppl.map(p=>p.n+p.a+'.'+p.m+'.'+p.s).join();if(ck===id)return cm;const u={},m={};
+for(let r=0;r<S.ppl.length-1;r++)for(const[i,j]of tables(r)){const p=S.ppl[i],q=S.ppl[j],v=(asp(p.m,q.m)[0]+asp(p.s,q.s)[0])/2,l=v>=7?0:v>=4.5?1:2,e=p.a%4;
+const o=[];for(let x=0;x<4;x++)for(let y=0;y<6;y++)o.push([(u[x+'.'+y]||0)*2+(u[x+'.'+y+'.'+l]||0)*9+(x!==e?1:0),x,y]);
+const[,x,y]=o.reduce((a,b)=>b[0]<a[0]?b:a);u[x+'.'+y]=(u[x+'.'+y]||0)+1;u[x+'.'+y+'.'+l]=(u[x+'.'+y+'.'+l]||0)+1;m[kk(i,j)]=[TK[x][y][0],TK[x][y][1+l*2],TK[x][y][2+l*2]]}ck=id;return cm=m};
+const lines=(i,j)=>{const t=talks()[kk(i,j)];return bub(S.ppl[i],t[0])+bub(S.ppl[j],t[1],1)+bub(S.ppl[i],t[2])};
+const noteB=(i,j)=>{const k=kk(i,j);return`<div class="row nt">${[[2,'Hay onda'],[1,'No va']].map(([v,t])=>`<button class="mk" id="k${k}${v}" data-do="note" data-k="${k}" data-i="${v}" aria-pressed="${S.note[k]===v}">${t}</button>`).join('')}</div>`};
+const mesa=(i,j,r)=>{const p=S.ppl[i],q=S.ppl[j];return`<article class="card mesa"><div class="mt">${pic(p,exp(lvl(asp(p.s,q.m)[0]),p.m))}<b>${esc(p.n)} y ${esc(q.n)}</b>${pic(q,exp(lvl(asp(q.s,p.m)[0]),q.m))}</div>${lines(i,j,r)}${noteB(i,j)}</article>`};
+const sit=()=>{if(S.me<0)return;const m=myTable(S.r),p=S.ppl[S.me],q=S.ppl[m[0]===S.me?m[1]:m[0]],b=base(p,q);begin([[p,q],[q,p]].map(([x,y])=>24+b*.6+(asp(x.s,y.m)[0]-6)*1.5))};
+const myTable=r=>tables(r).find(t=>t.includes(S.me));
+Object.assign(V,{
+lobby(){return`<h2 tabindex="-1">Noche de citas: ¿por quién hablás?</h2><p class="lead">Todos se sientan con todos y cada cruce dura tres frases. Vos elegís las frases de una persona y espiás el resto de las mesas. Al final decidís quién se va con quién.</p>${pool(i=>S.me===i)}
+<div class="solo">${seat(S.me)}</div><div class="row bar"><button class="go" id="play" data-do="play" data-i="1">Hablar por ${esc(S.ppl[S.me].n)}</button><button class="alt" id="watch" data-do="play" data-i="0">Solo mirar</button><button class="alt" id="add" data-do="add">Sumar a alguien</button>${sizer([6,8,10],root.szn||8)}</div>${GUIA}`},
+ronda(){const N=S.ppl.length-1,T=tables(S.r),me=S.me>=0?myTable(S.r):null,rest=T.filter(t=>t!==me&&!(me&&t.includes(S.me))),end=!me||S.log.length>2;let h='';
+if(me){const o=me[0]===S.me?me[1]:me[0],p=S.ppl[S.me],q=S.ppl[o],t=S.log.length,ks=['a','m','s'],Q=x=>QS[x][(S.r+x*2)%7],ok=y=>FIT[q[ks[y]]%4][S.log[y]]>3?1:0,
+hi=HI[q.a%4].replace('{Q}',esc(q.n)).replace('{P}',esc(p.n)),re=y=>Q(y)[S.log[y]+1][ok(y)?1:2],
+// lo que dice la otra persona antes de cada respuesta: reacciona, engancha y pregunta, todo en el mismo globo
+say=y=>(y?re(y-1)+' '+GO[ok(y-1)][(S.r+y)%3]:hi)+' '+Q(y)[0];
+const pr=[p,q],mo=moods(),tl=y=>S.act.some(a=>a.t===y)?' '+['Bueno, pero contestame, eh.','Igual no me olvidé de la pregunta.','Dale, ahora sí, te escucho.'][(S.r+y)%3]:'';
+h=`<div class="stage">${scene(8,p,q,mo[0],mo[1])}${plates(pr,ks[Math.min(t,2)])}</div><section class="card talk chat">${S.log.map((a,y)=>bub(q,say(y),1)+did(pr,y,tl(y))+bub(p,Q(y)[a+1][0])).join('')}${t<3?bub(q,say(t),1)+did(pr,t,tl(t)):bub(q,re(2)+' '+BY[(x=>x>2?2:x?1:0)(ok(0)+ok(1)+ok(2))][S.r%3],1)}
+${t<3?`<h2 tabindex="-1" class="who">${pic(p,mo[0])}<span>¿Qué le contesta ${esc(p.n)} a ${esc(q.n)}?</span>${pic(q,mo[1])}</h2><p>Frase ${t+1} de 3</p><div class="ops">${[0,1,2,3].map(x=>(x+S.r+t)%4).map(a=>`<button class="op" id="f${a}" data-do="frase" data-i="${a}"><small>${esc(p.n)} le contesta a ${esc(q.n)}:</small>“${Q(t)[a+1][0]}”</button>`).join('')}</div>${acts(p,q,t)}`:`<h2 tabindex="-1">Sonó el timbre</h2><p>${S.log.reduce((s,a,y)=>s+FIT[p[ks[y]]%4][a],0)>=11?`${esc(p.n)} habló con total naturalidad.`:`${esc(p.n)} actuó un poco: varias frases no sonaron a su carta.`} ¿Qué te pareció ${esc(q.n)}?</p>${noteB(S.me,o)}`}</section>`}
+return`<h2 ${me?'':'tabindex="-1"'}>Ronda ${S.r+1} de ${N}</h2>${h}${end?`<h3 class="sub">${me?'Mientras tanto, en las otras mesas':'Escuchá las mesas'}</h3><p class="lead">Fijate en las caras y en cómo contestan. Anotá lo que te parezca: tus notas te sirven al final.</p><div class="mesas">${rest.map(t=>mesa(t[0],t[1],S.r)).join('')}</div><button class="go" id="giro" data-do="giro">${S.r+1<N?'Cambio de mesa':'Armar las parejas'}</button>`:''}`},
+armar(){const inn=S.duos.flat(),free=S.ppl.map((_,i)=>i).filter(i=>!inn.includes(i)),i=free.includes(S.pk)?S.pk:free[0],N=S.ppl.length;
+return`<h2 tabindex="-1">¿Quién se va con quién?</h2><p class="lead">Elegí a una persona y después a su match. Abajo tenés lo que se dijeron.</p>${pool(x=>x===i,x=>inn.includes(x))}
+${S.duos.length?`<div class="row" style="margin-bottom:16px">${S.duos.map((d,x)=>`<button class="alt" id="u${x}" data-do="undo" data-i="${x}">${esc(S.ppl[d[0]].n)} y ${esc(S.ppl[d[1]].n)}: separar</button>`).join('')}</div>`:''}
+${free.length?`<h3 class="sub">Opciones para ${esc(S.ppl[i].n)}</h3><div class="mesas">${free.filter(j=>j!==i).sort((x,y)=>(S.note[kk(i,y)]===2)-(S.note[kk(i,x)]===2)||(S.note[kk(i,x)]===1)-(S.note[kk(i,y)]===1)).map(j=>{let r=0;while(!tables(r).some(t=>t.includes(i)&&t.includes(j)))r++;const t=tables(r).find(t=>t.includes(i)&&t.includes(j)),q=S.ppl[j],f=(S.tq||{})[kk(i,j)],mine=f||S.tk[kk(i,j)]!==undefined;
+return`<article class="card mesa"><div class="mt">${pic(S.ppl[i],exp(lvl(asp(S.ppl[i].s,q.m)[0]),S.ppl[i].m))}<b>${esc(q.n)}${S.note[kk(i,j)]?`<br><span class="tag ${S.note[kk(i,j)]===2?'si':'no'}">${S.note[kk(i,j)]===2?'Hay onda':'No va'}</span>`:''}</b>${pic(q,exp(lvl(asp(q.s,S.ppl[i].m)[0]),q.m))}</div>${mine?`<p>${f?`Química al sonar el timbre: ${esc(S.ppl[i].n)} ${f[i<j?0:1]}, ${esc(q.n)} ${f[i<j?1:0]}.`:`Tus tres frases sumaron ${S.tk[kk(i,j)]} de 30.`}</p>`:lines(t[0],t[1],r)}<button class="go" id="j${j}" data-do="join" data-i="${j}" data-k="${i}">Juntar con ${esc(q.n)}</button></article>`}).join('')}</div>`:`<button class="go" id="fin" data-do="fin">Ver qué sintió cada uno</button>`}`},
+fin(){const n=S.ppl.length,best=match(n,chem),R=S.ppl.map((_,i)=>rank(i)),pos=(i,j)=>R[i].indexOf(j)+1,sc=Math.round(S.duos.reduce((t,[a,b])=>t+(n-1-pos(a,b))+(n-1-pos(b,a)),0)/(n*(n-2))*100),same=S.duos.filter(d=>best.l.some(x=>kk(...x)===kk(...d))).length;
+return`<h2 tabindex="-1">${sc>=85?'Nadie quería irse a su casa':sc>=68?'La noche salió redonda':sc>=48?'Hubo de todo en esas mesas':'Varios pidieron el auto temprano'}</h2><div class="row" style="margin-top:14px"><div class="big">${sc}</div><p>de 100, según el lugar que ocupaba cada match<br>en la lista secreta del otro</p></div>
+${S.me>=0?(()=>{const f=R[S.me][0],d=S.duos.find(d=>d.includes(S.me)),g=d[0]===S.me?d[1]:d[0];return`<p class="lead" style="font-size:18px">${f===g?`Acertaste: ${esc(S.ppl[f].n)} era el mejor match de ${esc(S.ppl[S.me].n)}.`:`El mejor match de ${esc(S.ppl[S.me].n)} era ${esc(S.ppl[f].n)}, con ${chem(S.me,f)} de química. Con ${esc(S.ppl[g].n)} hay ${chem(S.me,g)}.`}</p>`})():''}
+<div class="cps">${S.duos.map(([a,b])=>{const c=chem(a,b),m=calm(c);return`<div class="card cp">${scene(8,S.ppl[a],S.ppl[b],m,m)}<div><strong>${c}</strong><p><b>${esc(S.ppl[a].n)} y ${esc(S.ppl[b].n)}</b><br>${pos(a,b)===1&&pos(b,a)===1?'Se eligieron mutuamente.':tier(c)[1]+'.'}</p>${[[a,b],[b,a]].map(([x,y])=>`<p>${esc(S.ppl[y].n)} estaba en el puesto ${pos(x,y)} de ${esc(S.ppl[x].n)}${pos(x,y)>1?`, que prefería a ${esc(S.ppl[R[x][0]].n)}`:''}.</p>`).join('')}</div></div>`}).join('')}</div>
+<div class="card" style="padding:20px;margin-bottom:22px"><h3 style="font-size:24px;margin-bottom:8px">${same===n/2?'Encontraste la combinación perfecta':'La combinación con más química'}</h3><p>${best.l.map(x=>`${esc(S.ppl[x[0]].n)} con ${esc(S.ppl[x[1]].n)} (${chem(...x)})`).join(', ')}.</p><p style="margin-top:8px">Coincidiste en ${same} de ${n/2}.</p></div><div class="row"><button class="go" id="new" data-do="new">Otra noche</button></div>`}});
+Object.assign(DO,{
+play(i){if(!i)S.me=-1;S.step='ronda';sit();draw(1)},
+frase(a){if(S.log.length>2)return;const m=myTable(S.r),o=m[0]===S.me?m[1]:m[0],q=S.ppl[o],p=S.ppl[S.me],k=['a','m','s'][S.log.length],x=FIT[q[k]%4][a],z=FIT[p[k]%4][a];S.log.push(a);S.ao=0;push([dif(p,k,a,1),dif(q,k,a)],[z>3?'bien':z>1?'duda':'verg',exp(x>3?2:x>1?1:0,q[k])]);
+if(S.log.length===3){const b=bars()[0];(S.tq=S.tq||{})[kk(...m)]=S.me<o?b:[b[1],b[0]]}draw();const h=app.querySelector('.talk h2');h.focus({preventScroll:true});h.scrollIntoView({block:'center'})},
+aopen(){S.ao=S.ao?0:1;draw()},
+acc(a){const n=S.kind==='n',t=n?S.log.length:S.turn;if(S.act.some(x=>x.t===t||x.a===a))return;let q,i=0;if(n){const m=myTable(S.r);q=[S.ppl[S.me],S.ppl[m[0]===S.me?m[1]:m[0]]]}else{q=pair();i=(EV[t][S.ev[t]][3]==='A')===!S.sw[t]?0:1}doAct(q,i,a,t);draw();const h=app.querySelector('.stage');h.scrollIntoView({block:'start'})},
+note(v,k){S.note[k]=S.note[k]===v?0:v;draw()},
+giro(){if(S.r+2<S.ppl.length){S.r++;S.log=[];sit()}else{S.step='armar';if(S.me>=0)S.pk=S.me}draw(1)},
+join(j,i){S.duos.push([+i,j]);S.pk=undefined;draw(1)},undo(x){S.duos.splice(x,1);draw(1)},fin(){S.step='fin';draw(1)},
+mode(i){root.mode=i?'n':'t';if(!root[root.mode])root[root.mode]=i?freshN():fresh();S=root[root.mode];draw(1)}});
+const hot=window.claude&&window.claude.hot;
+// v1 guardaba solo la temporada: se convierte sin perder el progreso
+const up=o=>!o?null:o.v===2&&(o.t||o.n)?o:o.v===1&&o.ppl?{v:2,mode:'t',t:o}:null;
+function start(d){let o=up(d);if(!o)try{o=up(JSON.parse(localStorage.getItem('casa7')))}catch(e){}
+if(o){root=o;for(const k of['t','n'])if(root[k])root[k].ppl.forEach(fill)}
+const t0=root.t,n0=root.n;if(t0&&t0.step==='date'&&!t0.tl){S=t0;const x=t0.b+t0.sp+t0.log.reduce((t,l)=>t+(l.p||0),0);begin([x,x])}if(n0&&n0.step==='ronda'&&!n0.tl){S=n0;n0.log=[];sit()}
+const go=()=>{S=root[root.mode]=root[root.mode]||(root.mode==='n'?freshN():fresh());draw()};try{go()}catch(e){root={v:2,mode:'t'};go()}}
+if(hot&&hot.snapshot)hot.snapshot(()=>root);
+if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data||{});
+}
+</script></body></html>
