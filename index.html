@@ -28,7 +28,12 @@ button{cursor:pointer;border:0;min-height:44px}
 </style></head><body>
 <style>
 header{background:var(--deep)}
-#nav button{white-space:nowrap}.cal fieldset{border:0;margin:0;padding:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;min-width:0;align-content:start}.cal legend{float:left;font:400 24px Caprasimo,serif;grid-column:1/-1}.cal label{display:grid;gap:4px;font-weight:600;min-width:0}.cal label:first-of-type{grid-column:1/-1}.cal input,.cal select{min-height:44px;font-size:16px;border:2px solid #d98aa3;border-radius:10px;padding:6px 10px;background:#fff;width:100%}.cal{margin-top:18px}@media(max-width:560px){.cal fieldset{grid-template-columns:minmax(0,1fr);padding:12px}.cal legend{font-size:20px}}.frs #fr{font:400 24px/1.3 Caprasimo,serif}
+#nav button{white-space:nowrap}.cal fieldset{border:0;margin:0;padding:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;min-width:0;align-content:start}.cal legend{float:left;font:400 24px Caprasimo,serif;grid-column:1/-1}.cal label{display:grid;gap:4px;font-weight:600;min-width:0}.cal input,.cal select{min-height:44px;font-size:16px;border:2px solid #d98aa3;border-radius:10px;padding:6px 10px;background:#fff;width:100%}.cal{margin-top:18px}@media(max-width:560px){.cal fieldset{grid-template-columns:minmax(0,1fr);padding:12px}.cal legend{font-size:20px}}#nav{flex:none}.cal .full,.cal label:has(#cn0),.cal label:has(#cn1){grid-column:1/-1}.cal small{font-weight:400;color:var(--soft)}.cal input[type=checkbox]{width:22px;min-height:22px;margin:0}.cal .chk{display:flex;align-items:center;gap:8px;grid-column:1/-1}.cal .pv{font-weight:700;min-height:1.5em}.cal .pv:empty{display:none}
+.seg{display:inline-flex;background:var(--deep);border-radius:99px;padding:3px;margin-top:14px}.seg button,.seg2 button{border-radius:99px;padding:6px 16px;font-weight:800;min-height:40px;background:none}.seg button[aria-pressed=true]{background:var(--pop);color:var(--ink)}.seg2{display:flex;background:#f6bccb;border-radius:22px;padding:3px}.seg2 button{flex:1;padding:6px 8px;font-size:15px;line-height:1.2}.seg2 button[aria-pressed=true]{background:#fff}
+.blo{padding:20px;margin-top:16px}.blo h3{font-size:24px;margin-bottom:12px}.blo>p+p,.blo>p+small,.blo>div+small{margin-top:10px}.blo small{display:block;color:var(--soft);font-size:14px}.ay{display:block;margin-top:2px;font-weight:700}
+.med{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:12px}.med b{font:400 30px/1 Caprasimo,serif}.med span{display:block;font-weight:700;font-size:15px}.med i{display:block;height:8px;border-radius:9px;background:#f6bccb;margin-top:5px;overflow:hidden}.med u{display:block;height:100%;background:var(--bg);border-radius:9px}
+.cns{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}.cn{border:2px solid #f3b9c8;border-radius:14px;padding:10px 14px;background:#fff}.cn b{display:block}.tn{display:inline-block;font-size:13px;font-weight:800;border-radius:99px;padding:1px 10px;color:#fff;background:#2f7d5b;margin-bottom:4px}.cn.t .tn{background:#b8301d}.cn.x .tn{background:#5a3fa0}.cn.d .tn{background:#80600f}.esp{padding-left:20px;display:grid;gap:6px}.ley{display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:center;margin-top:8px;font-weight:700}.ley i{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:6px;vertical-align:-1px}.blo details{margin-top:14px}.blo summary{cursor:pointer;font-weight:800}.wa{display:grid;gap:8px}
+.frs #fr{font:400 24px/1.3 Caprasimo,serif}
 header .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;padding-block:10px}
 h1{font-size:28px;color:var(--pop)}
 #st{display:flex;flex-wrap:wrap;gap:4px 18px;margin-left:auto;font-size:15px}#rst{padding:4px 16px;font-size:15px}#st b{font-weight:800}
@@ -39,7 +44,7 @@ main.wrap{padding-block:24px 56px}
 </style>
 <header><div class="wrap"><h1>Casa Siete</h1><nav id="nav" aria-label="Modo de juego"><button id="m2" data-m="2">Tres vidas</button><button id="m0" data-m="0">Libre</button><button id="m1" data-m="1">Noche de citas</button><button id="m3" data-m="3">Calculadora</button></nav><div id="st"></div><button class="alt" id="rst">Reiniciar</button></div></header>
 <main class="wrap" id="app"></main>
-<footer class="wrap" style="padding-block:0 28px;font-size:14px" id="ver" data-v="13">Versión 13: finales con sorpresa, última cita y calculadora</footer>
+<footer class="wrap" style="padding-block:0 28px;font-size:14px" id="ver" data-v="14">Versión 14: calculadora con carta natal, contactos exactos y mensajes</footer>
 <style>
 .pool{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}
 @media(min-width:900px){.pool{grid-template-columns:repeat(var(--c,8),minmax(0,1fr))}}
@@ -1209,26 +1214,256 @@ const FRN=[
 [50,'Con ganas, se puede',['Mitad magia, mitad paciencia.','No es un camino recto, pero tiene buena vista.','El cielo no se opone. Tampoco va a hacer todo el trabajo.','Funciona mejor con horas de sueño y algo en el estómago.']],
 [32,'Va a haber charlas largas',['Hablan idiomas distintos. Los idiomas se aprenden.','No es imposible: es un curso intensivo.','Mucho que aprender uno del otro. Muchísimo.','Conviene acordar desde el principio quién maneja y quién elige la música.']],
 [0,'Los planetas se miraron raro',['Se atraen como un gato y una mesa con vasos.','El cielo dice "suerte". Lo dice con cariño.','Hay parejas hermosas con peor número que este. Pocas, pero hay.','Si igual quieren, nadie los va a frenar. Y eso también cuenta.']]];
-const KC=[['s','Sol'],['m','Luna'],['a','Ascendente'],['mer','Mercurio'],['ve','Venus'],['ma','Marte'],['ju','Júpiter'],['sa','Saturno']];
-const freshC=()=>({kind:'c',ppl:[],sel:[],step:'calc',log:[],act:[],tl:[],done:[],cx:[0,1].map(()=>({n:'',l:person(pick(NM)).l})),ver:0,fi:0});
-const cartaC=i=>{const x=S.cx[i],p={n:esc((x.n||'').trim()||['Persona 1','Persona 2'][i]),no:-7.5,l:x.l};KC.forEach(([k])=>p[k]=x[k]===undefined||x[k]===''||x[k]===null?NaN:+x[k]);return p};
+/* ---------- Posiciones reales: planetas, Ascendente y husos horarios ---------- */
+const RD=Math.PI/180,nz=x=>(x%360+360)%360;
+// elementos orbitales: N, i, w, a, e, M (valor y cambio por día)
+const ELM={mer:[48.3313,3.24587e-5,7.0047,5e-8,29.1241,1.01444e-5,.387098,0,.205635,5.59e-10,168.6562,4.0923344368],ve:[76.6799,2.4659e-5,3.3946,2.75e-8,54.891,1.38374e-5,.72333,0,.006773,-1.302e-9,48.0052,1.6021302244],ma:[49.5574,2.11081e-5,1.8497,-1.78e-8,286.5016,2.92961e-5,1.523688,0,.093405,2.516e-9,18.6021,.5240207766],ju:[100.4542,2.76854e-5,1.303,-1.557e-7,273.8777,1.64505e-5,5.20256,0,.048498,4.469e-9,19.895,.0830853001],sa:[113.6634,2.3898e-5,2.4886,-1.081e-7,339.3939,2.97661e-5,9.55475,0,.055546,-9.499e-9,316.967,.0334442282],ur:[74.0005,1.3978e-5,.7733,1.9e-8,96.6612,3.0565e-5,19.18171,-1.55e-8,.047318,7.45e-9,142.5905,.011725806],ne:[131.7806,3.0173e-5,1.77,-2.55e-7,272.8461,-6.027e-6,30.05826,3.313e-8,.008606,2.15e-9,260.2471,.005995147]};
+const kep=(M,e)=>{let E=M+e*Math.sin(M)*(1+e*Math.cos(M));for(let i=0;i<8;i++)E-=(E-e*Math.sin(E)-M)/(1-e*Math.cos(E));return E};
+const hel=(k,d)=>{const x=ELM[k],[N,i,w,a,e,M]=[0,1,2,3,4,5].map(j=>x[j*2]+x[j*2+1]*d),E=kep(nz(M)*RD,e),xv=a*(Math.cos(E)-e),yv=a*Math.sqrt(1-e*e)*Math.sin(E),v=Math.atan2(yv,xv),r=Math.hypot(xv,yv),u=v+w*RD,n=N*RD,c=i*RD;return[r*(Math.cos(n)*Math.cos(u)-Math.sin(n)*Math.sin(u)*Math.cos(c)),r*(Math.sin(n)*Math.cos(u)+Math.cos(n)*Math.sin(u)*Math.cos(c)),r*Math.sin(u)*Math.sin(c)]};
+const posis=ms=>{const d=ms/864e5+2440587.5-2451543.5+7.5e-4,s=x=>Math.sin(x*RD),c=x=>Math.cos(x*RD),ws=282.9404+4.70935e-5*d,es=.016709-1.151e-9*d,Ms=nz(356.047+.9856002585*d),Es=kep(Ms*RD,es),xs=Math.cos(Es)-es,ys=Math.sqrt(1-es*es)*Math.sin(Es),ls=nz(Math.atan2(ys,xs)/RD+ws),rs=Math.hypot(xs,ys),X=rs*c(ls),Y=rs*s(ls),o={s:ls};
+// Luna
+const N=nz(125.1228-.0529538083*d),wm=318.0634+.1643573223*d,Mm=nz(115.3654+13.0649929509*d),Em=kep(Mm*RD,.0549),xm=60.2666*(Math.cos(Em)-.0549),ym=60.2666*Math.sqrt(1-.0549**2)*Math.sin(Em),um=Math.atan2(ym,xm)+wm*RD,im=5.1454*RD,Lm=N+wm+Mm,D=Lm-(ws+Ms),F=Lm-N;
+o.m=nz(Math.atan2(Math.sin(N*RD)*Math.cos(um)+Math.cos(N*RD)*Math.sin(um)*Math.cos(im),Math.cos(N*RD)*Math.cos(um)-Math.sin(N*RD)*Math.sin(um)*Math.cos(im))/RD-1.274*s(Mm-2*D)+.658*s(2*D)-.186*s(Ms)-.059*s(2*Mm-2*D)-.057*s(Mm-2*D+Ms)+.053*s(Mm+2*D)+.046*s(2*D-Ms)+.041*s(Mm-Ms)-.035*s(D)-.031*s(Mm+Ms)-.015*s(2*F-2*D)+.011*s(Mm-4*D));
+const Mj=19.895+.0830853001*d,Mt=316.967+.0334442282*d,Mu=142.5905+.011725806*d;
+for(const k in ELM){let[x,y,z]=hel(k,d),l=Math.atan2(y,x)/RD,b=Math.atan2(z,Math.hypot(x,y)),r=Math.hypot(x,y,z);
+if(k==='ju')l+=-.332*s(2*Mj-5*Mt-67.6)-.056*s(2*Mj-2*Mt+21)+.042*s(3*Mj-5*Mt+21)-.036*s(Mj-2*Mt)+.022*c(Mj-Mt)+.023*s(2*Mj-3*Mt+52)-.016*s(Mj-5*Mt-69);
+if(k==='sa')l+=.812*s(2*Mj-5*Mt-67.6)-.229*c(2*Mj-4*Mt-2)+.119*s(Mj-2*Mt-3)+.046*s(2*Mj-6*Mt-69)+.014*s(Mj-3*Mt+32);
+if(k==='ur')l+=.04*s(Mt-2*Mu+6)+.035*s(Mt-3*Mu+33)-.015*s(Mj-Mu+20);
+o[k]=nz(Math.atan2(r*Math.cos(b)*s(l)+Y,r*Math.cos(b)*c(l)+X)/RD)}
+const S0=50.03+.033459652*d,P=238.95+.003968789*d,lp=238.9508+.00400703*d-19.799*s(P)+19.848*c(P)+.897*s(2*P)-4.956*c(2*P)+.61*s(3*P)+1.211*c(3*P)-.341*s(4*P)-.19*c(4*P)+.128*s(5*P)-.034*c(5*P)-.038*s(6*P)+.031*c(6*P)+.02*s(S0-P)-.01*c(S0-P),bp=-3.9082-5.453*s(P)-14.975*c(P)+3.527*s(2*P)+1.673*c(2*P)-1.051*s(3*P)+.328*c(3*P)+.179*s(4*P)-.292*c(4*P)+.019*s(5*P)+.1*c(5*P),rp=40.72+6.68*s(P)+6.9*c(P)-1.18*s(2*P)-.03*c(2*P)+.15*s(3*P)-.14*c(3*P);
+o.pl=nz(Math.atan2(rp*c(bp)*s(lp)+Y,rp*c(bp)*c(lp)+X)/RD);o.no=N;return o};
+const ascen=(ms,la,lo)=>{const T=ms/864e5+2440587.5-2451545,th=nz(280.46061837+360.98564736629*T+lo)*RD,e=(23.4393-3.563e-7*T)*RD;return nz(Math.atan2(Math.cos(th),-(Math.sin(th)*Math.cos(e)+Math.tan(la*RD)*Math.sin(e)))/RD)};
+// de la hora del reloj en un lugar a la hora universal, con los cambios de hora históricos del navegador
+const desf=(ms,tz)=>{const o={};new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric'}).formatToParts(new Date(ms)).forEach(x=>o[x.type]=+x.value);return Date.UTC(o.year,o.month-1,o.day,o.hour,o.minute,o.second)-Math.floor(ms/1000)*1000};
+const aUTC=(D,H,tz)=>{const[y,m,d]=D.split('-').map(Number),[h,n]=H.split(':').map(Number),l=Date.UTC(y,m-1,d,h,n);if(typeof tz==='number')return l-tz*36e5;let t=l-desf(l,tz);return l-desf(t,tz)};
+const AZ={b:'Argentina/Buenos_Aires',c:'Argentina/Cordoba',m:'Argentina/Mendoza',s:'Argentina/Salta',t:'Argentina/Tucuman',j:'Argentina/San_Juan',l:'Argentina/San_Luis',r:'Argentina/La_Rioja',a:'Argentina/Catamarca',y:'Argentina/Jujuy',g:'Argentina/Rio_Gallegos',u:'Argentina/Ushuaia'};
+const LUG={Argentina:`Buenos Aires|-34.6|-58.38|b
+Bahía Blanca|-38.72|-62.27|b
+Bariloche|-41.13|-71.31|s
+Catamarca|-28.47|-65.78|a
+Comodoro Rivadavia|-45.86|-67.48|a
+Concordia|-31.39|-58.02|c
+Córdoba|-31.42|-64.18|c
+Corrientes|-27.47|-58.83|c
+Formosa|-26.18|-58.18|c
+Junín|-34.59|-60.95|b
+La Pampa (Santa Rosa)|-36.62|-64.29|s
+La Plata|-34.92|-57.95|b
+La Rioja|-29.41|-66.86|r
+Mar del Plata|-38|-57.56|b
+Mendoza|-32.89|-68.84|m
+Neuquén|-38.95|-68.06|s
+Olavarría|-36.89|-60.32|b
+Paraná|-31.73|-60.53|c
+Pergamino|-33.89|-60.57|b
+Posadas|-27.37|-55.9|c
+Puerto Madryn|-42.77|-65.04|a
+Rawson|-43.3|-65.1|a
+Resistencia|-27.45|-58.99|c
+Río Cuarto|-33.13|-64.35|c
+Río Gallegos|-51.62|-69.22|g
+Rosario|-32.95|-60.64|c
+Salta|-24.78|-65.41|s
+San Juan|-31.54|-68.54|j
+San Luis|-33.3|-66.34|l
+San Miguel de Tucumán|-26.82|-65.22|t
+San Rafael|-34.62|-68.33|m
+San Salvador de Jujuy|-24.19|-65.3|y
+Santa Fe|-31.63|-60.7|c
+Santiago del Estero|-27.79|-64.26|c
+Tandil|-37.32|-59.13|b
+Ushuaia|-54.8|-68.3|u
+Viedma|-40.81|-63|s
+Zárate|-34.1|-59.03|b`,'Resto de América':`Asunción|-25.28|-57.63|America/Asuncion
+Bogotá|4.71|-74.07|America/Bogota
+Brasilia|-15.79|-47.88|America/Sao_Paulo
+Caracas|10.48|-66.9|America/Caracas
+Ciudad de México|19.43|-99.13|America/Mexico_City
+Cochabamba|-17.39|-66.16|America/La_Paz
+Concepción (Chile)|-36.83|-73.05|America/Santiago
+Guadalajara (México)|20.67|-103.35|America/Mexico_City
+Guayaquil|-2.19|-79.89|America/Guayaquil
+La Habana|23.11|-82.37|America/Havana
+La Paz|-16.5|-68.15|America/La_Paz
+Lima|-12.05|-77.04|America/Lima
+Los Ángeles|34.05|-118.24|America/Los_Angeles
+Medellín|6.24|-75.58|America/Bogota
+Miami|25.76|-80.19|America/New_York
+Montevideo|-34.9|-56.16|America/Montevideo
+Nueva York|40.71|-74.01|America/New_York
+Panamá|8.98|-79.52|America/Panama
+Porto Alegre|-30.03|-51.23|America/Sao_Paulo
+Quito|-.18|-78.47|America/Guayaquil
+Río de Janeiro|-22.91|-43.17|America/Sao_Paulo
+San José (Costa Rica)|9.93|-84.08|America/Costa_Rica
+San Pablo|-23.55|-46.63|America/Sao_Paulo
+Santa Cruz de la Sierra|-17.78|-63.18|America/La_Paz
+Santiago de Chile|-33.45|-70.67|America/Santiago
+Santo Domingo|18.49|-69.93|America/Santo_Domingo`,'Europa y más allá':`Barcelona|41.39|2.17|Europe/Madrid
+Berlín|52.52|13.4|Europe/Berlin
+Jerusalén|31.77|35.21|Asia/Jerusalem
+Lisboa|38.72|-9.14|Europe/Lisbon
+Londres|51.51|-.13|Europe/London
+Madrid|40.42|-3.7|Europe/Madrid
+Málaga|36.72|-4.42|Europe/Madrid
+Milán|45.46|9.19|Europe/Rome
+Nápoles|40.85|14.27|Europe/Rome
+París|48.86|2.35|Europe/Paris
+Roma|41.9|12.5|Europe/Rome
+Sídney|-33.87|151.21|Australia/Sydney
+Tokio|35.68|139.69|Asia/Tokyo
+Valencia (España)|39.47|-.38|Europe/Madrid`};
+const LG2=Object.fromEntries(Object.entries(LUG).flatMap(([g,t])=>t.split('\n').map(l=>{const[n,a,o,z]=l.split('|');return[n,[+a,+o,AZ[z]?'America/'+AZ[z]:z]]})));
+const KC=[['s','Sol'],['m','Luna'],['a','Ascendente'],['mer','Mercurio'],['ve','Venus'],['ma','Marte'],['ju','Júpiter'],['sa','Saturno']],KN={...Object.fromEntries(KC),ur:'Urano',ne:'Neptuno',pl:'Plutón',no:'Nodo Norte'},KG={s:'☉',m:'☽',a:'↑',mer:'☿',ve:'♀',ma:'♂',ju:'♃',sa:'♄',ur:'♅',ne:'♆',pl:'♇',no:'☊'};
+// dónde se refugia cada Luna cuando se asusta, y qué le hace bien
+const LRF=[['Se pone a hacer cosas, y a veces pelea para sentir que hay alguien del otro lado.','Que le contesten de frente, sin vueltas ni silencios.'],['Se aferra a lo conocido: la casa, la comida, la rutina. Tarda en soltar.','Un abrazo largo y que nada cambie de golpe.'],['Explica todo. Mientras haya una explicación, está a salvo.','Que le den charla, y después le pregunten "¿y qué sentiste?".'],['Se mete para adentro y espera que alguien se dé cuenta.','Que le pregunten dos veces, y que la segunda sea en serio.'],['Levanta el mentón y espera que le vayan a buscar.','Que le digan, con todas las letras, lo que vale.'],['Ordena, corrige, revisa. Si todo tiene su lugar, no pasa nada.','Que valoren los detalles, y que nadie le pida calma.'],['Dice que está todo bien para que nadie se enoje.','Que le pregunten qué quiere, y esperen la respuesta.'],['Dice "te quiero" y por dentro agrega "no me lo creas". Prueba a la otra persona.','Que las cosas se hablen claras: qué das, qué pedís, hasta dónde.'],['Pone buena cara y saca un pasaje. El dolor queda para después.','Que le hagan compañía en lo difícil sin apagarle la alegría.'],['Se arregla sin pedir nada. No dice "te quiero": lava los platos.','Que le den cariño sin que tenga que ganárselo.'],['Se va antes de que la situación apriete. Vuelve cuando hay aire.','Puerta abierta: que pueda irse, y que pueda volver.'],['Se arma un mundo aparte donde nada duele.','Ternura, y alguien que le ayude a volver a la tierra.']];
+// cómo arranca cada Marte
+const MAI=['Va y lo hace. Después se entera de si era buena idea.','Tarda en arrancar. Cuando arrancó, no lo para nadie.','Tira tres propuestas juntas, a ver cuál prende.','Da vueltas alrededor, y se manda recién cuando siente confianza.','Hace una entrada. Necesita que alguien aplauda, aunque sea bajito.','Primero averigua, compara y arma el plan. Después actúa.','Consulta. Quiere que la idea parezca de los dos.','No avisa. Mira, espera, y va a fondo.','Se entusiasma y ya sacó pasaje. Los detalles, en el camino.','Se pone una meta y la cumple, aunque llueva.','Hace justo lo que nadie esperaba, y a su manera.','Va con la corriente, y un día aparece donde quería estar.'];
+// cómo escribe cada Mercurio: mensaje para invitar y mensaje para contestar
+const WAP=[[['Viernes. Vos y yo. 21 hs. Decí que sí.','¡¡VIERNES!! Paso, toco bocina, bajás. Listo.'],['SÍ. ¿Por qué no hoy?','Voy. Ya salí. Bueno, casi.']],
+[['Hola. ¿El viernes comemos? Conozco un lugar bueno y barato.','Tengo ganas de unas pastas el viernes. Hay para dos.'],['Dale. ¿Qué se come?','Bueno. Yo llevo el postre. A las nueve, que cierro temprano.']],
+[['che el viernes hacemos algo??? cine o bowling o caminar o las tres','TENGO QUE CONTARTE ALGO. No era eso. ¿Viernes?'],['siii jajaja pará que te mando un audio','Puede ser!! O el sábado. O los dos. ¿Viste lo del pulpo?']],
+[['Hola, ¿llegaste bien ayer? Pensé en vos cuando pasé por esa panadería. ¿Venís el viernes? Cocino.','Encontré una foto nuestra. ¿El viernes nos vemos?'],['Ay, qué lindo que te acuerdes. ¿Llevo un abrigo, por si refresca?','Sí, quiero. ¿Estás bien? Ese mensaje sonó raro.']],
+[['El viernes te voy a dar la mejor noche de tu semana. Vestite.','Reservé mesa. Al lado de la ventana, obvio.'],['Obvio que voy. ¿Va a haber gente? Me pongo la campera nueva.','Mirá que el viernes tenía mil planes, eh. Los cancelo.']],
+[['Hola. Te propongo el viernes, 20:45. Adjunto la dirección y dos opciones por si llueve.','¿Viernes? Ya miré: hay estacionamiento, abre a las ocho y la cocina está limpia.'],['Confirmado. ¿20:45 en la puerta o adentro?','Puedo. Perdón, faltó el signo de apertura en el anterior. Sí, puedo.']],
+[['Hola, ¿cómo estás? Estaba pensando si te gustaría, si podés, que nos viéramos el viernes. ¿Qué preferís vos?','Vi un lugar precioso y me acordé de vos. ¿Te gustaría?'],['¡Me encantaría! ¿Vos adónde querés ir? A mí me da igual, en serio. ¿Vos?','Qué lindo mensaje. Sí. Bueno, si a vos te queda cómodo.']],
+[['Tenemos que hablar. Tranqui, es bueno. Viernes.','El viernes nos vemos. Y no me digas que no podés, porque vi que podés.'],['Sí. ¿Por qué me lo preguntás recién hoy?','Voy. Después me explicás el puntito del final.']],
+[['¡¡Tengo una idea buenísima!!! viernes, ruta, choripán y volvemos el domingo','Encontré un lugar a 80 km que te va a cambiar la vida!!!'],['voy!!! no leí adónde pero voy!!!','jajaja sí a todo. ¿llevo pasaporte?']],
+[['Viernes 21 hs. Confirmame antes del jueves.','Terminé el trabajo. Tengo libre el viernes de 21 a 23:30.'],['Confirmo.','Ok. Voy directo de la oficina. Llego 20:58.']],
+[['Se me ocurrió algo rarísimo para el viernes. No te digo qué. ¿Venís?','¿Y si el viernes no hacemos nada de lo que se hace los viernes?'],['Me sumo. ¿Puede venir gente? Es que ya invité a tres.','Acabo de leer esto. Es de la semana pasada. Igual sí.']],
+[['Soñé que nos veíamos el viernes... no sé, capaz es una señal 🌙','Hola... no sé cómo decirlo... ¿viernes?'],['Uy, sí... ¿era este viernes? Me perdí un poco, pero sí 💫','Leí tu mensaje, te contesté en mi cabeza y me olvidé de escribirlo. ¡Sí!']]];
+// contactos entre planetas: [fluido, tenso, juntos]. {A} tiene el primero, {B} el segundo
+const CT=t=>Object.fromEntries(t.trim().split('\n').map(l=>{const[k,...x]=l.split('|');return[k,x]}));
+const CON=CT(`s-s|Se dan pie para ser quienes son, sin pedir permiso.|Los dos quieren llevar el volante.|Son muy parecidos: se entienden y se irritan por lo mismo.
+s-m|{A} le da calor a {B}, y {B} hace que {A} se sienta en casa.|Lo que {A} quiere y lo que {B} necesita tironean para lados distintos.|Uno de los lazos más fuertes que hay: {A} ilumina y {B} abriga.
+s-a|{A} entiende al toque la forma de ser de {B}.|{A} y {B} se miran como en un espejo, y no siempre les gusta el peinado.|{B} ve en {A} lo que está aprendiendo a ser.
+s-mer|{B} le encuentra palabras a lo que {A} es.|{B} opina, y {A} siente que le toman examen.|{B} piensa en voz alta y {A} dice "eso, justo eso".
+s-ve|A {B} le gusta {A} así como es. Sin arreglos.|Se quieren, pero lo que a {B} le gusta a {A} a veces le da igual.|Mucha afinidad: {B} mira a {A} como si hubiera ganado algo.
+s-ma|{B} le contagia a {A} las ganas de hacer cosas.|Compiten hasta por quién cierra la puerta.|{B} empuja a {A}. A veces es envión, a veces es empujón.
+s-ju|{B} le tiene fe a {A}, y a {A} le crecen las alas.|Entre los dos se agrandan: prometen más de lo que entra en la agenda.|Con {B} cerca, {A} se anima a todo.
+s-sa|{B} le da estructura a {A}, y {A} lo agradece años después.|{A} puede sentir "acá no hay lugar para ser yo". {B} pone los límites.|{B} ordena a {A}. Sirve, mientras no se ponga a mandar.
+s-ur|{B} saca a {A} de la rutina, y le hace bien.|{B} aparece y desaparece, y {A} no sabe a qué atenerse.|{B} le cambia la vida a {A}. Sin aviso previo.
+s-ne|{B} ve en {A} algo que nadie había visto.|{B} idealiza a {A}, y un día se despierta.|Hay hechizo. {A} no siempre sabe si {B} le ve o le sueña.
+s-pl|{B} ayuda a {A} a sacar una fuerza que no sabía que tenía.|Hay pulseada por el control. Conviene ponerle nombre.|De los contactos más fuertes que existen: {A} no sale igual que como entró.
+s-no|||{A} le muestra a {B} hacia dónde va.|{A} y {B} se conocen "de antes". No saben de dónde.
+m-m|Se cuidan sin tener que pedirlo.|Cada quien quiere a su manera, y salen los berrinches de la infancia.|Necesitan lo mismo a la misma hora.
+m-a|{A} se siente a gusto con la forma en que {B} anda por el mundo.|{B} pasa como un viento y {A} necesitaba que se quedara.|{A} se siente en casa cerca de {B}, desde el primer día.
+m-mer|{A} siente, {B} lo pone en palabras.|{B} explica cuando {A} solo quería un abrazo.|{B} le lee la cara a {A}, y pregunta bien.
+m-ve|Ternura fácil: {B} sabe qué le hace bien a {A}.|Los dos quieren dar cariño, pero reparten distinto.|Cariño del bueno. Hay mimos, comida y sillón.
+m-ma|{B} le da coraje a {A} cuando duda.|Cuando {B} se enoja, {A} siente que le invadieron la casa.|{B} le toca justo donde siente. Para bien y para mal.
+m-ju|{B} le levanta el ánimo a {A} sin proponérselo.|{B} exagera y {A} se ilusiona de más.|Con {B}, {A} siente que todo va a salir bien.
+m-sa|{B} le da a {A} un piso firme.|{A} se siente en falta, y {B} siente que tiene que hacer de adulto.|{B} cuida como un padre: con amor y con horarios.
+m-ur|{B} le abre las ventanas a {A}.|{A} pide cercanía y {B} pide aire.|{B} le sacude la rutina a {A}. Emociona y marea.
+m-ne|{B} adivina lo que {A} siente antes de que lo diga.|Se confunden los sentimientos de quién son de quién.|Se sienten a distancia. Da ternura y un poco de miedo.
+m-pl|{B} ayuda a {A} a mirar lo que le dolía.|{A} siente todo al doble con {B}. Ojo con los celos.|Lazo profundo: {B} le mueve el piso a {A} y saca lo guardado.
+m-no|||{A} cuida a {B} en el camino que le toca.|{A} siente que ya cuidó a {B} en otra vida.
+a-a|Caminan al mismo ritmo.|Entran a los lugares de maneras opuestas.|Les pasan las mismas cosas al mismo tiempo.
+mer-a|{B} se siente a gusto con la charla de {A}.|{A} habla, y {B} entiende otra cosa.|{A} le pone palabras a lo que {B} muestra.
+ve-a|A {A} le encanta cómo se mueve {B}.|A {A} le atrae {B}, aunque no sea "su tipo".|Encantamiento a primera vista.
+ma-a|{A} le da ganas de salir a {B}.|Se provocan. A veces divierte, a veces cansa.|{A} se acelera cerca de {B}.
+ju-a|{A} le trae suerte a {B}, o por lo menos ganas.|{A} promete la luna y {B} pregunta para cuándo.|{A} le abre puertas a {B}.
+sa-a|{A} le da seriedad y rumbo a {B}.|{B} siente que {A} le corrige hasta cómo se sienta.|{A} pesa en la vida de {B}: ordena y también limita.
+ur-a|{A} le enseña a {B} a salirse del libreto.|Con {A}, {B} nunca sabe qué día es.|{A} le cambia el destino a {B} de un día para otro.
+ne-a|{A} le pone poesía a {B}.|{B} no termina de saber qué quiere {A}.|{A} ve a {B} con una luz especial. Capaz demasiado especial.
+pl-a|{A} saca a la luz la fuerza de {B}.|Se miden todo el tiempo.|{A} transforma a {B}, le guste o no.
+mer-mer|La charla fluye: terminan la frase del otro.|Discuten por cómo se dicen las cosas, más que por las cosas.|Piensan igual. Se tientan de risa en una mesa llena.
+mer-ve|{A} dice justo lo que a {B} le gusta oír.|{A} lo dice sin filtro y a {B} le duele el tono.|Se dicen cosas lindas, y les salen fáciles.
+mer-ma|{A} tiene la idea y {B} la pone en marcha.|Discuten rápido y fuerte. Conviene contar hasta diez.|Chispazos: debates larguísimos por una pavada.
+mer-ju|{B} le agranda las ideas a {A}.|Hablan de todo y no cierran nada.|Se quedan charlando hasta que los echan.
+mer-sa|{B} ayuda a {A} a decir las cosas claras.|{A} siente que {B} le corrige los mensajes.|Conversaciones serias, de las que sirven.
+mer-ur|{B} le prende la lamparita a {A}.|{A} no llega a terminar la idea, y {B} ya cambió de tema.|Juntos se les ocurren cosas que a nadie.
+mer-ne|{B} le pone imaginación a lo que {A} piensa.|Malentendidos: "yo no dije eso", "pero lo sentí".|Se entienden sin hablar, y a veces inventan.
+mer-pl|{B} hace la pregunta que {A} necesitaba.|{B} insiste hasta que {A} confiesa.|Charlas que van al hueso.
+ve-ve|Les gusta el mismo tipo de amor.|Quieren distinto: hay que explicarse cómo.|Mismo gusto, mismo mimo, misma canción.
+ve-ma|Se gustan, y se nota desde la vereda de enfrente.|Mucho deseo y mucha pelea, todo en el mismo paquete.|Pura piel. {B} avanza y {A} estaba esperando.
+ve-ju|{B} mima a {A} sin mirar el precio.|Se dan todos los gustos, y después miran la cuenta.|Juntos la pasan bien. Muy bien.
+ve-sa|Un cariño que se construye, y dura.|Tarda en concretarse, o siempre hay un "pero".|{B} se toma en serio el cariño de {A}.
+ve-ur|{B} le muestra a {A} otra forma de querer.|Van y vienen. Hoy sí, mañana quién sabe.|Flechazo con cable pelado.
+ve-ne|Romance de película, con música y todo.|{A} se enamora de quien imagina que es {B}.|Encanto total. Conviene mirar también con anteojos.
+ve-pl|{B} le enseña a {A} a querer más profundo.|Se atraen, se celan, se atraen.|Imán. Cuesta mucho soltarse.
+ve-no|||El cariño de {A} le señala el camino a {B}.|{A} y {B} se quisieron antes de conocerse.
+ma-ma|Hacen buen equipo: uno arranca y el otro sigue.|Chocan. Tienen que decidir quién maneja.|La misma energía: o construyen algo o rompen algo.
+ma-ju|{B} le dice "dale" y {A} ya fue.|Se envalentonan y se pasan de largo.|Juntos se animan a cosas que no harían por su cuenta.
+ma-sa|{B} le da dirección al empuje de {A}.|{A} acelera y {B} tiene el pie en el freno.|{A} quiere ya; {B} quiere bien. Si se ponen de acuerdo, no los para nadie.
+ma-ur|{B} le despierta a {A} las ganas de probar.|Estallan por cualquier cosa y a los dos minutos se ríen.|Impredecible. Aburrido, jamás.
+ma-ne|{B} le pone magia a lo que {A} hace.|{A} va de frente y {B} se escurre.|{A} pelea por un sueño de {B}. A veces sin preguntarle.
+ma-pl|{B} multiplica la fuerza de {A}.|Pulseada pesada. Pongan reglas para discutir.|Intensidad máxima: todo es a fondo.
+sa-sa|Tienen la misma idea de lo que es cumplir.|¿Quién manda acá? Buena pregunta.|Les tocó aprender lo mismo a la misma edad.`);
+const ORD=['s','m','mer','ve','ma','ju','sa','ur','ne','pl','no','a'],IM={s:3,m:3,a:2.6,ve:2.4,ma:2.2,mer:1.9,ju:1.4,sa:1.8,ur:1.5,ne:1.5,pl:1.9,no:1.7},LEN=['ur','ne','pl'],ANG=[[0,'junto a',0],[60,'en sextil con',2],[90,'en cuadratura con',3],[120,'en trígono con',4],[180,'en oposición a',6]];
+const sep=(x,y)=>{const d=Math.abs(x-y)%360;return Math.min(d,360-d)};
+const orbe=(x,y,g)=>(x==='no'||y==='no'?3.5:LEN.includes(x)||LEN.includes(y)?4:x==='a'||y==='a'?5:['s','m'].includes(x)||['s','m'].includes(y)?8:6)*(g===60?.6:1);
+const aspe=(kx,x,ky,y)=>{for(const[g,n,i]of ANG){const o=Math.abs(sep(x,y)-g),M=orbe(kx,ky,g);if(o<=M)return{g,n,i,o,f:1-o/M}}return null};
+// en la conjunción, qué contactos son intensos más que cómodos
+const FUE=['s-ma','s-sa','s-ur','s-ne','s-pl','m-ma','m-sa','m-ur','m-ne','m-pl','ma-ma','ma-sa','ma-ur','ma-ne','ma-pl','ve-pl','ve-ur','ve-ne','sa-a','ur-a','ne-a','pl-a','sa-sa','mer-ma','mer-pl','ma-a'];
+const contactos=(p,q,kd)=>{if(!p.L||!q.L)return[];const R=[];ORD.forEach((x,i)=>ORD.forEach((y,j)=>{if(j<i)return;const k=x+'-'+y,T=CON[k];if(!T||kd!=='p'&&k==='ve-ma')return;for(const[A,B]of x===y?[[p,q]]:[[p,q],[q,p]]){if(!(A.L[x]>=0&&B.L[y]>=0))continue;const c=aspe(x,A.L[x],y,B.L[y]);if(!c)continue;
+let t,to;if(y==='no'){if(c.i!==0&&c.i!==6)continue;t=T[c.i===0?2:3];to='d'}else{t=T[c.i===0?2:c.i===2||c.i===4?0:1];to=c.i===0?(FUE.includes(k)?'x':'f'):c.i===3||c.i===6?'t':'f'}
+if(!t)continue;R.push({k,x,y,A,B,...c,to,w:IM[x]*IM[y]*(.35+.65*c.f)*(c.g===60?.75:1),t:t.replace(/{A}/g,A.n).replace(/{B}/g,B.n)})}}));return R.sort((a,b)=>b.w-a.w)};
+const MESV=(d)=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(d||'');return!!m&&+m[1]>1899&&+m[1]<2051};
+const freshC=()=>({kind:'c',ppl:[],sel:[],step:'calc',log:[],act:[],tl:[],done:[],cx:[0,1].map(()=>({n:'',md:'f',h:'',c:'Buenos Aires',l:person(pick(NM)).l})),kd:'p',ver:0,fi:0});
+const mdC=x=>x.md||(x.s!==undefined&&x.s!==''?'s':'f');
+const cartaC=i=>{const x=S.cx[i],p={n:esc((x.n||'').trim()||['Persona 1','Persona 2'][i]),no:-7.5,l:x.l};if(mdC(x)==='s'){KC.forEach(([k])=>p[k]=x[k]===undefined||x[k]===''||x[k]===null?NaN:+x[k]);return p}
+KC.forEach(([k])=>p[k]=NaN);if(!MESV(x.d))return p;let G=x.c==='otra'?[+x.la,+x.lo,+x.hu]:LG2[x.c]||LG2['Buenos Aires'];if(x.c==='otra'&&(x.la===undefined||x.la===''||x.lo===undefined||x.lo===''||x.hu===undefined||x.hu===''||G.some(v=>v!==v)))return p;
+const hh=/^\d\d:\d\d/.test(x.h||'')&&!x.nh,ms=aUTC(x.d,hh?x.h.slice(0,5):'12:00',G[2]);if(ms!==ms)return p;const L=posis(ms),L2=posis(ms+864e5);p.L=L;p.R={};['mer','ve','ma','ju','sa'].forEach(k=>p.R[k]=((L2[k]-L[k]+540)%360-180)<0);
+if(hh)L.a=ascen(ms,G[0],G[1]);else{p.nh=1;const a=posis(ms-432e5).m,b=posis(ms+432e5).m,sa=Math.floor(a/30),sb=Math.floor(b/30);if(sa!==sb)p.ml=[sa,sb];p.mg=L.m;delete L.m}
+KC.forEach(([k])=>{const v=k==='m'&&!hh?p.mg:L[k];p[k]=v===undefined?NaN:Math.floor(v/30)});p.no=Math.floor(L.no/30);return p};
 const lnC=(n,v,m,x='')=>`<div class="ln"><span>${n}<span>${v} de ${m}</span></span><i><u style="width:${v/m*100}%"></u></i>${x}</div>`;
-const CLO=3.6,CHI=7.6;
-const calcu=(p,q)=>{const G=sina(p,q).g.filter(x=>Number.isFinite(x[1])&&(!x[0].includes('Mercurio')||p.mer>=0&&q.mer>=0)),comp=[p,q].every(x=>['s','m','a','ve','ma','mer'].every(k=>x[k]===x[k])),E=espe(p,q).filter(x=>comp||!x.includes('le falta:')),v=G.reduce((t,x)=>t+x[1]*x[2],0)/G.reduce((t,x)=>t+x[2],0)+Math.min(1,E.length*.22);return{G,E,t:(x=>Math.round(55+(x-55)*(.45+.55*G.reduce((t,y)=>t+y[2],0)/10.9)))(Math.max(3,Math.min(99,(v-CLO)/(CHI-CLO)*100)))}};
-const frases=(p,q,t)=>{const L=[];[[FRL,'m'],[FRS,'s'],[FRV,'ve']].forEach(([F,k])=>{if(!(p[k]>=0&&q[k]>=0))return;const f=p[k]%4<=q[k]%4,[a,b]=f?[p,q]:[q,p];F[a[k]%4+''+b[k]%4].forEach(x=>L.push(x.replace(/{A}/g,a.n).replace(/{B}/g,b.n)))});const g=FRN.find(x=>t>=x[0])[2],o=[];for(let i=0;i<Math.max(L.length,g.length);i++){if(L[(i*3)%L.length]&&i<L.length)o.push(L[(i%3*2+Math.floor(i/3))%L.length]);if(g[i])o.push(g[i])}return[...new Set(o)]};
+const CLO=3.7,CHI=7.5,PES={p:[2.2,2.2,1.4,1,1.3,.8,1,1],a:[1.8,1.4,0,.8,2,1.4,.8,1.2],f:[2.6,1,0,1.4,1.4,.8,1.6,1.2]};
+// los pares de cada punto, para afinar por grados: [tabla, planeta, planeta]
+const PAR=[[['mm','m','m']],[['vv','ve','ve'],['sv','s','ve'],['mv','m','ve']],[['ch','ve','ma'],['ch','ma','ma']],[['ml','ma','m']],[['vv','mer','mer']],[['ju','ju','s'],['ju','ju','a']],[['sa','sa','s'],['sa','sa','ve']],[['ss','s','s']]];
+const fino=(p,q,g)=>{if(!p.L||!q.L)return null;const V=[];for(const[t,x,y]of PAR[g])for(const[A,B]of x===y?[[p,q]]:[[p,q],[q,p]]){if(!(A.L[x]>=0&&B.L[y]>=0))continue;const c=aspe(x,A.L[x],y,B.L[y]);V.push(c?5.5+(TB[t][c.i]-5.5)*(.5+.5*c.f):5.5)}return V.length?avg(V):null};
+const calcu=(p,q,kd='p')=>{const W=PES[kd],G=sina(p,q).g.map((x,i)=>{const f=fino(p,q,i),y=[...x];if(f!==null&&Number.isFinite(x[1]))y[1]=x[1]*.5+f*.5;y[2]=W[i];y[4]=i;return y}).filter(x=>Number.isFinite(x[1])&&x[2]&&(x[4]!==4||p.mer>=0&&q.mer>=0));
+const comp=[p,q].every(x=>['s','m','a','ve','ma','mer'].every(k=>x[k]===x[k])),E=espe(p,q).filter(x=>comp||!x.includes('le falta:')),C=contactos(p,q,kd);
+if(comp){const c=e=>[p,q].map(x=>['s','m','a','ve','ma','mer'].filter(k=>x[k]%4===e).length);for(let e=0;e<4;e++){const[a,b]=c(e);if(!a&&!b)E.push(['Entre los dos no juntan fuego: a alguien le va a tocar decir "dale, vamos".','Ninguno trae tierra: alguien tiene que acordarse de pagar la luz.','No hay aire: se quieren mucho y se explican poco.','No hay agua: los sentimientos van a necesitar una invitación por escrito.'][e]);else if(a>2&&b>2)E.push(['Mucho fuego de los dos lados: divertidísimo y agotador.','Mucha tierra de los dos lados: estabilidad total. Metan una sorpresa cada tanto.','Mucho aire de los dos lados: planes, charlas, y nadie sacó los pasajes.','Mucha agua de los dos lados: se sienten todo. Lleven toalla.'][e])}}
+for(const[x,y]of[[p,q],[q,p]]){if([4,7].includes(casa(x.m,y.a)))E.push(casa(x.m,y.a)===4?`La Luna de ${x.n} cae en la casa 4 de ${y.n}: se vuelve parte de la familia rapidísimo.`:`La Luna de ${x.n} cae en la casa 7 de ${y.n}: hay ganas de compartir la vida.`);if([casa(x.s,y.a),casa(x.m,y.a),casa(x.a,y.a)].includes(12))E.push(`${x.n} toca la casa 12 de ${y.n}: se intuyen, y hay algo que no se explica.`);
+if(x.L&&y.R)for(const k of['mer','ve','ma'])if(y.R[k])for(const l of['s','m'])if(x.L[l]>=0&&sep(x.L[l],y.L[k])<4)E.push(`${KN[l]} de ${x.n} sobre ${KN[k]} retrógrado de ${y.n}: le ayuda a cerrar algo que venía pendiente.`)}
+const fuera=C.filter(c=>!PAR.flat().some(([,x,y])=>c.k===x+'-'+y||c.k===y+'-'+x)),bo=Math.max(-.8,Math.min(.8,fuera.reduce((t,c)=>t+c.w/9*({f:.4,t:-.35,x:.05,d:.25}[c.to]),0)*.5));
+const v=G.reduce((t,x)=>t+x[1]*x[2],0)/G.reduce((t,x)=>t+x[2],0)+Math.min(.8,E.length*.12)+bo,cob=G.reduce((t,y)=>t+y[2],0)/W.reduce((t,x)=>t+x,0),x=Math.max(3,Math.min(99,(v-CLO-{p:.32,a:.42,f:.16}[kd])/(CHI-CLO)*100));
+return{G,E,C,t:Math.round(55+(x-55)*(.45+.55*cob))}};
+const medid=(G,C,L,kd)=>{const g=i=>(G.find(x=>x[4]===i)||[])[1],A=(...L)=>{const l=L.filter(([v])=>v!==undefined);return l.length?l.reduce((t,[v,w])=>t+v*w,0)/l.reduce((t,[,w])=>t+w,0):undefined},s=(f,d)=>L?Math.min(10,1+C.filter(f).reduce((t,c)=>t+c.w,0)/d):undefined,pi=g(2)===undefined?undefined:Math.min(10,g(2)+C.filter(c=>['ve-ma','ve-pl','ma-pl','ve-a','ma-a'].includes(c.k)).reduce((t,c)=>t+c.f,0)*.9);
+return[['Cariño',A([g(0),2],[g(1),1])],kd==='p'?['Piel',pi]:['Diversión',A([g(5),2],[g(1),1])],['Charla',A([g(4),2],[g(5),1])],['Día a día',A([g(6),1],[g(3),1],[g(7),1])],['Intensidad',s(c=>c.k.split('-').some(k=>LEN.includes(k)),4)],['Destino',s(c=>c.k.includes('no')||c.k.includes('-a'),4)]].filter(x=>x[1]!==undefined&&x[1]===x[1]).map(([n,v])=>[n,Math.max(1,Math.round(v))])};
+const TIP=[['Se cuidan casi sin pensarlo. Es lo más difícil de encontrar.','Pregúntense "¿qué necesitás?" antes de dar lo que cada quien querría recibir.'],['Disfrutan de lo mismo. Repitan lo que les sale bien.','Armen un gusto propio de los dos: un lugar, una comida, una serie.'],['Hay chispa. No la gasten toda en pelear.','La chispa se puede provocar: sorpréndanse, salgan de la rutina.'],['Pueden pelear sin lastimarse. Es un tesoro.','Regla de oro: con bronca, primero se come y después se habla.'],['Se entienden hablando. Cuando algo ande mal, hablen.','No den nada por entendido. Repitan lo que creen que el otro dijo.'],['Se tienen fe. Cuéntense los planes locos.','Festejen los logros del otro en voz alta, aunque parezca obvio.'],['Nadie manda. Cuiden eso.','Decidan juntos las reglas, así nadie tiene que hacer de jefe.'],['Pueden ser quienes son. Aprovéchenlo.','Tengan cada uno su espacio propio, y visítense.']];
+// carta compuesta: el punto medio, "la relación como si fuera una persona"
+const medio=(a,b)=>{let d=((b-a+540)%360)-180;return nz(a+d/2)};
+const CSO=['Una relación que necesita estrenar cosas. Si se quedan quietos, se pelean.','Una relación de sobremesa larga. Lento, rico y para quedarse.','Una relación hecha de charla. El día que no se cuentan nada, preocúpense.','Una relación nido: se arma casa donde estén.','Una relación con luces: juntos brillan, y les gusta que se note.','Una relación de cuidados chiquitos: el té justo, el turno sacado.','Una relación que busca que sea parejo. Todo de a dos, hasta la culpa.','Una relación a fondo. Lo tibio les aburre.','Una relación con valija. Aprenden más viajando que en el sillón.','Una relación que construye. Arranca seria y se pone mejor con los años.','Una relación sin manual. Les funciona lo que a nadie.','Una relación con música de fondo. Se entienden sin explicar, y a veces convendría explicar.'],CLU=['Se cuidan con entusiasmo y bastante ruido.','Se cuidan con comida, abrazos y las cuentas al día.','Se cuidan hablando. Y mandándose cosas.','Se cuidan sintiendo. Una mirada alcanza.'];
+const TIF={a:['Amistad para toda la vida','Se tienen al lado','Compinches con condiciones','Se quieren de a ratos','Mejor en grupo'],f:['Mesa larga y risas','Hay cariño del firme','Familia, con sus cosas','Se quieren y se discuten','Mejor en Navidad y con distancia']};
+const FRK={a:[['Una de esas amistades que empiezan en una fila y terminan en un viaje.','Si roban un banco, se cubren.'],['Saben cosas del otro que no se pueden publicar.','Van a mudarse mil veces, y siempre va a ayudar el otro.'],['Se ven poco y retoman como si nada.','Uno llega tarde y el otro ya pidió.'],['Para tomar algo, bárbaro. Para mudarse juntos, pensalo.','Se quieren. No se entienden, pero se quieren.'],['Con un tercero en el medio, funciona.','Amistad de grupo de chat: un sticker y a otra cosa.']],f:[['En el cumpleaños se sientan al lado, siempre.','Heredaron la misma risa.'],['Se defienden de cualquiera, menos del otro.','Se llaman por nada, y hablan una hora.'],['Se pelean por el control remoto desde hace décadas.','Se quieren con un poco de volumen.'],['El tema de siempre va a volver. Tengan postre.','Se parecen más de lo que admiten.'],['Media hora de visita, y con torta.','El cariño está. A veces atrás de un portazo.']]};
+const tierC=t=>FRN.findIndex(x=>t>=x[0]);
+const frases=(p,q,t,kd='p')=>{const L=[];[[FRL,'m'],[FRS,'s'],kd==='p'?[FRV,'ve']:null].filter(Boolean).forEach(([F,k])=>{if(!(p[k]>=0&&q[k]>=0))return;const f=p[k]%4<=q[k]%4,[a,b]=f?[p,q]:[q,p];F[a[k]%4+''+b[k]%4].forEach(x=>L.push(x.replace(/{A}/g,a.n).replace(/{B}/g,b.n)))});const g=kd==='p'?FRN[tierC(t)][2]:FRK[kd][tierC(t)],o=[],a=[0,2,4,1,3,5].map(i=>L[i]).filter(Boolean);for(let i=0;i<Math.max(a.length,g.length);i++)o.push(a[i],g[i]);return[...new Set(o.filter(Boolean))]};
+const grad=l=>{const g=l%30,d=Math.floor(g);return`${d}° ${String(Math.floor((g-d)*60)).padStart(2,'0')}′`};
+const rueda=(p,q,C)=>{const o=p.L.a>=0?p.L.a:0,P=(l,r)=>{const a=(l-o)*RD;return[170-r*Math.cos(a),170+r*Math.sin(a)]},f=x=>x.toFixed(1),pon=(X,r,c)=>{const K=ORD.filter(k=>X.L[k]>=0).map(k=>[k,X.L[k],X.L[k]]).sort((a,b)=>a[1]-b[1]),m=r>100?10:13;for(let z=0;z<40;z++)K.forEach((a,i)=>{const b=K[(i+1)%K.length],d=(b[2]-a[2]+540)%360-180;if(K.length>1&&d<m){a[2]-=(m-d)/2;b[2]+=(m-d)/2}});return K.map(([k,l,v])=>{const[x,y]=P(v,r);return`<circle cx="${f(x)}" cy="${f(y)}" r="9" fill="${c}"/><text x="${f(x)}" y="${f(y+4.5)}" font-size="12.5" text-anchor="middle" fill="#fff">${KG[k]}\uFE0E</text>`}).join('')};
+return`<svg viewBox="0 0 340 340" role="img" aria-label="Las dos cartas, una adentro de la otra" style="display:block;width:100%;max-width:420px;margin:0 auto"><circle cx="170" cy="170" r="164" fill="#fff"/>${Array.from({length:12},(_,i)=>{const[x,y]=P(i*30,164),[u,w]=P(i*30,137),[a,b]=P(i*30+15,150.5);return`<path d="M${f(x)} ${f(y)}L${f(u)} ${f(w)}" stroke="#e9a3b4" stroke-width="1.5"/><text x="${f(a)}" y="${f(b+6)}" font-size="17" text-anchor="middle" fill="#7d0f3a">${String.fromCodePoint(0x2648+i)}\uFE0E</text>`}).join('')}<circle cx="170" cy="170" r="164" fill="none" stroke="#7d0f3a" stroke-width="2"/><circle cx="170" cy="170" r="137" fill="none" stroke="#e9a3b4" stroke-width="1.5"/><circle cx="170" cy="170" r="78" fill="#fff4f5" stroke="#e9a3b4" stroke-width="1.5"/>${C.slice(0,12).map(c=>{const[x,y]=P(c.A.L[c.x],77),[u,w]=P(c.B.L[c.y],77);return`<path d="M${f(x)} ${f(y)}L${f(u)} ${f(w)}" stroke="${{f:'#2f7d5b',t:'#d8432f',x:'#5a3fa0',d:'#c79a3a'}[c.to]}" stroke-width="${(1+c.f*1.8).toFixed(1)}" opacity=".85"/>`}).join('')}${pon(p,121,'#b3164f')}${pon(q,94,'#20606b')}</svg><p class="ley"><span><i style="background:#b3164f"></i>${p.n}, afuera</span><span><i style="background:#20606b"></i>${q.n}, adentro</span></p>`};
+const TON2={f:'Fluye',t:'Tironea',x:'Intenso',d:'Destino'};
+const conH=c=>`<li class="cn ${c.to}"><span class="tn">${TON2[c.to]}</span><b>${c.t}</b><small>${`${KN[c.x]} de ${c.A.n} ${c.y==='no'?(c.i?'sobre el Nodo Sur de':'sobre el Nodo Norte de'):c.n+' '+(c.x===c.y?'':KN[c.y]+' de ')}${c.x===c.y?KN[c.y]+' de '+c.B.n:c.B.n}, a ${c.o.toFixed(1).replace('.',',')}`.replace(' a Ascendente',' al Ascendente').replace('con Ascendente','con el Ascendente')}°</small></li>`;
 const selC=(i,k,t)=>`<label>${t}<select id="c${k}${i}" data-c="${k}" data-n="${i}"><option value="">${k==='s'?'Elegí el signo':'No sé'}</option>${SG.map((s,j)=>`<option value="${j}" ${S.cx[i][k]!==undefined&&S.cx[i][k]!==''&&+S.cx[i][k]===j?'selected':''}>${s[0]}</option>`).join('')}</select></label>`;
+const prev=i=>{const p=cartaC(i),x=S.cx[i];if(mdC(x)==='s'||!p.L)return'';return`☉\uFE0E ${SG[p.s][0]} &nbsp; ☽\uFE0E ${p.ml?p.ml.map(m=>SG[m][0]).join(' o '):SG[p.m][0]}${p.a>=0?` &nbsp; ↑ ${SG[p.a][0]}`:''}`};
+const camp=i=>{const x=S.cx[i],inp=(k,t,ty,e='')=>`<label>${t}<input id="c${k}${i}" data-c="${k}" data-n="${i}" type="${ty}" value="${esc(String(x[k]===undefined?'':x[k]))}" ${e}></label>`;if(mdC(x)==='s')return KC.map(([k,t])=>selC(i,k,t)).join('');
+return`${inp('d','Fecha de nacimiento','date','min="1900-01-01" max="2050-12-31"')}${inp('h','Hora','time',x.nh?'disabled':'')}<label class="chk"><input type="checkbox" id="cnh${i}" data-c="nh" data-n="${i}" ${x.nh?'checked':''}>No sé la hora</label><label class="full">Lugar de nacimiento<select id="cc${i}" data-c="c" data-n="${i}">${Object.entries(LUG).map(([g,t])=>`<optgroup label="${g}">${t.split('\n').map(l=>l.split('|')[0]).map(n=>`<option ${n===(x.c||'Buenos Aires')?'selected':''}>${n}</option>`).join('')}</optgroup>`).join('')}<option value="otra" ${x.c==='otra'?'selected':''}>Otro lugar (poner coordenadas)</option></select></label>${x.c==='otra'?inp('la','Latitud (sur con menos)','number','step="any" placeholder="-34.6"')+inp('lo','Longitud (oeste con menos)','number','step="any" placeholder="-58.4"')+inp('hu','Diferencia con Greenwich, en horas','number','step="0.25" placeholder="-3"'):`<small class="full">Si no está el lugar exacto, elegí la ciudad más cercana.</small>`}<p class="pv full" id="pv${i}" role="status">${prev(i)}</p>`};
 Object.assign(V,{
-calc(){const fa=S.falta;return`<h2 tabindex="-1">¿Cuánto pegan dos cartas?</h2><p class="lead">Cargá dos cartas de verdad: la tuya, la de esa persona, la de tus viejos. Con el Sol ya alcanza. Cuantos más signos pongas, más fino es el resultado.</p><div class="duo cal">${[0,1].map(i=>`<fieldset class="card"><legend>${i?'Segunda carta':'Primera carta'}</legend><label>Nombre<input id="cn${i}" data-c="n" data-n="${i}" maxlength="14" autocomplete="off" value="${esc(S.cx[i].n||'')}"></label>${KC.map(([k,t])=>selC(i,k,t)).join('')}</fieldset>`).join('')}</div><p role="alert" class="lead">${fa?'<b>Falta el Sol de '+fa+'.</b> Es el signo de siempre, el del cumpleaños.':''}</p><div class="row bar"><button class="go" id="cver" data-do="cver">Ver la compatibilidad</button><button class="alt" id="cazar" data-do="cazar">Probar con dos cartas al azar</button></div>`},
-cres(){const p=cartaC(0),q=cartaC(1),{G,E,t}=calcu(p,q),T=FRN.find(x=>t>=x[0]),F=frases(p,q,t),f=F[S.fi%F.length],l=t>=68?'amor':t>=50?'bien':t>=32?'duda':'verg',sg=x=>KC.filter(([k])=>x[k]===x[k]).map(([k,n])=>`<span class="tag">${n} en ${SG[x[k]][0]}</span>`).join(''),raro=[p,q].filter(x=>dist(x.s,x.mer)>1||dist(x.s,x.ve)>2),fal=[...new Set([p,q].flatMap(x=>KC.filter(([k])=>x[k]!==x[k]).map(k=>k[1])))];
-return`<div class="stage" style="max-width:760px">${scene(8,p,q,l,l)}</div><div class="row" style="align-items:center;margin-top:12px"><div class="big">${t}%</div><div style="flex:1 1 220px"><h2 tabindex="-1">${T[1]}</h2><p class="lead" style="margin:4px 0 0">${p.n} y ${q.n}</p></div></div>
-<section class="card talk frs"><p id="fr" role="status">“${f}”</p><button class="go" id="cotra" data-do="cotra">Tirame otra frase</button></section>
-<div class="card" style="padding:20px;margin-top:18px"><h3 style="font-size:24px;margin-bottom:14px">Punto por punto</h3>${G.map(x=>lnC(x[0],Math.round(x[1]),10,`<span style="font-weight:400;display:block">${x[3]}</span>`)).join('')}${p.m>=0&&q.m>=0&&p.ve>=0&&q.ve>=0?`<p style="margin-top:16px"><b>${tipo(p,q)[0]}.</b> ${tipo(p,q)[1]}</p>`:''}${E.length?`<h3 style="font-size:20px;margin:20px 0 10px">Lo que tienen de especial</h3><ul style="padding-left:20px;display:grid;gap:6px">${E.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</div>
-<div class="card" style="padding:20px;margin-top:18px">${[p,q].map(x=>`<p style="margin-bottom:4px"><b>${x.n}</b></p><div class="tags" style="margin-bottom:12px">${sg(x)}</div>`).join('')}${raro.length?`<p><b>Revisá la carta de ${raro.map(x=>x.n).join(' y la de ')}.</b> Mercurio siempre está a un signo del Sol como mucho, y Venus a dos.</p>`:''}${fal.length?`<p>Para afinar más, sumá: ${fal.join(', ')}. Salen en cualquier página de carta natal, con fecha, hora y lugar.</p>`:''}<p style="opacity:.8">El número es un juego: sirve para charlar, no para decidir.</p></div><div class="row bar"><button class="go" id="cvol" data-do="cvol">Cambiar las cartas</button></div>`}});
+calc(){return`<h2 tabindex="-1">¿Cuánto pegan dos cartas?</h2><p class="lead">Poné fecha, hora y lugar de nacimiento, y los signos salen solos. Si ya tenés las cartas, cargá los signos a mano.</p><div class="seg" role="group" aria-label="Qué son">${[['p','Pareja'],['a','Amistad'],['f','Familia']].map(([k,t],i)=>`<button id="kd${k}" data-do="ckd" data-i="${i}" aria-pressed="${(S.kd||'p')===k}">${t}</button>`).join('')}</div><div class="duo cal">${[0,1].map(i=>`<fieldset class="card"><legend>${i?'Segunda carta':'Primera carta'}</legend><label class="full">Nombre<input id="cn${i}" data-c="n" data-n="${i}" maxlength="14" autocomplete="off" value="${esc(S.cx[i].n||'')}"></label><div class="seg2 full" role="group" aria-label="Cómo cargarla">${[['f','Con la fecha'],['s','Con los signos']].map(([k,t],j)=>`<button id="md${i}${k}" data-do="cmd" data-i="${i}" data-k="${k}" aria-pressed="${mdC(S.cx[i])===k}">${t}</button>`).join('')}</div>${camp(i)}</fieldset>`).join('')}</div><p role="alert" class="lead">${S.falta?`<b>${S.falta}</b>`:''}</p><div class="row bar"><button class="go" id="cver" data-do="cver">Ver la compatibilidad</button><button class="alt" id="cazar" data-do="cazar">Probar con dos cartas al azar</button></div>`},
+cres(){const kd=S.kd||'p',p=cartaC(0),q=cartaC(1),{G,E,C,t}=calcu(p,q,kd),z=tierC(t),tit=kd==='p'?FRN[z][1]:TIF[kd][z],F=frases(p,q,t,kd),f=F[S.fi%F.length],l=t>=68?(kd==='p'?'amor':'risa'):t>=50?'bien':t>=32?'duda':'verg',M=medid(G,C,!!(p.L&&q.L),kd),B=[...G].sort((a,b)=>b[1]-a[1]),mj=B[0],pj=B[B.length-1],hay=k=>p[k]>=0&&q[k]>=0;
+const sg=x=>x.L?ORD.filter(k=>x.L[k]>=0||k==='m').map(k=>`<span class="tag">${KN[k]} ${k==='m'&&x.nh?'en '+(x.ml?x.ml.map(m=>SG[m][0]).join(' o '):SG[x.m][0]):grad(x.L[k])+' '+SG[Math.floor(x.L[k]/30)][0]}${x.R[k]?' (retrógrado)':''}</span>`).join(''):KC.filter(([k])=>x[k]===x[k]).map(([k,n])=>`<span class="tag">${n} en ${SG[x[k]][0]}</span>`).join('');
+const raro=[p,q].filter(x=>!x.L&&(dist(x.s,x.mer)>1||dist(x.s,x.ve)>2)),v=S.fi%2,box=(h,b)=>`<div class="card blo"><h3>${h}</h3>${b}</div>`,dos=(fn)=>[p,q].map(x=>`<p><b>${x.n}.</b> ${fn(x)}</p>`).join('');
+return`<div class="stage" style="max-width:760px;margin-top:0">${scene(8,p,q,l,l)}</div><div class="row" style="align-items:center;margin-top:12px"><div class="big">${t}%</div><div style="flex:1 1 220px"><h2 tabindex="-1">${tit}</h2><p class="lead" style="margin:4px 0 0">${p.n} y ${q.n}</p></div></div>
+<section class="card talk frs"><p id="fr" role="status">“${f}”</p><div class="row"><button class="go" id="cotra" data-do="cotra">Tirame otra frase</button><button class="alt" id="ccop" data-do="ccop">${S.cop||'Copiar el resultado'}</button></div></section>
+${box('De un vistazo',`<div class="med">${M.map(([n,x])=>`<div><b>${x}</b><span>${n}</span><i><u style="width:${x*10}%"></u></i></div>`).join('')}</div>${G.length>1?`<p style="margin-top:14px"><b>Lo mejor que tienen: ${lo(mj[0].replace(/ \(.*/,''))}.</b> ${TIP[mj[4]][0]}</p><p><b>Para cuidar: ${lo(pj[0].replace(/ \(.*/,''))}.</b> ${TIP[pj[4]][1]}</p>`:''}`)}
+${hay('mer')?box('Así se escribirían',`<div class="wa"><p class="bub"><b>${p.n}</b>${WAP[p.mer][0][v]}</p><p class="bub r"><b>${q.n}</b>${WAP[q.mer][1][v]}</p><p class="bub r"><b>${q.n}, si invita</b>${WAP[q.mer][0][v]}</p><p class="bub"><b>${p.n}</b>${WAP[p.mer][1][v]}</p></div><small>Sale del Mercurio de cada carta: ${SG[p.mer][0]} y ${SG[q.mer][0]}.</small>`):''}
+${hay('m')?box('Cuando se asustan',dos(x=>`${LRF[x.m][0]} <span class="ay">Le hace bien: ${lo(LRF[x.m][1])}</span>`)+`<small>Sale de la Luna: ${SG[p.m][0]} y ${SG[q.m][0]}.</small>`):''}
+${hay('ma')?box('Quién da el primer paso',dos(x=>MAI[x.ma])+`<small>Sale de Marte: ${SG[p.ma][0]} y ${SG[q.ma][0]}.</small>`):''}
+${kd==='p'&&hay('ve')?box('Qué enamora a cada quien',dos(x=>'Se enamora de '+VA[x.ve]+'. '+VE[x.ve])+`<small>Sale de Venus: ${SG[p.ve][0]} y ${SG[q.ve][0]}.</small>`):''}
+${C.length?box('Los contactos más fuertes',`${rueda(p,q,C)}<ul class="cns">${C.slice(0,8).map(conH).join('')}</ul>${C.length>8?`<details><summary>Ver los otros ${C.length-8} contactos</summary><ul class="cns">${C.slice(8).map(conH).join('')}</ul></details>`:''}`):''}
+${box('Punto por punto',`${G.map(x=>lnC(x[0],Math.round(x[1]),10,`<span style="font-weight:400;display:block">${x[3]}</span>`)).join('')}${hay('m')&&hay('ve')?`<p style="margin-top:16px"><b>${tipo(p,q)[0]}.</b> ${tipo(p,q)[1]}</p>`:''}`)}
+${p.L&&q.L?box('La relación, como si fuera una persona',`<p>${CSO[Math.floor(medio(p.L.s,q.L.s)/30)]} ${p.L.m>=0&&q.L.m>=0?CLU[Math.floor(medio(p.L.m,q.L.m)/30)%4]:''}</p><small>Es la carta compuesta: Sol en ${SG[Math.floor(medio(p.L.s,q.L.s)/30)][0]}${p.L.m>=0&&q.L.m>=0?`, Luna en ${SG[Math.floor(medio(p.L.m,q.L.m)/30)][0]}`:''}.</small>`):''}
+${E.length?box('Lo que tienen de especial',`<ul class="esp">${E.map(x=>`<li>${x}</li>`).join('')}</ul>`):''}
+${box('Las cartas',`${[p,q].map(x=>`<p style="margin-bottom:4px"><b>${x.n}</b></p><div class="tags" style="margin-bottom:12px">${sg(x)}</div>`).join('')}${raro.length?`<p><b>Revisá la carta de ${raro.map(x=>x.n).join(' y la de ')}.</b> Mercurio siempre está a un signo del Sol como mucho, y Venus a dos.</p>`:''}${[p,q].filter(x=>x.nh).map(x=>`<p>Sin la hora de ${x.n} no se puede sacar el Ascendente${x.ml?`, y ese día la Luna cambió de signo: puede ser ${x.ml.map(m=>SG[m][0]).join(' o ')}`:''}.</p>`).join('')}${p.L&&q.L?'':'<p>Con fecha, hora y lugar de las dos personas aparecen también los contactos exactos, la rueda y la carta compuesta.</p>'}<small>Casas por signo entero. El Nodo es el medio. El número es un juego: sirve para charlar, no para decidir.</small>`)}
+<div class="row bar"><button class="go" id="cvol" data-do="cvol">Cambiar las cartas</button></div>`}});
+const faltaC=i=>{const x=S.cx[i],p=cartaC(i),n=(x.n||'').trim()?esc(x.n.trim()):i?'la segunda carta':'la primera carta';if(p.s>=0&&(mdC(x)==='s'||x.nh||x.h))return'';if(mdC(x)==='s')return`Falta el Sol de ${n}. Es el signo de siempre, el del cumpleaños.`;if(!MESV(x.d))return`Falta la fecha de nacimiento de ${n}.`;if(!(p.s>=0))return`Faltan las coordenadas del lugar de ${n}.`;return`Falta la hora de ${n}. Si no la sabés, marcá "No sé la hora".`};
 Object.assign(DO,{
-cver(){const i=[0,1].find(i=>!(cartaC(i).s>=0));if(i!==undefined){S.falta=(S.cx[i].n||'').trim()?esc(S.cx[i].n.trim()):i?'la segunda carta':'la primera carta';draw();$('cs'+i).focus();return}S.falta='';S.fi=0;S.step='cres';draw(1)},
-cazar(){S.cx=[0,1].map(()=>{const n=pick(NM),x=person(n);sky(x);return{n,l:x.l,...Object.fromEntries(KC.map(([k])=>[k,x[k]]))}});if(S.cx[0].n===S.cx[1].n)S.cx[1].n='Otra persona';S.falta='';S.fi=0;S.step='cres';draw(1)},
-cotra(){S.fi++;draw()},cvol(){S.step='calc';draw(1)}});
-const guC=e=>{const d=e.target.dataset;if(d&&d.c&&S.kind==='c'){S.cx[+d.n][d.c]=e.target.value;save()}};
+ckd(i){S.kd=['p','a','f'][i];S.fi=0;draw()},cmd(i,k){S.cx[i].md=k;S.falta='';draw()},
+cver(){const i=[0,1].find(i=>faltaC(i));if(i!==undefined){S.falta=faltaC(i);draw();app.querySelector('[role=alert]').scrollIntoView({block:'center'});return}S.falta='';S.fi=0;S.cop='';S.step='cres';draw(1)},
+cazar(){S.cx=[0,1].map(()=>{const n=pick(NM),d=new Date(Date.UTC(1965+rnd(40),rnd(12),1+rnd(28)));return{n,l:person(n).l,md:'f',d:d.toISOString().slice(0,10),h:String(rnd(24)).padStart(2,'0')+':'+String(rnd(60)).padStart(2,'0'),c:pick(Object.keys(LG2).slice(0,38))}});if(S.cx[0].n===S.cx[1].n)S.cx[1].n='Otra persona';S.falta='';S.fi=0;S.cop='';S.step='cres';draw(1)},
+cotra(){S.fi++;draw()},cvol(){S.step='calc';draw(1)},
+ccop(){const p=cartaC(0),q=cartaC(1),kd=S.kd||'p',{G,C,t}=calcu(p,q,kd),F=frases(p,q,t,kd),u=x=>{const e=document.createElement('textarea');e.innerHTML=x;return e.value},T=u(`${p.n} y ${q.n}: ${t}%\n"${F[S.fi%F.length]}"\n${medid(G,C,!!(p.L&&q.L),kd).map(([n,v])=>n+' '+v+'/10').join(' · ')}\nCasa Siete: https://sabybul-art.github.io/casa-siete/`),fin=ok=>{S.cop=ok?'¡Copiado!':'No se pudo copiar';draw()};alt=()=>{const e=document.createElement('textarea');e.value=T;e.style.cssText='position:fixed;top:0;opacity:0';document.body.append(e);e.select();let ok=0;try{ok=document.execCommand('copy')}catch(x){}e.remove();fin(ok)};try{navigator.clipboard.writeText(T).then(()=>fin(1),alt)}catch(e){alt()}}});
+const guC=e=>{const d=e.target.dataset;if(!d||!d.c||S.kind!=='c')return;const x=S.cx[+d.n];x[d.c]=e.target.type==='checkbox'?e.target.checked:e.target.value;save();if(e.type==='change'&&(d.c==='nh'||d.c==='c'))return draw();const v=$('pv'+d.n);if(v)v.innerHTML=prev(+d.n)};
 app.addEventListener('input',guC);app.addEventListener('change',guC);
 /* ---------- Más charlas para la noche de citas (mismo formato que QS y TK) ---------- */
 const parQ=t=>{const L=t.trim().split('\n'),o=[];for(let i=0;i<L.length;i+=5)o.push([L[i],...L.slice(i+1,i+5).map(x=>x.split('>'))]);return o};
