@@ -56,7 +56,7 @@ main.wrap{padding-block:24px 56px}
 </style>
 <header><div class="wrap"><h1>Casa Siete</h1><nav id="nav" aria-label="Modo de juego"><button id="m2" data-m="2">Tres vidas</button><button id="m0" data-m="0">Libre</button><button id="m1" data-m="1">Noche de citas</button><button id="m3" data-m="3">Calculadora</button></nav><div id="st"></div><button class="alt" id="rst">Reiniciar</button></div></header>
 <main class="wrap" id="app"></main>
-<footer class="wrap" style="padding-block:0 28px;font-size:14px" id="ver" data-v="18">Versión 18: cada personaje con su profesión</footer>
+<footer class="wrap" style="padding-block:0 28px;font-size:14px" id="ver" data-v="19">Versión 19: Martín escucha a Shakira</footer>
 <style>
 .pool{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}
 @media(min-width:900px){.pool{grid-template-columns:repeat(var(--c,8),minmax(0,1fr))}}
@@ -1218,7 +1218,7 @@ const prof=p=>p.prf||PRO[JB.findIndex(x=>x[0]===p.j)]||'',profB=p=>!p.mist&&prof
 /* ---------- Martín: personaje fijo del elenco ---------- */
 SC.push(['Todos sus libros están dedicados a la misma inicial. Es su amor platónico, y esa persona no lo sabe.','romance']);
 MN.push(['Endereza los cuadros en casas ajenas.']);
-const martin=()=>{const p=sky({...person('Tomás'),n:'Martín',s:4,m:10,a:8});Object.assign(p,{ve:5,mer:5,ma:5,ju:3,sa:9,mio:1});derive(p);return Object.assign(p,{fx:'martin',mar:1,prf:'Escritor',no:10,an:7,j:'Escribe novelas y reescribe cada página once veces. También corrige los menús, con birome, y los devuelve. Es gruñón, pero tiene un corazón enorme y no quiere que se sepa.',mn:MN.length-1,g:[17,21],z:[15,16],sc:SC.length-1,bu:0,lg:2,hb:[38,46,94,57],l:{...p.l,k:0,c:1,h:7,b:1,x:0}})};
+const martin=()=>{const p=sky({...person('Tomás'),n:'Martín',s:4,m:10,a:8});Object.assign(p,{ve:5,mer:5,ma:5,ju:3,sa:9,mio:1});derive(p);return Object.assign(p,{fx:'martin',mar:1,prf:'Escritor',no:10,an:7,j:'Escribe novelas y reescribe cada página once veces. También corrige los menús, con birome, y los devuelve. Es gruñón, pero tiene un corazón enorme y no quiere que se sepa.',mu:MU[10].indexOf('Shakira'),mn:MN.length-1,g:[17,21],z:[15,16],sc:SC.length-1,bu:0,lg:2,hb:[38,46,94,57],l:{...p.l,k:0,c:1,h:7,b:1,x:0}})};
 const PLA=['Ojalá no se note que a veces pienso en otra persona.','Hace años que quiero a alguien que ni lo sabe. ¿Y si ya es hora de soltar?','No se parece en nada a mi amor imposible. Capaz eso es bueno.','Esto lo voy a poner en la novela. Con otro nombre.'];
 const MARC={n:'Martín',md:'f',d:'1989-08-16',h:'13:30',nh:false,c:'Buenos Aires',pr:'Escritor'};
 const enP=q=>q.findIndex(p=>p.fx==='martin');
@@ -1975,7 +1975,7 @@ function start(d){let o=up(d);if(!o)try{o=up(JSON.parse(localStorage.getItem('ca
 if(o){root=o;for(const k of['t','n','tv'])if(root[k])root[k].ppl.forEach(fill)}
 const v0=root.tv;if(v0&&!v0.pr1){v0.pr1=1;const enCita=['llega','date','emer'].includes(v0.step),usado=(v0.gas||[]).reduce((t,x)=>t+x.g,0);if(v0.cash+usado+(enCita?v0.bud||0:0)>TOTAL)v0.cash=v0.gas||!v0.cd.length?Math.max(0,TOTAL-usado-(enCita?v0.bud||0:0)):Math.min(v0.cash,TOTAL);v0.gas=v0.gas||[]}
 const t0=root.t,n0=root.n;if(t0&&t0.step==='date'&&!t0.tl){S=t0;const x=t0.b+t0.sp+t0.log.reduce((t,l)=>t+(l.p||0),0);begin([x,x])}if(n0&&n0.step==='ronda'&&!n0.tl){S=n0;n0.log=[];sit()}
-['t','tv','n'].forEach(k=>root[k]&&root[k].ppl.forEach((p,i,L)=>{if(p.fx&&!p.prf)L[i]={...martin(),l:p.l}}));
+['t','tv','n'].forEach(k=>root[k]&&root[k].ppl.forEach((p,i,L)=>{if(p.fx)L[i]={...martin(),l:p.l}}));
 if(!root.fxm){root.fxm=1;if(o){const p=martin();['t','tv'].forEach(k=>root[k]&&root[k].ppl.push({...p}));const N=root.n;if(N&&N.step==='lobby'){const j=N.ppl.findIndex((q,i)=>i!==N.me&&!q.mi&&!q.me);if(j>=0)N.ppl[j]={...p}}}}
 const go=()=>{S=root[root.mode]=root[root.mode]||mk();draw()};try{go()}catch(e){root={v:2,mode:'tv'};go()}}
 // en la página pública: si el navegador guardó una versión vieja, trae la nueva una sola vez (la partida queda guardada)
