@@ -452,7 +452,7 @@ const pick=a=>a[rnd(a.length)],near=v=>Math.max(5,Math.min(98,v+rnd(21)-10));
 // elige una de las 3 opciones del signo que no se contradiga con lo que ya tiene
 const opt=(T,g,no,n=3)=>{const o=[...Array(n).keys()].map(i=>g*n+i),ok=o.filter(i=>!no.includes(T[i][1]));return pick(ok.length?ok:o)};
 // arma los rasgos desde la carta: gustos por Venus y Luna, lo que no banca por Sol y Marte
-const derive=p=>{const g1=opt(GU,p.ve,[]),g2=opt(GU,p.m,[GU[g1][1]]),g=[g1,g2],gt=g.map(i=>GU[i][1]),n1=opt(ND,p.s,gt),n2=opt(ND,p.ma,[...gt,ND[n1][1]||'-',...(p.s===p.ma?[ND[n1][1]]:[])]);
+const derive=p=>{const g1=opt(GU,p.ve,[]),g2=opt(GU,p.m,[GU[g1][1]]),g=[g1,g2],gt=g.map(i=>GU[i][1]),n1=opt(ND,p.s,gt),no=[...gt,ND[n1][1]],n2=[p.ma,p.m,p.a,...Array(12).keys()].map(x=>opt(ND,x,no)).find(i=>i!==n1&&!no.includes(ND[i][1]));
 Object.assign(p,{g,z:[n1,n2],mn:p.s*3+rnd(3),no:rnd(12),an:rnd(12),lg:pick(LL[p.m]),hb:HK.map(([k,v])=>near(v[p[k]]))});
 const zt=p.z.map(i=>ND[i][1]);p.sc=[p.m,p.ve,p.s,p.a,...Array(12).keys()].map(g=>opt(SC,g,zt,2)).find(i=>!zt.includes(SC[i][1]));p.bu=p.me&&p.bu!==undefined?p.bu:rnd(3)?pick(BV[p.ve]):BA[p.an];if(!p.me)p.j=JB[p.s*3+rnd(3)][0];return p};
 // los elencos guardados de versiones anteriores conservan nombre, cara y carta, y se les rehacen los rasgos
