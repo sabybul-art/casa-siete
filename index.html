@@ -38,7 +38,7 @@ main.wrap{padding-block:24px 56px}
 </style>
 <header><div class="wrap"><h1>Casa Siete</h1><nav id="nav" aria-label="Modo de juego"><button id="m2" data-m="2">Tres vidas</button><button id="m0" data-m="0">Libre</button><button id="m1" data-m="1">Noche de citas</button></nav><div id="st"></div><button class="alt" id="rst">Reiniciar</button></div></header>
 <main class="wrap" id="app"></main>
-<footer class="wrap" style="padding-block:0 28px;font-size:14px" id="ver" data-v="11">Versión 11: situaciones que no se repiten y respuestas sin pistas</footer>
+<footer class="wrap" style="padding-block:0 28px;font-size:14px" id="ver" data-v="12">Versión 12: charlas nuevas en la noche de citas</footer>
 <style>
 .pool{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}
 @media(min-width:900px){.pool{grid-template-columns:repeat(var(--c,8),minmax(0,1fr))}}
@@ -1131,8 +1131,186 @@ otra(){if(!lives())return;S.no=undefined;S.sel=[S.hero];S.step='elige';draw(1)},
 prop(j){if(S.cd[j].n<2)return;S.fin={c:j};S.step='finv';draw(1)},
 perder(){if(!lost())return;S.fin={};S.step='finv';draw(1)},
 mismo(){const P=S.ppl,h=S.hero;S=root.tv=freshV();S.ppl=P;S.hero=h;S.step='elige';S.sel=[h];draw(1)}});
+/* ---------- Más charlas para la noche de citas (mismo formato que QS y TK) ---------- */
+const parQ=t=>{const L=t.trim().split('\n'),o=[];for(let i=0;i<L.length;i+=5)o.push([L[i],...L.slice(i+1,i+5).map(x=>x.split('>'))]);return o};
+[`¿Cómo te enteraste de esta noche?
+Lo vi hoy a la tarde y me anoté. Ni lo pensé.>¿Hoy? Qué envidia, yo di mil vueltas.>¿Hoy mismo? Bueno, qué velocidad.
+Me lo recomendó una compañera que conoció a su pareja acá.>Mirá, entonces funciona. Eso me tranquiliza.>Uf, qué presión con esa historia.
+Pensé que era una noche de juegos de mesa. Ya estaba adentro.>¡No te creo! ¿Y te quedaste igual?>Ah. O sea que viniste por error.
+Una amiga me insistió. Dice que me ve muy para adentro.>Buena amiga. Hay que cuidarla.>Uh. ¿Y vos tenías ganas de venir?
+¿Qué cenaste? O qué vas a cenar.
+Nada, vine directo. Después salgo a buscar una hamburguesa.>Si vas, avisame. Yo también tengo hambre.>¿Sin comer? Yo ya estaría de mal humor.
+Una tarta de verdura que dejé hecha ayer.>Eso es tener la vida resuelta.>Qué organización. Yo comí papas de un paquete.
+Tres aceitunas y un pedazo de torta que no sé de quién era.>Ja, la de chocolate. Yo también probé.>Creo que era la del cumpleaños de la otra sala.
+Sopa. Me la hizo mi vieja y me la mandó en un táper.>Ay, qué ternura. Que viva tu mamá.>¿Sopa? ¿Con este calor?
+¿Tenés algún apodo?
+Fosforito. Imaginate por qué.>Ja, me encanta. Yo también me prendo rápido.>Ah, bueno. Voy a medir lo que digo.
+Ninguno. Me dicen por mi nombre y está bien.>A mí también me gusta que me digan por mi nombre.>¿Ni uno? Qué formal.
+Cuatro, según el grupo. En uno soy "Contestador".>¿Por qué "Contestador"? Necesito saberlo.>Cuatro son muchos. Me perdí.
+Uno que me puso mi abuelo. Se lo dejo decir a pocos.>Qué lindo. No te lo pregunto, entonces.>Uh, qué misterio.
+¿Qué hacías antes de venir para acá?
+Jugaba un partido. Llegué con el pelo mojado.>¡Qué ritmo! ¿Y ganaron?>¿Y no te dieron ganas de quedarte en tu casa?
+Ordené el placard. Tenía que calmar los nervios con algo.>Yo limpié la cocina por lo mismo.>¿Ordenar te calma? A mí me agota.
+Discutía con mi vecino sobre si un tomate es una fruta.>Es una fruta. Y me sentaría con ustedes dos.>¿Y eso les llevó mucho tiempo?
+Hablaba con mi hermana. Me ayudó a elegir la ropa.>Decile que eligió muy bien.>Ah, yo me puse lo primero que vi.
+¿Sos de la mañana o de la noche?
+De las dos. Duermo cinco horas y ya quiero salir.>¿Cómo hacés? Pasame un poco de esa energía.>Me da sueño de solo escucharte.
+De la mañana. A las siete ya desayuné.>Yo igual. Es el mejor momento del día.>¿A las siete? A esa hora yo no existo.
+De la noche. Las mejores ideas me vienen a las tres.>A mí también. Después no me acuerdo de ninguna.>A las tres yo ya voy por el segundo sueño.
+De la noche, cuando ya nadie necesita nada de mí.>Uf, sí. Ese ratito vale oro.>Suena un poco triste, ¿o no?
+¿Usás el transporte público o manejás?
+Moto. Llego a todos lados en diez minutos.>Me encantan las motos. ¿Me das una vuelta?>Uy, a mí las motos me dan pánico.
+Tren. Tengo los horarios anotados.>Yo también viajo en tren. ¿Qué ramal?>¿Anotados? ¿En serio?
+Colectivo. Ahí me entero de la vida de todo el mundo.>Es la mejor novela que hay.>Yo ahí adentro solo quiero bajarme.
+Camino. Me gusta ver las casas con la luz prendida.>Yo hago lo mismo y me imagino quién vive.>¿Todo el camino a pie? Qué paciencia.
+¿Qué te trajiste en la mochila? Pesa, por lo que veo.
+Los guantes de boxeo y un cambio de ropa. Nunca se sabe.>¡Qué bueno! Hay que venir con todo listo.>¿Guantes? Bueno, me porto bien.
+Agua, un cargador, una muda y curitas.>Me salvaste. Se me está por apagar el teléfono.>Es una cita, no una excursión.
+Un libro, dos cuadernos y un destornillador. No me acuerdo por qué.>Ese destornillador tiene una historia, seguro.>¿Un destornillador? Me preocupás un poquito.
+Unos bizcochitos que hice yo. Por si alguien quiere.>Yo quiero. Yo siempre quiero.>Gracias, pero recién comí.
+¿Cuál fue la última foto que sacaste?
+Yo arriba de un cerro, sin aire y con cara de susto.>Qué grande. ¿Adónde queda?>A mí me subís a un cerro y no bajo más.
+El número de serie de la heladera. Estaba por pedir un repuesto.>Me encanta la honestidad de esa respuesta.>Bueno. Muy artística no es.
+Un cartel que decía "Se vende perro o se cambia por moto".>No. Mostrámela ya.>Pobre perro, ¿no?
+Las manos de mi abuela amasando.>Ay, qué hermosa foto. Guardala bien.>Ah, qué lindo. La mía es una captura de pantalla.
+¿Coleccionás algo?
+Medallas de carreras. La mayoría dice "Gracias por participar".>Pero las corriste. Eso es lo que cuenta.>¿Y dónde guardás todo eso?
+Herramientas. Cada una tiene su lugar.>Qué placer. Algún día te pido un taladro.>Mirá... yo tengo un martillo y no sé dónde.
+Palabras raras. La de hoy es "ñiquiñaque".>¿Qué quiere decir? Ya la quiero usar.>¿Y eso para qué sirve?
+Entradas de cine. Atrás anoto con quién fui.>Qué buena idea. Es como un diario.>Yo las tiro antes de llegar a la puerta.`,
+`¿Qué es lo que mejor te sale?
+Convencer a la gente de hacer cosas que no pensaba hacer.>Ya me di cuenta. Me caés bien.>Conmigo te va a costar bastante.
+Arreglar cosas. Si se rompe algo, me llaman a mí.>Qué bueno tener a alguien así cerca.>Yo llamo a un técnico y listo.
+Hacer hablar a la gente callada.>Es un don. Conmigo funcionó.>Yo soy de esa gente. Y me gusta estar callada.
+Escuchar. Me cuentan cosas hasta en la fila del banco.>Se nota. Te contaría cualquier cosa.>¿Y a vos quién te escucha?
+¿Con quién hablás cuando necesitás un consejo?
+Con nadie. Pruebo y veo qué pasa.>Yo también aprendo a los golpes.>¿Y no te traés muchos problemas así?
+Con mi tío. Habla poco, pero nunca le erra.>Todos necesitamos un tío así.>Yo a mi familia no le cuento nada.
+Con cinco personas. Después hago un promedio.>Ja, yo hago exactamente eso.>¿Cinco? Yo terminaría sin saber nada.
+Con mi mejor amiga. Me conoce hasta la respiración.>Qué suerte tener a alguien así.>Yo prefiero arreglármelas por mi cuenta.
+¿Qué te da vergüenza?
+Muy poco. Una vez canté en un casamiento al que no me invitaron.>¡Quiero ver ese video!>A mí me daría algo con solo pensarlo.
+Que me feliciten delante de todos.>A mí también. No sé qué hacer con las manos.>¿Sí? A mí me encanta que me aplaudan.
+Saludar a alguien que en realidad saludaba a otra persona.>Me pasó ayer. Todavía no me repuse.>Bueno, eso le pasa a cualquiera.
+Que se me note cuando alguien me gusta.>Tranqui, no se te nota. Creo.>Uh. Entonces no te pregunto nada.
+¿Qué aprendiste de tu última pareja?
+Que si algo no va, hay que decirlo el primer día.>Totalmente. Yo me lo callé dos años.>El primer día es un poco pronto, ¿no?
+Que las cuentas claras evitan muchas peleas.>Qué razón que tenés. Me hubiera servido.>Suena a que hablaban mucho de plata.
+A hacer ñoquis y a no prestar mis discos.>Los ñoquis te los dejó. Algo es algo.>¿Y nada más? ¿Eso fue todo?
+Que yo también tengo que pedir. No solo cuidar.>Uf, eso me lo voy a llevar anotado.>Ah. Suena a que te costó bastante.
+¿Creés que la gente cambia?
+Sí, si quiere. Yo cambié un montón en un año.>Se nota que le pusiste garra.>Un año es poco para asegurarlo.
+Un poco, y muy despacio.>Pienso lo mismo. Sin apuro, pero sí.>Qué pesimista, che.
+Yo cambio de opinión en la mitad de una frase.>Ja, sos lo más. Yo también.>¿Y cómo sé con cuál me quedo?
+Con cariño, sí. A los golpes, nadie.>Qué bien dicho. Me quedo pensando.>No sé, a mí a veces me sirvió un sacudón.
+¿Cómo te das cuenta de que alguien te gusta?
+Me pongo a competir. Es un problema.>¿Me vas a desafiar a algo? Dale.>Qué raro. Yo me pongo más amable.
+Le presto cosas. Y yo no presto nada.>Es una prueba de amor enorme.>¿Y te las devuelven, al menos?
+Le empiezo a mandar noticias absurdas a cualquier hora.>Quiero recibir esas noticias.>A cualquier hora no, por favor.
+Me acuerdo de lo que dijo y sonrío sin motivo.>Ay, me pasa. En el colectivo, sobre todo.>Ah, qué intensidad.
+¿Cuál es tu peor defecto? El de verdad, eh.
+La paciencia. No tengo. Ninguna.>Somos dos. Nos vamos a llevar bien o pésimo.>Uy, yo hago todo despacio.
+Cuando se me mete algo en la cabeza no me mueve nadie.>Lo tomo como que sos una persona firme.>Eso de afuera se llama ser cabeza dura.
+Empiezo diez cosas y termino dos.>Dos es un montón. Yo voy por una.>A mí me gusta que se termine lo que se empieza.
+Me guardo lo que me duele y después sale todo junto.>Te entiendo. A mí me pasa igual.>Eso puede ser complicado, ¿no?
+¿Cómo eras en la escuela?
+Me echaban del aula los lunes, para no perder la costumbre.>Nos hubiéramos hecho amigos en el pasillo.>Yo me sentaba adelante. Imaginate.
+Prestaba la carpeta. Me la pedía todo el curso.>Yo te la hubiera pedido todos los días.>Ah, eras de esa gente que no se llevaba ninguna.
+Hablaba tanto que me cambiaron de banco ocho veces.>Ja, a mí me mandaron con la profesora.>Mi pesadilla, alguien así al lado.
+Me quedaba en la biblioteca. Ahí nadie molestaba.>Yo también. Era el mejor lugar del mundo.>¿En el recreo? ¿Y no te aburrías?
+¿Qué te cuesta perdonar?
+Que me mientan en la cara. Prefiero una verdad fea.>Yo igual. Decímelo y lo arreglamos.>Bueno, hay mentiras chiquitas que ayudan.
+Que alguien prometa y no cumpla.>Eso. Si no podés, avisá y listo.>A veces la vida se complica, también.
+Que me cuenten el final de una serie.>Eso no tiene perdón. Estamos de acuerdo.>Te preguntaba en serio, eh.
+Que desaparezcan sin decir por qué.>Sí. Una explicación se merece todo el mundo.>Uf. Yo alguna vez lo hice, te confieso.`,
+`¿Qué es una buena cita para vos?
+La que termina en un lugar que no estaba en los planes.>Coincido. Lo mejor nunca está en los planes.>A mí dame un plan y soy feliz.
+Buena comida, buena charla y llegar a casa a una hora decente.>Por fin alguien lo dice.>Decente sería... ¿qué hora?
+La que te deja con una frase para contarle a tus amigos.>Ya tengo tres tuyas.>A mí me gusta que quede entre los dos.
+La que te hace olvidar que tenías nervios.>Entonces esta viene bastante bien.>Yo casi nunca tengo nervios, mirá.
+¿Qué pensás del casamiento?
+Si me enamoro, me caso el martes.>¿Este martes? Dejame ver la agenda.>Uf, qué rápido. Yo necesito respirar.
+Me gusta la idea. Con ahorros y sin deudas.>Muy sensato. La fiesta sale una fortuna.>Dicho así parece un trámite.
+Me gusta la fiesta. Lo otro lo podemos charlar.>Ja, yo voy por la torta. Trato hecho.>Para mí lo importante es lo otro.
+Me emociona. Lloro hasta en los de gente que no conozco.>Yo también. No puedo con los votos.>A mí los casamientos me aburren un poco.
+¿Compartirías la clave del celular?
+Sí. No tengo nada que esconder.>Me gusta esa tranquilidad.>Yo tampoco escondo nada, pero no la doy.
+Para una emergencia, sí. Para revisar, no.>Exacto. Ahí está el límite.>Mmm. ¿Y si pasa algo raro?
+Sí, pero vas a encontrar cuatrocientas fotos de nubes.>Esa es la parte que quiero ver.>No sé si lo tomás muy en serio.
+Si la otra persona me la pide, me pregunto qué le preocupa.>Qué linda forma de verlo.>Yo pienso que cada cual con lo suyo.
+¿Qué harías si te ganás un montón de plata?
+Me tomo el primer avión que salga. No importa adónde.>¡Guardame un asiento!>Yo con eso no duermo, imaginate viajar.
+Pago la casa, ayudo a los míos y sigo trabajando.>Pienso igual. Con la cabeza en su lugar.>¿Seguirías trabajando? ¿Por qué?
+Compro un cine y paso solo películas malas.>Voy todos los jueves. Sin falta.>Lo fundís en un mes.
+Le compro una casa a mi mamá, con jardín.>Es lo primero que haría yo también.>Muy generoso de tu parte. Yo pensaría en mí.
+¿Cómo te gusta que te cuiden?
+Que me sigan el ritmo. No necesito mucho más.>Eso lo puedo hacer. Con buenas zapatillas.>Uf, el ritmo. Ahí te fallo.
+Con hechos. Una sopa cuando tengo fiebre.>Mi especialidad. Con fideítos.>Yo soy más de las palabras.
+Haciéndome reír cuando me pongo insoportable.>Trato hecho. Tengo material.>¿Y te ponés insoportable muy seguido?
+Que me pregunten cómo estoy y esperen la respuesta.>¿Cómo estás? Espero.>Ah. A mí me cuesta eso de preguntar.
+¿Qué te gustaría que supiera de vos?
+Que voy de frente, pero no muerdo.>Me gusta. Así no hay que adivinar.>Lo de no morder lo vamos a ver.
+Que tardo en soltarme, pero después me quedo.>Vale la pena esperar, entonces.>¿Y cuánto tardás, más o menos?
+Que hablo mucho cuando tengo nervios. Como ahora.>No pares. Me gusta escucharte.>Sí... algo de eso había notado.
+Que lo que digo en chiste a veces va en serio.>Lo voy a tener en cuenta. Gracias.>Uy, entonces me perdí varias cosas.
+¿Cuál es tu plan para fin de año?
+Playa, fuegos y meterme al mar a las doce.>Sumame. Llevo las toallas.>¿Al mar de noche? No, no, no.
+En casa de mis viejos. Yo hago el vitel toné.>El vitel toné no se negocia. Muy bien.>¿Todos los años lo mismo?
+Voy pasando por casas de amigos. Siempre termino en una que no conozco.>Es el mejor plan posible.>Yo quiero saber dónde voy a dormir.
+Algo chiquito, con poca gente y que valga la pena.>Eso. Poca, pero la que importa.>A mí me gusta con mucho ruido.
+¿Qué es lo más lindo que hicieron por vos?
+Se tomaron un micro de diez horas para darme una sorpresa.>¡Diez horas! Eso es querer.>Uy, a mí las sorpresas no me gustan.
+Me arreglaron la bici sin decirme nada.>Los mejores gestos no se anuncian.>Ah, bueno. Está bien eso.
+Me escribieron una canción. Era malísima. La sé de memoria.>Cantame aunque sea el estribillo.>¿Y le dijiste que era mala?
+Se quedaron conmigo una noche entera en el hospital.>Eso no se olvida nunca. Qué lindo.>Uf. Mejor cambiemos de tema, ¿no?
+¿Qué te gustaría aprender?
+A tirarme en paracaídas. Ya pregunté precios.>¡Vamos! Pero vos saltás primero.>Yo con los pies en la tierra estoy bien.
+Carpintería. Quiero hacer mi propia biblioteca.>Yo lijo. Lijar me relaja.>¿No es más fácil comprarla hecha?
+Lengua de señas. Y a silbar con los dedos.>Lo del silbido te lo enseño hoy.>Son dos cosas que no tienen nada que ver.
+A decir que no sin sentir culpa.>Si encontrás el curso, avisame.>Es fácil: decís que no.`].forEach((t,x)=>QS[x].push(...parQ(t)));
+[`Te hago una sola pregunta: ¿bailás?>Hasta que me echen.>Listo. Cuando suene algo bueno, te vengo a buscar.>Si nadie mira, sí.>Entonces buscamos un rincón. Yo tampoco soy gran cosa.>No, ni en los casamientos.>Ah. Ni un poquito. Bueno.
+¿Vos también viste que hay premio para la mejor pareja?>¡Sí! Un fin de semana en las termas. Lo quiero.>Hagamos como que nos amamos desde siempre.>No sabía. ¿Qué dan?>Termas. O una licuadora. No escuché bien.>No me interesan los concursos.>Bueno. Yo ya había pensado el discurso.
+¿Montaña rusa, sí o no?>Primera fila y con los brazos arriba.>Al fin. Todos me dejan subir sin compañía.>Una vez. Después te espero abajo con las cosas.>Me sirve. Alguien tiene que cuidar la mochila.>Ni que me paguen.>Uf. Tengo entradas para el sábado.
+¿Cuál fue tu última pelea tonta?>Discutí media hora por quién inventó el dulce de leche.>¿Y ganaste? Decime que ganaste.>Una por el volumen de la tele. Nada grave.>Yo por eso estuve tres días sin hablar.>No me peleo. Me parece una pérdida de tiempo.>Mirá. Yo me peleo hasta con el semáforo.
+¿Te animás a que elija yo tu próximo trago?>Dale. Pero después elijo yo el tuyo.>Trato. Te aviso que vas a sufrir.>Si no pica, sí.>Pica un poco. Nada que no se arregle con agua.>No, gracias. Ya sé lo que me gusta.>Bueno. Con esa seguridad no discuto.
+Yo hoy me prometí decir a todo que sí.>¿A todo? ¿Me das tus zapatillas?>Uh. Sí. Una promesa es una promesa.>¿Y cómo te está yendo?>Ya compré una rifa y me anoté en canto.>Eso es peligroso.>Un poco, sí. Por eso me gusta.
+¿Cuánto tardás en decidir si alguien te gusta?>Diez segundos. Ya pasaron.>¿Y? No me dejes así.>Un par de salidas, por lo menos.>Me cuesta esperar, pero puedo hacer el intento.>Meses.>Meses... Claro. Qué bien. Meses.
+Vine en bici y con el viento en contra. Miralo a mi pelo.>Te queda bien. Tiene actitud.>Eso. Actitud. Lo voy a decir así de ahora en más.>Se acomoda un poco de este costado.>¿Acá? Gracias. Nadie me había dicho nada.>Sí, lo había notado.>Bueno. Honestidad ante todo.`,
+`¿Viste lo que cobran el agua acá?>Una locura. Yo me traje una botellita de casa.>Me acabás de caer mejor que nadie esta noche.>No me fijé. ¿Mucho?>Con eso comprás un kilo de tomates.>Y bueno, es un bar.>Sí. Pero es agua.
+¿Sabés arreglar una canilla que gotea?>Es el cuerito. Lo cambiás en diez minutos.>Decilo de nuevo, más despacio. Qué música.>Más o menos. Miro un video y veo.>Yo igual. La última vez inundé el baño.>Llamo a alguien.>Está bien. A mí me gusta hacerlo yo.
+¿Tenés auto?>Uno viejito. Lo cuido más que a mí.>Eso dice mucho de vos. Y bien.>No, por ahora voy en colectivo.>Más barato, y podés ir leyendo.>Tuve tres. Los choqué a los tres.>Los... tres. Bueno. Yo vuelvo en tren.
+¿Qué desayunás?>Tostadas, queso y café con leche. Con tiempo.>Con tiempo, exacto. Esa es la clave.>Un café y salgo.>Te falta algo sólido. Te lo digo con cariño.>Nada hasta la una.>¿Hasta la una? ¿Y cómo te mantenés de pie?
+Hoy terminé de pagar la heladera. Doce cuotas.>¡Felicitaciones! Eso hay que festejarlo.>Gracias. En serio. Nadie lo entendió.>Qué alivio, ¿no?>Ahora me falta el lavarropas y soy libre.>Ah. Bien. Y... ¿algo más?>No, eso. Era eso.
+¿Vos guardás las bolsas adentro de otra bolsa?>Obvio. Y tengo un cajón solo para eso.>Creo que esto va en serio.>A veces. Cuando me acuerdo.>Se empieza así. Después no parás más.>No, las tiro.>¿Las tirás? ¿Todas?
+¿Hace mucho que trabajás en lo mismo?>Once años. Ya conozco hasta las cañerías.>Me gusta la gente que se queda.>Tres. Estoy viendo si sigo.>Pensalo tranqui. Tres años no es poco.>Cambio cada seis meses. Me aburro.>Uh. Yo tengo la misma silla desde 2012.
+Me pone de buen humor el olor a pan. Es una pavada.>No es ninguna pavada. Yo cambio de vereda para pasar por la panadería.>¿La de la esquina con el toldo verde? Yo también.>A mí el del café.>También vale. Juntos son perfectos.>No tengo mucho olfato.>Ah, qué lástima. Te perdés lo mejor.`,
+`Si fueras un electrodoméstico, ¿cuál serías?>La licuadora. Hago mucho ruido y mezclo todo.>Yo soy la tostadora: salto cuando nadie me espera.>Un ventilador, creo. No sé.>El ventilador está bien. Todos lo quieren en enero.>No entiendo la pregunta.>No hay mucho que entender, la verdad.
+¿Cuál es tu teoría más ridícula?>Que las palomas y los taxistas se conocen.>Tengo pruebas de eso. Sentate.>Que los lunes duran más.>Eso no es una teoría, está comprobado.>No tengo teorías.>Esa es una muy buena teoría.
+¿Qué opinás de los audios de más de cinco minutos?>Son un podcast. Los escucho cocinando.>Al fin alguien que me entiende. Te mando uno mañana.>Los pongo al doble de velocidad.>Hacés bien. Yo hablo pensando en eso.>Los borro.>¿Sin escucharlos? Sos capaz de cualquier cosa.
+Me acaban de decir que tengo cara de llamarme Osvaldo.>Un poco, sí. De perfil.>¿De perfil? Bueno, ese es mi lado Osvaldo.>Yo no lo veo.>Gracias. Se lo voy a decir a la mesa cuatro.>Mi papá se llama Osvaldo.>Un gran nombre. Siempre lo dije.
+¿Preferís saber volar o ser invisible?>Volar, pero bajito. Le tengo miedo a la altura.>Es la mejor respuesta que escuché en mi vida.>Invisible. Me ahorraría reuniones.>Yo me haría invisible y movería las cosas de lugar.>Ninguna de las dos.>Tenés razón, ¿para qué complicarse?
+¿Me ayudás? Discutimos en la otra mesa si la sopa es una bebida.>Si la tomás en taza, sí. No hay discusión.>¡En taza! Eso cambia todo. Vuelvo y gano.>Yo diría que es comida.>Eso decían ellos. Voy a tener que pensarlo.>¿De eso hablan?>También hablamos de sándwiches.
+¿Cuál es el mensaje más raro que recibiste?>"Ya está el pato, pasá a buscarlo". Número equivocado.>¿Y fuiste? Decime que fuiste.>Uno de una rifa que gané y nunca jugué.>Yo gané la misma. Somos millonarios.>No sé, borro todo.>Por eso no te enterás de lo del pato.
+¿Cuántas pestañas tenés abiertas en la compu?>Cuarenta y tres. Una es de 2021.>A esa no la cierres. Ya es de la familia.>Diez, más o menos.>Es una vida ordenada. Te admiro.>Una.>¿Una? ¿Y cómo sabés en qué estabas pensando?`,
+`¿Te puedo decir algo? Me gusta cómo escuchás.>Gracias... me sacaste una sonrisa enorme.>Te queda muy bien, además.>Ah, gracias. No sabía que se notaba.>Se nota. Mirás a los ojos.>Es que no te estaba escuchando bien.>Ah. Ja. Bueno, no importa.
+¿Guardás cartas o cosas viejas?>Tengo una caja de zapatos llena. No la muestro nunca.>Yo tengo dos. Un día cambiamos.>Algunas. Las que me importaron.>Con esas alcanza.>No, tiro todo. Junta tierra.>Claro. Es cierto que junta tierra.
+¿Dormiste bien anoche?>Poco. Tenía ganas de que llegara hoy.>Yo también di mil vueltas. Qué lindo saberlo.>Normal. Seis horas.>Te vendría bien una siesta. A todos nos vendría.>Como un tronco. ¿Por qué?>Por nada. Yo estaba con nervios.
+A mí me da pena la gente que se va temprano de estas cosas.>A mí también. Hace un rato le hablé a uno para que se quedara.>Qué hermoso gesto. ¿Y se quedó?>Capaz tenían algo que hacer.>Puede ser. Ojalá haya sido eso.>Yo me estaba por ir.>Ah... Bueno, me alegra que todavía estés.
+¿Cuál es tu lugar en el mundo?>La casa de mi tía en el campo. Con el perro y la parra.>Me la imagino. Contame más de la parra.>Mi cama, los sábados a la mañana.>También es un lugar hermoso.>No tengo. Me da igual dónde estar.>Ojalá un día encuentres uno.
+¿Alguna vez te escribieron una carta?>Una. La leí tantas veces que se rompió en los dobleces.>Se me hizo un nudo. Qué suerte tenerla.>De chiquitos, en el colegio.>Esas son las más sinceras.>Del banco, todos los meses.>Ja. Bueno. Algo es algo.
+¿Te molesta si no hablamos un ratito? Escuché mucho hoy.>Para nada. A mí también me hace bien.>Gracias. Esto es lo mejor de toda la noche.>Dale. Avisame cuando quieras seguir.>Un minutito. Ya está, gracias.>¿Y entonces qué hacemos?>No, dejá. Hablemos, está bien.
+Hoy hace un año que me mudé a esta ciudad.>¡Un año! ¿Y cómo te sentís?>Recién ahora siento que vivo acá. Gracias por preguntar.>Felicitaciones. Brindemos.>Salud. Por el segundo.>Ah, mirá. Yo nací acá.>Claro. Es distinto.`].forEach((t,x)=>TK[x].push(...t.split('\n').map(l=>l.split('>'))));
+const HOLA=[[HI[0],'¡Por fin llego a esta mesa! Soy {Q}. ¿Vos sos {P}?','{P}, ¿no? Te vi de lejos. Soy {Q}.'],[HI[1],'Permiso, me siento. Soy {Q}. Vos debés ser {P}.','Buenas. {Q}. Qué bien que hay sillas cómodas acá, {P}.'],[HI[2],'Hola, hola. Soy {Q}, me tocó la mejor mesa. ¿{P}?','{P}, qué buen nombre para gritar en un bar. Soy {Q}.'],[HI[3],'Hola, {P}. Me gusta conocerte. Soy {Q}.','Perdón, me tiembla un poco la voz. Soy {Q}. ¿Vos sos {P}?']];
+GO[0].push('Mejor te pregunto otra cosa.','Bueno, sigamos.','A ver con esta.','Dejemos eso ahí.','Vamos con otra.','Mmm, pasemos a la próxima.');
+GO[1].push('Me quedé con ganas de saber algo.','Esperá, que tengo otra.','Y ya que venimos bien, decime.','Bueno, sumo una más.','Me gusta esto. Sigo preguntando.','A ver esta, que me interesa.');
+BY[0].push('Uy, el timbre. Bueno, nos vemos.','Sonó. Gracias por la charla.','Ya está, cambio de mesa. Que tengas buena noche.','Bueno, sigo mi vuelta. Chau, chau.','Ahí sonó. Ojalá encuentres lo que buscás.','Listo, se terminó. Cuidate.');
+BY[1].push('Sonó justo. Me quedó una pregunta, pero va otro día.','Se cortó. No estuvo nada mal, ¿no?','Bueno, el timbre manda. Fue lindo charlar.','Ahí sonó. Si sobra tiempo, vuelvo.','Me voy, pero me dejaste pensando.','Uh, el timbre. Estaba entrando en confianza.');
+BY[2].push('¿Quién apaga ese timbre? Yo estaba muy bien acá.','No vale, recién empezábamos. Guardame un lugar después.','Me voy, pero de mala gana. Que conste.','Bueno... ya sé a quién voy a buscar cuando termine esto.','Sonó y ni me enteré. Qué buena charla.','Anotame, eh. Yo ya te anoté.');
+// cada noche arranca por las preguntas y charlas que todavía no salieron
+const ordQ=()=>QS.map((L,x)=>{const v=(root.vis||{})['q'+x]||[],k=[...L.keys()];return[...shuf(k.filter(i=>!v.includes(i))),...v.filter(i=>i<L.length)]});
+const usaQ=()=>{if(!S.qo)return;root.vis=root.vis||{};[0,1,2].forEach(x=>{const i=S.qo[x][S.r%QS[x].length],v=root.vis['q'+x]||[];root.vis['q'+x]=[...v.filter(y=>y!==i),i]})};
 /* ---------- Noche de citas ---------- */
-const freshN=()=>({kind:'n',ppl:cast(+(root.szn||8)),me:0,sel:[],step:'lobby',r:0,log:[],tk:{},note:{},duos:[],peek:{},done:[],dr:{}});
+const freshN=()=>({kind:'n',ppl:cast(+(root.szn||8)),me:0,sel:[],step:'lobby',r:0,log:[],tk:{},note:{},duos:[],peek:{},done:[],dr:{},qo:ordQ(),to:[...((root.vis||{}).tk||[])],ts:shuf([...Array(56).keys()])});
 const kk=(i,j)=>i<j?i+'-'+j:j+'-'+i;
 // todos contra todos: en cada ronda, mesas sin repetir pareja
 const tables=r=>{const n=S.ppl.length,a=[...Array(n-1).keys()].map(i=>(i+r)%(n-1)+1);const L=[0,...a];return Array.from({length:n/2},(_,i)=>{const x=[L[i],L[n-1-i]];return (r+i)%2?x.reverse():x})};
@@ -1141,10 +1319,10 @@ const chem=(i,j)=>{const p=S.ppl[i],q=S.ppl[j],t=S.tk[kk(i,j)],f=(S.tq||{})[kk(i
 const rank=i=>S.ppl.map((_,j)=>j).filter(j=>j!==i).sort((x,y)=>chem(i,y)-chem(i,x));
 const bub=(p,t,r)=>`<p class="bub ${r?'r':''}"><b>${esc(p.n)}</b>${t}</p>`;
 // a cada mesa le toca una charla distinta, según el Ascendente de quien arranca y cuánto pegan Luna y Sol
-let ck,cm;const talks=()=>{const id=S.ppl.map(p=>p.n+p.a+'.'+p.m+'.'+p.s).join();if(ck===id)return cm;const u={},m={};
+let ck,cm,cu;const talks=()=>{const id=(S.ts||[]).join()+S.ppl.map(p=>p.n+p.a+'.'+p.m+'.'+p.s).join();if(ck===id)return cm;const u={},m={},to=S.to||[],us=[];
 for(let r=0;r<S.ppl.length-1;r++)for(const[i,j]of tables(r)){const p=S.ppl[i],q=S.ppl[j],v=(asp(p.m,q.m)[0]+asp(p.s,q.s)[0])/2,l=v>=7?0:v>=4.5?1:2,e=p.a%4;
-const o=[];for(let x=0;x<4;x++)for(let y=0;y<6;y++)o.push([(u[x+'.'+y]||0)*2+(u[x+'.'+y+'.'+l]||0)*9+(x!==e?1:0),x,y]);
-const[,x,y]=o.reduce((a,b)=>b[0]<a[0]?b:a);u[x+'.'+y]=(u[x+'.'+y]||0)+1;u[x+'.'+y+'.'+l]=(u[x+'.'+y+'.'+l]||0)+1;m[kk(i,j)]=[TK[x][y][0],TK[x][y][1+l*2],TK[x][y][2+l*2]]}ck=id;return cm=m};
+const o=[];for(let x=0;x<4;x++)for(let y=0;y<TK[x].length;y++)o.push([(u[x+'.'+y]||0)*4+(u[x+'.'+y+'.'+l]||0)*9+(x!==e?1:0)+(to.includes(x+'.'+y+'.'+l)?3:to.some(z=>z.startsWith(x+'.'+y+'.'))?1.5:0)+(S.ts?S.ts[x*14+y]/100:0),x,y]);
+const[,x,y]=o.reduce((a,b)=>b[0]<a[0]?b:a);u[x+'.'+y]=(u[x+'.'+y]||0)+1;u[x+'.'+y+'.'+l]=(u[x+'.'+y+'.'+l]||0)+1;us.push(x+'.'+y+'.'+l);m[kk(i,j)]=[TK[x][y][0],TK[x][y][1+l*2],TK[x][y][2+l*2]]}ck=id;cu=us;return cm=m};
 const lines=(i,j)=>{const t=talks()[kk(i,j)];return bub(S.ppl[i],t[0])+bub(S.ppl[j],t[1],1)+bub(S.ppl[i],t[2])};
 const noteB=(i,j)=>{const k=kk(i,j);return`<div class="row nt">${[[2,'Hay onda'],[1,'No va']].map(([v,t])=>`<button class="mk" id="k${k}${v}" data-do="note" data-k="${k}" data-i="${v}" aria-pressed="${S.note[k]===v}">${t}</button>`).join('')}</div>`};
 const mesa=(i,j,r)=>{const p=S.ppl[i],q=S.ppl[j];return`<article class="card mesa"><div class="mt">${pic(p,exp(lvl(asp(p.s,q.m)[0]),p.m))}<b>${esc(p.n)} y ${esc(q.n)}</b>${pic(q,exp(lvl(asp(q.s,p.m)[0]),q.m))}</div>${lines(i,j,r)}${noteB(i,j)}</article>`};
@@ -1154,12 +1332,12 @@ Object.assign(V,{
 lobby(){return`<h2 tabindex="-1">Noche de citas: ¿por quién hablás?</h2><p class="lead">Todos se sientan con todos y cada cruce dura tres frases. Vos elegís las frases de una persona y espiás el resto de las mesas. Al final decidís quién se va con quién.</p>${pool(i=>S.me===i)}
 <div class="solo">${seat(S.me)}</div><div class="row bar"><button class="go" id="play" data-do="play" data-i="1">Hablar por ${esc(S.ppl[S.me].n)}</button><button class="alt" id="watch" data-do="play" data-i="0">Solo mirar</button><button class="alt" id="add" data-do="add">Sumar a alguien</button>${sizer([6,8,10],root.szn||8)}</div>${GUIA}`},
 ronda(){const N=S.ppl.length-1,T=tables(S.r),me=S.me>=0?myTable(S.r):null,rest=T.filter(t=>t!==me&&!(me&&t.includes(S.me))),end=!me||S.log.length>2;let h='';
-if(me){const o=me[0]===S.me?me[1]:me[0],p=S.ppl[S.me],q=S.ppl[o],t=S.log.length,ks=['a','m','s'],Q=x=>QS[x][(S.r+x*2)%7],ok=y=>FIT[q[ks[y]]%4][S.log[y]]>3?1:0,
-hi=HI[q.a%4].replace('{Q}',esc(q.n)).replace('{P}',esc(p.n)),re=y=>Q(y)[S.log[y]+1][ok(y)?1:2],
+if(me){const o=me[0]===S.me?me[1]:me[0],p=S.ppl[S.me],q=S.ppl[o],t=S.log.length,ks=['a','m','s'],Q=x=>QS[x][S.qo?S.qo[x][S.r%QS[x].length]:(S.r+x*2)%7],ok=y=>FIT[q[ks[y]]%4][S.log[y]]>3?1:0,
+hi=HOLA[q.a%4][S.r%3].replace('{Q}',esc(q.n)).replace('{P}',esc(p.n)),re=y=>Q(y)[S.log[y]+1][ok(y)?1:2],
 // lo que dice la otra persona antes de cada respuesta: reacciona, engancha y pregunta, todo en el mismo globo
-say=y=>(y?re(y-1)+' '+GO[ok(y-1)][(S.r+y)%3]:hi)+' '+Q(y)[0];
+say=y=>(y?re(y-1)+' '+GO[ok(y-1)][(S.r*2+y-1)%9]:hi)+' '+Q(y)[0];
 const pr=[p,q],mo=moods(),tl=y=>S.act.some(a=>a.t===y)?' '+['Bueno, pero contestame, eh.','Igual no me olvidé de la pregunta.','Dale, ahora sí, te escucho.'][(S.r+y)%3]:'';
-h=`<div class="stage">${scene(8,p,q,mo[0],mo[1])}${plates(pr,t<3?'':ks[2])}</div><section class="card talk chat">${S.log.map((a,y)=>bub(q,say(y),1)+did(pr,y,tl(y))+bub(p,Q(y)[a+1][0])).join('')}${t<3?bub(q,say(t),1)+did(pr,t,tl(t)):bub(q,re(2)+' '+BY[(x=>x>2?2:x?1:0)(ok(0)+ok(1)+ok(2))][S.r%3],1)}
+h=`<div class="stage">${scene(8,p,q,mo[0],mo[1])}${plates(pr,t<3?'':ks[2])}</div><section class="card talk chat">${S.log.map((a,y)=>bub(q,say(y),1)+did(pr,y,tl(y))+bub(p,Q(y)[a+1][0])).join('')}${t<3?bub(q,say(t),1)+did(pr,t,tl(t)):bub(q,re(2)+' '+BY[(x=>x>2?2:x?1:0)(ok(0)+ok(1)+ok(2))][S.r%9],1)}
 ${t<3?`${acts(p,q,t)}<h2 tabindex="-1" class="who">${pic(p,mo[0])}<span>¿Qué le contesta ${esc(p.n)} a ${esc(q.n)}?</span>${pic(q,mo[1])}</h2><p>Frase ${t+1} de 3</p><div class="ops">${[0,1,2,3].map(x=>(x+S.r+t)%4).map(a=>`<button class="op" id="f${a}" data-do="frase" data-i="${a}"><small>${esc(p.n)} le contesta a ${esc(q.n)}:</small>“${Q(t)[a+1][0]}”</button>`).join('')}</div>`:`<h2 tabindex="-1">Sonó el timbre</h2><p>${S.log.reduce((s,a,y)=>s+FIT[p[ks[y]]%4][a],0)>=11?`${esc(p.n)} habló con total naturalidad.`:`${esc(p.n)} actuó un poco: varias frases no sonaron a su carta.`} ¿Qué te pareció ${esc(q.n)}?</p>${noteB(S.me,o)}`}</section>`}
 return`<h2 ${me?'':'tabindex="-1"'}>Ronda ${S.r+1} de ${N}</h2>${h}${end?`<h3 class="sub">${me?'Mientras tanto, en las otras mesas':'Escuchá las mesas'}</h3><p class="lead">Fijate en las caras y en cómo contestan. Anotá lo que te parezca: tus notas te sirven al final.</p><div class="mesas">${rest.map(t=>mesa(t[0],t[1],S.r)).join('')}</div><button class="go" id="giro" data-do="giro">${S.r+1<N?'Cambio de mesa':'Armar las parejas'}</button>`:''}`},
 armar(){const inn=S.duos.flat(),free=S.ppl.map((_,i)=>i).filter(i=>!inn.includes(i)),i=free.includes(S.pk)?S.pk:free[0],N=S.ppl.length;
@@ -1173,14 +1351,14 @@ ${S.me>=0?(()=>{const f=R[S.me][0],d=S.duos.find(d=>d.includes(S.me)),g=d[0]===S
 <div class="cps">${S.duos.map(([a,b])=>{const c=chem(a,b),m=calm(c);return`<div class="card cp">${scene(8,S.ppl[a],S.ppl[b],m,m)}<div><strong>${c}</strong><p><b>${esc(S.ppl[a].n)} y ${esc(S.ppl[b].n)}</b><br>${pos(a,b)===1&&pos(b,a)===1?'Se eligieron mutuamente.':tier(c)[1]+'.'}</p>${[[a,b],[b,a]].map(([x,y])=>`<p>${esc(S.ppl[y].n)} estaba en el puesto ${pos(x,y)} de ${esc(S.ppl[x].n)}${pos(x,y)>1?`, que prefería a ${esc(S.ppl[R[x][0]].n)}`:''}.</p>`).join('')}</div></div>`}).join('')}</div>
 <div class="card" style="padding:20px;margin-bottom:22px"><h3 style="font-size:24px;margin-bottom:8px">${same===n/2?'Encontraste la combinación perfecta':'La combinación con más química'}</h3><p>${best.l.map(x=>`${esc(S.ppl[x[0]].n)} con ${esc(S.ppl[x[1]].n)} (${chem(...x)})`).join(', ')}.</p><p style="margin-top:8px">Coincidiste en ${same} de ${n/2}.</p></div><div class="row"><button class="go" id="new" data-do="new">Otra noche</button></div>`}});
 Object.assign(DO,{
-play(i){if(!i)S.me=-1;S.step='ronda';sit();draw(1)},
+play(i){if(!i)S.me=-1;S.step='ronda';ck=0;talks();root.vis=root.vis||{};root.vis.tk=[...(root.vis.tk||[]),...cu].slice(-90);usaQ();sit();draw(1)},
 frase(a){if(S.log.length>2)return;const m=myTable(S.r),o=m[0]===S.me?m[1]:m[0],q=S.ppl[o],p=S.ppl[S.me],k=['a','m','s'][S.log.length],x=FIT[q[k]%4][a],z=FIT[p[k]%4][a];S.log.push(a);S.ao=0;push([dif(p,k,a,1),dif(q,k,a)],[z>3?'bien':z>1?'duda':'verg',exp(x>3?2:x>1?1:0,q[k])]);
 if(S.log.length===3){const b=bars()[0];(S.tq=S.tq||{})[kk(...m)]=S.me<o?b:[b[1],b[0]]}draw();const h=app.querySelector('.talk h2');h.focus({preventScroll:true});h.scrollIntoView({block:'center'})},
 carta(){root.op=!abre();draw()},
 aopen(){S.ao=S.ao?0:1;draw()},
 acc(a){const n=S.kind==='n',t=n?S.log.length:S.turn;if(a===9?S.as:S.act.some(x=>x.a!==9&&(x.t===t||x.a===a||mus(a)&&mus(x.a)))||noP(a))return;if(a===5&&S.left!==undefined)S.left-=5;let q,i=0;if(n){const m=myTable(S.r);q=[S.ppl[S.me],S.ppl[m[0]===S.me?m[1]:m[0]]]}else{q=pair();i=(EV[t][S.ev[t]][3]==='A')===!S.sw[t]?0:1}doAct(q,i,a,t);draw();const h=app.querySelector('.stage');h.scrollIntoView({block:'start'})},
 note(v,k){S.note[k]=S.note[k]===v?0:v;draw()},
-giro(){if(S.r+2<S.ppl.length){S.r++;S.log=[];sit()}else{S.step='armar';if(S.me>=0)S.pk=S.me}draw(1)},
+giro(){if(S.r+2<S.ppl.length){S.r++;S.log=[];usaQ();sit()}else{S.step='armar';if(S.me>=0)S.pk=S.me}draw(1)},
 join(j,i){S.duos.push([+i,j]);S.pk=undefined;draw(1)},undo(x){S.duos.splice(x,1);draw(1)},fin(){S.step='fin';draw(1)},
 mode(i){root.mode=['t','n','tv'][i];if(!root[root.mode])root[root.mode]=mk();S=root[root.mode];draw(1)}});
 const hot=window.claude&&window.claude.hot;
