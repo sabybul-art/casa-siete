@@ -38,6 +38,7 @@ main.wrap{padding-block:24px 56px}
 </style>
 <header><div class="wrap"><h1>Casa Siete</h1><nav id="nav" aria-label="Modo de juego"><button id="m0" data-m="0">Temporada</button><button id="m1" data-m="1">Noche de citas</button></nav><div id="st"></div><button class="alt" id="rst">Reiniciar</button></div></header>
 <main class="wrap" id="app"></main>
+<footer class="wrap" style="padding-block:0 28px;font-size:14px" id="ver" data-v="3">Versión 3: rasgos según la carta</footer>
 <style>
 .pool{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}
 @media(min-width:900px){.pool{grid-template-columns:repeat(var(--c,8),minmax(0,1fr))}}
@@ -615,6 +616,8 @@ function start(d){let o=up(d);if(!o)try{o=up(JSON.parse(localStorage.getItem('ca
 if(o){root=o;for(const k of['t','n'])if(root[k])root[k].ppl.forEach(fill)}
 const t0=root.t,n0=root.n;if(t0&&t0.step==='date'&&!t0.tl){S=t0;const x=t0.b+t0.sp+t0.log.reduce((t,l)=>t+(l.p||0),0);begin([x,x])}if(n0&&n0.step==='ronda'&&!n0.tl){S=n0;n0.log=[];sit()}
 const go=()=>{S=root[root.mode]=root[root.mode]||(root.mode==='n'?freshN():fresh());draw()};try{go()}catch(e){root={v:2,mode:'t'};go()}}
+// en la página pública: si el navegador guardó una versión vieja, trae la nueva una sola vez (la partida queda guardada)
+if(location.hostname.endsWith('github.io'))fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const v=(t.match(/id="ver" data-v="(\d+)"/)||[])[1];if(v&&+v>+$('ver').dataset.v&&!location.search.includes('v='+v))location.replace(location.pathname+'?v='+v)}).catch(()=>{});
 if(hot&&hot.snapshot)hot.snapshot(()=>root);
 if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data||{});
 }
